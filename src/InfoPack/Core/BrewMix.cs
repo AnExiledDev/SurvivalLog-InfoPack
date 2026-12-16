@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace InfoPack.Core;
 
@@ -14,6 +15,26 @@ public sealed record BrewRules(float TierP1, float TierP2, float SatietyPerBottl
 {
     /// <summary>The game's fallbacks, for when its settings cannot be read.</summary>
     public static readonly BrewRules Default = new(0f, 0.5f, 25f);
+
+    /// <summary>The brew recipes (Config_BrewRecipe) in the order Furniture.MatchBrewRecipe checks them.</summary>
+    public IReadOnlyList<BrewRecipe> Recipes { get; init; } = Array.Empty<BrewRecipe>();
+}
+
+/// <summary>
+/// One brew recipe: a barrel holding only foods from its groups makes Product instead of the tier's drink, and from
+/// both groups when RequireBoth is on.
+/// </summary>
+/// <param name="SatietyPerBottle">The satiety one bottle of it takes, talents included (GetEffectiveSatietyPerBottle).</param>
+public sealed record BrewRecipe(int Product, IReadOnlyCollection<int> GroupA, IReadOnlyCollection<int> GroupB, bool RequireBoth, float SatietyPerBottle)
+{
+    /// <summary>Furniture.IsBrewRecipeSatisfied for a barrel of this one item.</summary>
+    public bool TakesAlone(int itemId)
+    {
+        var inA = GroupA.Contains(itemId);
+        var inB = GroupB.Contains(itemId);
+
+        return Product > 0 && (inA || inB) && (!RequireBoth || (inA && inB));
+    }
 }
 
 /// <summary>What one item does in a brewing barrel, worked out the way the game's brew preview works out a batch.</summary>
@@ -22,7 +43,7 @@ public static class BrewMix
     /// <summary>
     /// The satiety and mood one fresh item adds (its stats times its uses), and, when it adds satiety, the quality and
     /// drink a barrel of nothing else gives. The game counts no negative satiety, and quality is total mood over total
-    /// satiety.
+    /// satiety. When the item alone fits a brew recipe, the first one that fits sets the drink and the bottle size.
     /// </summary>
     public static ItemUse.Brew Of(ItemRow item, BrewRules rules, IReadOnlyList<int> products)
     {
@@ -33,7 +54,10 @@ public static class BrewMix
         if (satiety <= 0) return new ItemUse.Brew(satiety, mood, null);
 
         var quality = mood / satiety;
-        var alone = new BrewAlone(quality, Product(quality, rules, products), ItemsPerBottle(satiety, rules.SatietyPerBottle));
+        var recipe = rules.Recipes.FirstOrDefault(r => r.TakesAlone(item.Id));
+        var alone = recipe == null
+            ? new BrewAlone(quality, Product(quality, rules, products), ItemsPerBottle(satiety, rules.SatietyPerBottle))
+            : new BrewAlone(quality, recipe.Product, ItemsPerBottle(satiety, recipe.SatietyPerBottle));
 
         return new ItemUse.Brew(satiety, mood, alone);
     }

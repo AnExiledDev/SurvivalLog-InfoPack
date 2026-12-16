@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.21
+
+- Made for Survival Log 1.2.24311.
+- An item that makes a brew recipe drink on its own, like corn, now shows that drink and its bottle size under Used in.
+
 ## 0.8.20
 
 - Fixed: the days of food on the satiety hover counted only one use of food that has several, like compressed biscuits or oatmeal, so it showed far fewer days than you had.

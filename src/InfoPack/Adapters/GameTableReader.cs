@@ -111,7 +111,7 @@ internal sealed class GameTableReader
 
         done(tables with
         {
-            Brewing = Guarded("brew settings", BrewSettings, BrewRules.Default),
+            Brewing = Guarded("brew settings", () => BrewSettings(config), BrewRules.Default),
             Fuel = Guarded("fuel burners", () => FuelBurners(config), FuelRates.None),
         });
     }
@@ -358,11 +358,29 @@ internal sealed class GameTableReader
     }
 
     /// <summary>The game's effective values, so a brewing talent the player has when the world loads counts.</summary>
-    private static BrewRules BrewSettings()
+    private static BrewRules BrewSettings(ConfigManager config)
     {
         Furniture.GetEffectiveTierThresholds(out var low, out var high);
 
-        return new BrewRules(low, high, Furniture.GetEffectiveSatietyPerBottle());
+        return new BrewRules(low, high, Furniture.GetEffectiveSatietyPerBottle()) { Recipes = BrewRecipes(config) };
+    }
+
+    /// <summary>The brew recipes as Furniture.CalcBrewPreview reads them, each bottle size through the same talent cut.</summary>
+    private static List<BrewRecipe> BrewRecipes(ConfigManager config)
+    {
+        var recipes = new List<BrewRecipe>();
+        var rows = config.GetBrewRecipesSorted();
+
+        for (var i = 0; rows != null && i < rows.Count; i++)
+        {
+            if (rows[i] is not { } row) continue;
+
+            var perBottle = Furniture.GetEffectiveSatietyPerBottle(row.SatietyPerBottle);
+
+            recipes.Add(new BrewRecipe(row.ProductItemId, Ints(row.GroupA), Ints(row.GroupB), row.RequireBoth, perBottle));
+        }
+
+        return recipes;
     }
 
     /// <summary>

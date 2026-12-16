@@ -23,6 +23,48 @@ public class BrewMixTests
     private static ItemUse.Brew Mix(ItemRow item, BrewRules? rules = null, IReadOnlyList<int>? products = null) =>
         BrewMix.Of(item, rules ?? BrewRules.Default, products ?? Barrel);
 
+    // Craft beer in game 1.2: a barrel of only corn makes it, at 40 satiety a bottle.
+    private const int CraftBeer = 2158;
+    private const int Other = 2002;
+
+    private static BrewRules WithRecipe(int[] groupA, int[] groupB, bool requireBoth = false) =>
+        BrewRules.Default with { Recipes = new[] { new BrewRecipe(CraftBeer, groupA, groupB, requireBoth, 40f) } };
+
+    [Fact]
+    public void An_item_that_fits_a_brew_recipe_alone_makes_that_drink_at_its_bottle_size()
+    {
+        var alone = Mix(Brewable(10f, 1f), WithRecipe(new[] { Item }, new int[0])).Alone!;
+
+        Assert.Equal(CraftBeer, alone.Product);
+        Assert.Equal(4, alone.ItemsPerBottle);
+        Assert.Equal(0.1, alone.Quality, 3);
+    }
+
+    [Fact]
+    public void A_recipe_that_needs_both_groups_or_names_other_items_leaves_the_tier_drink()
+    {
+        Assert.Equal(Normal, Mix(Brewable(10f, 1f), WithRecipe(new[] { Item }, new[] { Other }, requireBoth: true)).Alone!.Product);
+        Assert.Equal(Normal, Mix(Brewable(10f, 1f), WithRecipe(new[] { Other }, new int[0])).Alone!.Product);
+        Assert.Equal(3, Mix(Brewable(10f, 1f), WithRecipe(new[] { Other }, new int[0])).Alone!.ItemsPerBottle);
+    }
+
+    [Fact]
+    public void An_item_in_both_groups_fits_a_recipe_that_needs_both()
+    {
+        Assert.Equal(CraftBeer, Mix(Brewable(10f, 1f), WithRecipe(new[] { Item }, new[] { Item }, requireBoth: true)).Alone!.Product);
+    }
+
+    [Fact]
+    public void The_first_recipe_that_fits_wins()
+    {
+        var rules = BrewRules.Default with
+        {
+            Recipes = new[] { new BrewRecipe(CraftBeer, new[] { Item }, new int[0], false, 40f), new BrewRecipe(9999, new[] { Item }, new int[0], false, 10f) },
+        };
+
+        Assert.Equal(CraftBeer, Mix(Brewable(10f, 1f), rules).Alone!.Product);
+    }
+
     [Fact]
     public void Quality_is_mood_over_satiety_and_picks_the_drink_its_tier_makes()
     {
