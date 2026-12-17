@@ -75,6 +75,7 @@ internal sealed class GameTableReader
             var aidDemandItems = new HashSet<int>();
             var trapBait = new Dictionary<int, string>();
             var robotModules = new Dictionary<int, int>();
+            var doorArmor = new HashSet<int>();
 
             // The stamp is taken before the rows, so a table that changes while it is read is read again next time.
             var stamp = new List<long>(_readStamp);
@@ -93,10 +94,12 @@ internal sealed class GameTableReader
             foreach (var step in Guarded("relief request demands", AidDemandItems(config, aidDemandItems), aidDemandItems.Clear, attempt)) yield return step;
             foreach (var step in Guarded("trap bait table", TrapBait(config, trapBait), trapBait.Clear, attempt)) yield return step;
             foreach (var step in Guarded("robot module table", RobotModules(config, robotModules), robotModules.Clear, attempt)) yield return step;
+            foreach (var step in Guarded("door armor list", DoorArmor(doorArmor), doorArmor.Clear, attempt)) yield return step;
 
             tables = new GameTables(items, production, cooking, brewProducts, shredYields, talents, buffDurations, plants, furnitureLoot, lootGroups, placements)
             {
                 AidDemandItems = aidDemandItems,
+                DoorArmor = doorArmor,
                 TrapBait = trapBait,
                 RobotModules = robotModules,
             };
@@ -235,6 +238,16 @@ internal sealed class GameTableReader
 
             yield return true;
         }
+    }
+
+    /// <summary>The door armor item ids, a list in the game's code rather than a table.</summary>
+    private static IEnumerable<bool> DoorArmor(HashSet<int> items)
+    {
+        var ids = GameKey.ItemConfigIds_DoorArmor ?? throw new InvalidOperationException("the game has no door armor list");
+
+        for (var i = 0; i < ids.Length; i++) items.Add(ids[i]);
+
+        yield return true;
     }
 
     private static IEnumerable<bool> Items(ConfigManager config, Il2CppSystem.Collections.Generic.Dictionary<int, Config_Item> table, List<ItemRow> rows)

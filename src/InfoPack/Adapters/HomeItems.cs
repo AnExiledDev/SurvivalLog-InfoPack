@@ -116,24 +116,57 @@ internal sealed unsafe class HomeItems : IHomeItems
 
     /// <summary>
     /// The config id of the item with this instance id, wherever the cache holds it, or 0 when it holds no such item.
-    /// The trade window names its own items by instance id only.
+    /// The trade window names its own items by instance id only. Stats is the item's own stats for the page
+    /// (<see cref="InstanceStats.Json"/>), "null" when it has none or was not found.
     /// </summary>
-    public int ConfigOfInstance(long itemId)
+    public int ConfigOfInstance(long itemId, out string stats)
+    {
+        stats = "null";
+
+        var item = FindInstance(itemId);
+
+        if (item == null) return 0;
+
+        var configId = item.ItemConfigId;
+        var config = GameSingleton.Existing<ConfigManager>()?.Get_Config_Item(configId);
+
+        if (config != null) stats = InstanceStats.Json(config.Category, OwnStats(item), TableStats(config));
+
+        return configId;
+    }
+
+    private static float[] TableStats(Config_Item config) =>
+        new[] { config.ValueDisplay1, config.ValueDisplay2, config.ValueDisplay3, config.ValueDisplay4, config.ValueDisplay5 };
+
+    private Data_Item? FindInstance(long itemId)
     {
         var cache = ItemCache();
 
-        if (cache == null) return 0;
+        if (cache == null) return null;
 
         Learn(cache);
 
-        if (_isDirect && TryConfigOfInstanceDirect(cache.Pointer, itemId, out var configId)) return configId;
+        if (_isDirect && TryFindInstanceDirect(cache.Pointer, itemId, out var found)) return found == IntPtr.Zero ? null : new Data_Item(found);
 
         foreach (var held in cache.Values)
         {
-            if (held != null && held.TryGetValue(itemId, out var item) && item != null) return item.ItemConfigId;
+            if (held != null && held.TryGetValue(itemId, out var item) && item != null) return item;
         }
 
-        return 0;
+        return null;
+    }
+
+    private static float[]? OwnStats(Data_Item item)
+    {
+        var own = item.InstanceVD;
+
+        if (own == null) return null;
+
+        var stats = new float[own.Length];
+
+        for (var i = 0; i < stats.Length; i++) stats[i] = own[i];
+
+        return stats;
     }
 
     /// <summary>
@@ -231,9 +264,9 @@ internal sealed unsafe class HomeItems : IHomeItems
         return true;
     }
 
-    private bool TryConfigOfInstanceDirect(IntPtr cache, long itemId, out int configId)
+    private bool TryFindInstanceDirect(IntPtr cache, long itemId, out IntPtr found)
     {
-        configId = 0;
+        found = IntPtr.Zero;
 
         if (_owners == null || !_owners.TryOpen(cache, out var owners, out var ownerCount)) return GiveUp("the item cache");
 
@@ -255,7 +288,7 @@ internal sealed unsafe class HomeItems : IHomeItems
 
                 if (*(IntPtr*)item != _itemClass) return GiveUp("an item stack");
 
-                configId = *(int*)(item + _itemConfigIdAt);
+                found = item;
 
                 return true;
             }

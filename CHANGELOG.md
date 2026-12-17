@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.22
+
+- Made for Survival Log 1.2.24330.
+- Door armor is no longer marked as scrap. Shredding it gives back about what it trades for, but it is meant for your doors.
+- Pet food and animal feed no longer show the animal's numbers as your Effects, and the game's lines for what the pet or animal gets stay on the tooltip.
+- In the shop and at workstations, a dish or drink with its own numbers, like food from a mixed pot or a cocktail, now shows those under Effects, the same as in the backpack.
+
 ## 0.8.21
 
 - Made for Survival Log 1.2.24311.

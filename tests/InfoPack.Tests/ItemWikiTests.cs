@@ -46,6 +46,24 @@ public class ItemWikiTests
     }
 
     [Fact]
+    public void Pet_food_and_animal_feed_list_no_effects_since_their_numbers_are_for_the_animal()
+    {
+        // Dog food (33002) has satiety 16 and rat feed cakes (30070) 20 in 1.2; the game shows both as the animal's.
+        const int DogFood = 33002;
+        const int RatFeed = 30070;
+        var wiki = Wiki(Tables(new[]
+        {
+            Item(DogFood) with { Category = 7, Stats = new[] { 16f, 0f, 0f, 0f, 0f }, Weight = 200 },
+            Item(RatFeed) with { Category = 23, Stats = new[] { 20f, 0f, 0f, 0f, 0f }, Weight = 200 },
+            Edible(Pie, 16f),
+        }));
+
+        Assert.Equal(new[] { "wt" }, Fields(wiki, DogFood));
+        Assert.Equal(new[] { "wt" }, Fields(wiki, RatFeed));
+        Assert.Equal("[16,0,0,0,0]", Field(wiki, Pie, "fx"));
+    }
+
+    [Fact]
     public void An_item_that_spoils_gets_its_shelf_life_and_what_it_rots_into_and_one_that_never_spoils_gets_neither()
     {
         var wiki = Wiki(Tables(new[]

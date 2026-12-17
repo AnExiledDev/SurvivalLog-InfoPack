@@ -175,6 +175,7 @@
   var whereRows = {};
   var whereAsked = {};
   var instances = {};
+  var instanceStats = {};
   var asked = {};
   var reported = {};
   // Goes up with every message from the plugin that can change what is drawn, so a drawing keyed on it is redone
@@ -287,8 +288,9 @@
     changed();
   }
 
-  function setInstance(id, configId) {
+  function setInstance(id, configId, stats) {
     instances[id] = configId || 0;
+    instanceStats[id] = Array.isArray(stats) ? stats : null;
     asked[id] = Date.now();
     changed();
   }
@@ -347,6 +349,11 @@
     send('inst|' + key);
 
     return 0;
+  }
+
+  // The item's own stats, which the plugin sends with its config id; null when it has none or is not known yet.
+  function statsOfInstance(id) {
+    return instanceStats[String(id)] || null;
   }
 
   // While the breakdown key is held over an item the plugin is asked where it is kept, again every few seconds so the
@@ -1164,6 +1171,12 @@
 
   // ===== Backpack =====
 
+  // Pet food and animal feed come with the pet's or animal's numbers (pvd; pvk marks feed). The game lists those
+  // next to the player's, so our Effects stays off and the game's rows all stay in view.
+  function isAnimalFood(item) {
+    return !!(item && (item.pvd || item.pvk));
+  }
+
   function patchBackpack(win, doc) {
     var setup = vueSetup(doc);
 
@@ -1174,7 +1187,7 @@
       var item = hover && hover.visible ? hover.item : null;
       var live = item ? { days: item.shelfLifeDays, expired: !!item.isExpired, polluted: !!item.polluted } : null;
 
-      drawVueTip(win, doc, tip, item ? item.cfgId : 0, { live: live, withEffects: true, stats: item ? item.vd : null });
+      drawVueTip(win, doc, tip, item ? item.cfgId : 0, { live: live, withEffects: !isAnimalFood(item), stats: item ? item.vd : null });
     });
 
     try {
@@ -1273,7 +1286,7 @@
         configId = isShelf ? item.id : configOfInstance(item.id);
       }
 
-      drawVueTip(win, doc, tip, configId, { live: null, withEffects: !isShelf || !!features.stats, stats: item ? item.vd : null });
+      drawVueTip(win, doc, tip, configId, { live: null, withEffects: (!isShelf || !!features.stats) && !isAnimalFood(item), stats: item ? item.vd : null });
     });
   }
 
@@ -1287,8 +1300,9 @@
     patchVueTooltip(win, doc, 'shop', function (state, tip) {
       var hover = state.tooltipState;
       var item = hover && hover.visible ? hover.item : null;
+      var isPlayers = !!item && !item.isShop;
 
-      drawVueTip(win, doc, tip, item && !item.isShop ? configOfInstance(item.id) : 0, { live: null, withEffects: true });
+      drawVueTip(win, doc, tip, isPlayers ? configOfInstance(item.id) : 0, { live: null, withEffects: true, stats: isPlayers ? statsOfInstance(item.id) : null });
     });
   }
 
@@ -1707,7 +1721,7 @@
   function drawStationTip(win, doc) {
     var hover = win.__slipStation;
     var configId = hover && hover.id && !hover.isPressed ? configOfInstance(hover.id) : 0;
-    var model = cachedModel(hover, configId, NO_LIVE_PAGE);
+    var model = cachedModel(hover, configId, configId > 0 ? { live: null, withEffects: true, stats: statsOfInstance(hover.id) } : NO_LIVE_PAGE);
     var pageTip = null;
     var i;
 

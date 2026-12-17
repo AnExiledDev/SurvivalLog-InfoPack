@@ -30,6 +30,12 @@ public sealed record GameTables(
     /// </summary>
     public IReadOnlyCollection<int> AidDemandItems { get; init; } = new HashSet<int>();
 
+    /// <summary>
+    /// The door armor items (GameKey.ItemConfigIds_DoorArmor). They go on a door, so they never get the scrap mark,
+    /// even though shredding one gives back as much as it trades for.
+    /// </summary>
+    public IReadOnlyCollection<int> DoorArmor { get; init; } = new HashSet<int>();
+
     /// <summary>The bait kind's text key (Config_TrapBait.Effect_Des) for every item a trap takes as bait.</summary>
     public IReadOnlyDictionary<int, string> TrapBait { get; init; } = new Dictionary<int, string>();
 

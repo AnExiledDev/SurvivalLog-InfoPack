@@ -131,7 +131,7 @@ internal sealed class InfoSession
                     _page.Install();
                     break;
                 case PageCommand.Instance instance:
-                    _page.Instance(instance.ItemId, _home.ConfigOfInstance(instance.ItemId));
+                    AnswerInstance(instance.ItemId);
                     break;
                 case PageCommand.Where where:
                     AnswerWhere(where.ConfigId);
@@ -156,6 +156,13 @@ internal sealed class InfoSession
         _statsPrint.Forget();
         _factsSchedule.PageReloaded();
         _keySync.PageReloaded();
+    }
+
+    private void AnswerInstance(long itemId)
+    {
+        var configId = _home.ConfigOfInstance(itemId, out var stats);
+
+        _page.Instance(itemId, configId, stats);
     }
 
     private void SendKeys()

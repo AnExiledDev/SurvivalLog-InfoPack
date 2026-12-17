@@ -7,7 +7,7 @@ Survival Log knows a lot it never puts on screen. You can't see how many planks 
 ## Features
 
 - **Tooltip sections**: item tooltips in the backpack, storage, trade and cooking windows get one Info Pack block below the game's lines, split into sections with a short heading each. A section with nothing to say about an item is left out.
-  - **Effects**: what the item does to satiety, mood, energy, health and life, green for gains and red for losses.
+  - **Effects**: what the item does to satiety, mood, energy, health and life, green for gains and red for losses. Food or a drink with its own numbers, like food from a mixed pot, shows those. Pet food and animal feed get no Effects, since the game already lists what the pet or animal gets.
   - **Freshness**: how long until it spoils, coloured as it gets close, how long it keeps when fresh and what it rots into.
   - **Notes**: the scrap and brew quality lines below.
   - **At home**: the home count. Hold Ctrl to list which storages hold the item and how many each has.
@@ -64,7 +64,7 @@ When the mod isn't sure, it leaves the item unmarked.
 ## Known issues and limits
 
 - The ingredient lines under a recipe in the cooking window are the game's and get no counts.
-- The scrap rule does not know about cravings, robot modules or trap bait, so an item only those ask for can still be marked as scrap. Items a relief request asks for are never marked. Check before you shred something rare. Anything the game burns as fuel counts as useful and is never marked.
+- The scrap rule does not know about cravings, robot modules or trap bait, so an item only those ask for can still be marked as scrap. Items a relief request asks for and door armor are never marked. Check before you shred something rare. Anything the game burns as fuel counts as useful and is never marked.
 - Items on the trader's side that the game has not loaded yet get no lines in the trade tooltip. Items you sell can take a moment to show their lines the first time.
 - The brewing lines under Used in use the brew thresholds and bottle size from when the world loaded. A brewing talent picked later counts after you load the save again. The same goes for fuel saving talents and the burn times under Fuel.
 - Burn times are for a fresh item. One that is partly used burns for less.
@@ -75,7 +75,7 @@ When the mod isn't sure, it leaves the item unmarked.
 
 ## Requirements
 
-- Survival Log 1.2.24311. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24330. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Not together with ItemTotals, unless you turn off `BaseCounts` (see [Replaces ItemTotals](#replaces-itemtotals)).
@@ -118,6 +118,7 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 
 ## Changelog
 
+- 0.8.22: Door armor is no longer marked as scrap. Pet food and animal feed show the game's lines for the pet or animal in place of Effects. In the shop and at workstations, food and drinks with their own numbers show those. Made for Survival Log 1.2.24330.
 - 0.8.20: The days of food on the satiety hover now count every use of food like compressed biscuits and oatmeal. Made for Survival Log 1.2.24311.
 - 0.8.19: Clearer wording in the settings, in the brewing lines on tooltips and in the brew panel. Made for Survival Log 1.1.20719.
 - 0.8.18: Uses Exiled's Toolkit for its shared parts, so it now needs Exiled's Toolkit 0.19.0 or newer. Made for Survival Log 1.1.20719.

@@ -32,7 +32,7 @@ Works in English and Chinese.
 
 [size=5]Known issues[/size]
 [list]
-[*]The scrap rule does not know about cravings, robot modules or trap bait. Check before you shred something rare. Items a relief request asks for are never marked.[/*]
+[*]The scrap rule does not know about cravings, robot modules or trap bait. Check before you shred something rare. Items a relief request asks for and door armor are never marked.[/*]
 [*]A relief request that asks for an amount of any food or material, rather than one item, gets no line or star.[/*]
 [*]The food forecast counts only you, not other people at home, and leaves out spoiling and cooking.[/*]
 [*]The brew panel score shows only while a brew is being set up, not once it is brewing.[/*]
@@ -45,7 +45,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24311. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 or newer. Info Pack does not load without it. It passes messages between Info Pack and its tooltips, applies settings changed on the Mod Manager's Mods screen without a restart, and makes Info Pack's tooltips over another mod's window match that window's UI size.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -137,7 +137,7 @@ Info Pack 不会往存档里写入任何内容，也不会修改游戏文件。�
 
 [size=5]已知问题[/size]
 [list]
-[*]回收规则不了解想吃的食物、机器人模块和陷阱诱饵。粉碎稀有物品前请先确认。救助委托要的物品不会被标记。[/*]
+[*]回收规则不了解想吃的食物、机器人模块和陷阱诱饵。粉碎稀有物品前请先确认。救助委托要的物品和门护甲不会被标记。[/*]
 [*]要求任意某类食物或材料数量的救助委托，不会显示提示行或星星。[/*]
 [*]食物预估只算你自己，不算家里的其他人，也不计腐坏和烹饪。[/*]
 [*]酿酒面板的分数只在准备酿造时显示，开始酿造后就不再显示。[/*]
@@ -149,7 +149,7 @@ Info Pack 不会往存档里写入任何内容，也不会修改游戏文件。�
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24311。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.19.0 或更新版本。没有它本模组不会加载。它在 Info Pack 和它的提示框之间传递消息，让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，还让 Info Pack 在其他模组窗口上显示的提示框跟随该窗口的界面大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

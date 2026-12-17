@@ -153,4 +153,20 @@ public class ScrapRuleTests
 
         Assert.Empty(ScrapRule.ScrapOnly(tables));
     }
+
+    [Fact]
+    public void Door_armor_is_not_scrap_even_when_shredding_it_gives_back_its_trade_value()
+    {
+        // Level 1 door armor in 1.2: trades for 100, and shredding it gives back two refined sheet metal and two sheet metal, 100 in all.
+        const int LevelOneArmor = 26141;
+        var tables = Tables(new[] { Junk(LevelOneArmor, tradeValue: 4), Plain(Wire, tradeValue: 2) }, shredYields: new Dictionary<int, IReadOnlyList<Yield>>
+        {
+            [LevelOneArmor] = new[] { new Yield(Wire, 2) },
+        }) with
+        {
+            DoorArmor = new HashSet<int> { LevelOneArmor },
+        };
+
+        Assert.Empty(ScrapRule.ScrapOnly(tables));
+    }
 }

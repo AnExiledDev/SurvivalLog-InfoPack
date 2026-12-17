@@ -124,6 +124,15 @@ public static class ItemWiki
     /// <summary>At most this many loot sources per item, so a common material does not list every box in the game.</summary>
     public const int FoundInCap = 8;
 
+    private const int PetSuppliesCategory = 7;
+    private const int AnimalFeedCategory = 23;
+
+    /// <summary>
+    /// Pet supplies and animal feed. Their satiety and mood numbers are what the pet or animal gets, so they are not
+    /// the player's effects (Reducer_Web_BackpackUI.AppendPetStatsJson shows them as pet rows).
+    /// </summary>
+    public static bool IsAnimalFood(int category) => category is PetSuppliesCategory or AnimalFeedCategory;
+
     /// <summary>The entry of every item in the item table that has anything to say, in ascending id order.</summary>
     public static SortedDictionary<int, WikiEntry> Build(GameTables tables, IGameText text)
     {
@@ -131,7 +140,7 @@ public static class ItemWiki
         var uses = Uses(tables, items.Values);
         var sources = Sources(tables, items.Values);
         var foundIn = FoundIn(tables, text);
-        var statTotals = items.ToDictionary(pair => pair.Key, pair => Effects(pair.Value.Stats)?.Sum() ?? 0);
+        var statTotals = items.ToDictionary(pair => pair.Key, pair => Effects(pair.Value)?.Sum() ?? 0);
         Comparison<ItemUse> compareUses = (left, right) => CompareUses(left, right, statTotals);
         var wiki = new SortedDictionary<int, WikiEntry>();
 
@@ -173,7 +182,7 @@ public static class ItemWiki
         var burnValue = item.IsBurnable ? Math.Max(item.BurnValue, 0) : 0;
 
         return new WikiEntry(
-            Effects(item.Stats),
+            Effects(item),
             spoils ? item.ShelfLifeDays : 0,
             spoils ? Math.Max(item.RotProduct, 0) : 0,
             Math.Max(item.Weight, 0),
@@ -188,10 +197,15 @@ public static class ItemWiki
             FuelBurn.Of(burnValue, tables.Fuel));
     }
 
-    /// <summary>Rounded to one decimal, with -0 shown as 0. Always five, so the page can index them.</summary>
-    private static IReadOnlyList<double>? Effects(IReadOnlyList<float> stats)
+    /// <summary>
+    /// Rounded to one decimal, with -0 shown as 0. Always five, so the page can index them. Pet supplies and animal
+    /// feed have none: their numbers are the animal's.
+    /// </summary>
+    private static IReadOnlyList<double>? Effects(ItemRow item)
     {
-        var effects = stats.Concat(Enumerable.Repeat(0f, 5)).Take(5).Select(value => Math.Round(value, 1)).Select(value => value == 0 ? 0 : value).ToList();
+        if (IsAnimalFood(item.Category)) return null;
+
+        var effects = item.Stats.Concat(Enumerable.Repeat(0f, 5)).Take(5).Select(value => Math.Round(value, 1)).Select(value => value == 0 ? 0 : value).ToList();
 
         return effects.Any(value => value != 0) ? effects : null;
     }

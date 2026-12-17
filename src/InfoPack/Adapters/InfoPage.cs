@@ -36,9 +36,9 @@ internal sealed class InfoPage
     /// <summary>The home counts by config id.</summary>
     public void Counts(string json) => _page.Call("setCounts(" + json + ")");
 
-    /// <summary>The answer to an instance lookup; 0 when the item was not found.</summary>
-    public void Instance(long itemId, int configId) =>
-        _page.Call("setInstance(" + JsText.Literal(itemId.ToString(CultureInfo.InvariantCulture)) + "," + configId.ToString(CultureInfo.InvariantCulture) + ")");
+    /// <summary>The answer to an instance lookup; 0 when the item was not found. Stats is the item's own stats as JSON, or null.</summary>
+    public void Instance(long itemId, int configId, string stats) =>
+        _page.Call("setInstance(" + JsText.Literal(itemId.ToString(CultureInfo.InvariantCulture)) + "," + configId.ToString(CultureInfo.InvariantCulture) + "," + stats + ")");
 
     /// <summary>What the craving and the relief requests want, and the foods never tried.</summary>
     public void Wanted(string json) => _page.Call("setWanted(" + json + ")");
