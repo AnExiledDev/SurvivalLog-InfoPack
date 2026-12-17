@@ -102,7 +102,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.infopack.cfg`, created the 
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.8.19 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
+Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.8.22 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
 
 The same lines are in `BepInEx\info-pack.log`, which survives restarts.
 
@@ -119,7 +119,8 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 ## Changelog
 
 - 0.8.22: Door armor is no longer marked as scrap. Pet food and animal feed show the game's lines for the pet or animal in place of Effects. In the shop and at workstations, food and drinks with their own numbers show those. Made for Survival Log 1.2.24330.
-- 0.8.20: The days of food on the satiety hover now count every use of food like compressed biscuits and oatmeal. Made for Survival Log 1.2.24311.
+- 0.8.21: An item that makes a brew recipe drink on its own, like corn, shows that drink and its bottle size under Used in. Made for Survival Log 1.2.24311.
+- 0.8.20: The days of food on the satiety hover now count every use of food like compressed biscuits and oatmeal. Made for Survival Log 1.1.21671.
 - 0.8.19: Clearer wording in the settings, in the brewing lines on tooltips and in the brew panel. Made for Survival Log 1.1.20719.
 - 0.8.18: Uses Exiled's Toolkit for its shared parts, so it now needs Exiled's Toolkit 0.19.0 or newer. Made for Survival Log 1.1.20719.
 - 0.8.17: Clearer description for the CookingCodex setting.
@@ -143,6 +144,7 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 - 0.7.0: Brewable items show, under Used in, the drink and quality a barrel of only that item gives, and the satiety and mood each adds to a brew. See [CHANGELOG.md](CHANGELOG.md).
 - 0.6.0: Tooltips say when an item is the food you are craving, how many more a relief request needs (with a star on the slot), and when you have never tried a food. Robot modules show their level and bait its kind. Hover a HUD stat bar to see how fast it drops and when it runs out, and the satiety bar for how many days the food at home lasts. Items relief requests ask for are no longer marked as scrap. See [CHANGELOG.md](CHANGELOG.md).
 - 0.5.0: Item tooltips work like a small wiki, split into sections: effects, freshness, home count, what the item is used in, growing, and on Shift its value, what it is made from and breaks down into, its fuel value, where it is found and its description. Hold Ctrl for which storages hold an item. Each section can show always, only on Shift or never, in the order you choose. Tooltips stay on screen, and food about to spoil gets a badge on its slot. See [CHANGELOG.md](CHANGELOG.md).
+- 0.4.1: After a game update, Mod Manager can tell you if this mod may need an update. Made for Survival Log 1.1.19131.
 - 0.4.0: Settings can be changed on the Mod Manager's Mods screen without a restart, and turning a feature off takes away what it drew. Works with Exiled's Toolkit 0.4.0 or newer, which is optional.
 - 0.3.2: The hide looted highlights setting is removed. The game's grey outline for searched containers works better, so the mod no longer touches container outlines. If your config file still lists HideLootedHighlights, it does nothing and can be deleted.
 - 0.3.1: The mod's own tooltip lines and tags show in Chinese when the game is in Chinese, and the cfg descriptions use the same words. Built for game version 1.1.18902.

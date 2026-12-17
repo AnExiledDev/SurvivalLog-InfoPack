@@ -73,6 +73,9 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 
 [size=5]Changelog[/size]
 [list]
+[*]0.8.22: Door armor is no longer marked as scrap. Pet food and animal feed show the game's lines for the pet or animal in place of Effects. In the shop and at workstations, food and drinks with their own numbers show those. Made for Survival Log 1.2.24330.[/*]
+[*]0.8.21: An item that makes a brew recipe drink on its own, like corn, shows that drink and its bottle size under Used in. Made for Survival Log 1.2.24311.[/*]
+[*]0.8.20: The days of food on the satiety hover now count every use of food like compressed biscuits and oatmeal. Made for Survival Log 1.1.21671.[/*]
 [*]0.8.19: Clearer wording in the settings, in the brewing lines on tooltips and in the brew panel. Made for Survival Log 1.1.20719.[/*]
 [*]0.8.18: Uses Exiled's Toolkit for its shared parts, so it now needs Exiled's Toolkit 0.19.0 or newer. Made for Survival Log 1.1.20719.[/*]
 [*]0.8.17: Clearer description for the CookingCodex setting.[/*]
@@ -96,6 +99,8 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 [*]0.7.0: Brewable items show, under Used in, the drink and quality a barrel of only that item gives, and the satiety and mood each adds to a brew.[/*]
 [*]0.6.0: Tooltips say when an item is the food you are craving, how many more a relief request needs (with a star on the slot), and when you have never tried a food. Robot modules show their level and bait its kind. Hover a HUD stat bar to see how fast it drops and when it runs out, and the satiety bar for how many days the food at home lasts. Items relief requests ask for are no longer marked as scrap.[/*]
 [*]0.5.0: Item tooltips work like a small wiki, split into sections: effects, freshness, home count, what the item is used in, growing, and on Shift its value, what it is made from and breaks down into, its fuel value, where it is found and its description. Hold Ctrl for which storages hold an item. Each section can show always, only on Shift or never, in the order you choose. Tooltips stay on screen, and food about to spoil gets a badge on its slot.[/*]
+[*]0.4.1: After a game update, Mod Manager can tell you if this mod may need an update. Made for Survival Log 1.1.19131.[/*]
+[*]0.4.0: Settings can be changed on the Mod Manager's Mods screen without a restart, and turning a feature off takes away what it drew. Works with Exiled's Toolkit 0.4.0 or newer, which is optional.[/*]
 [*]0.3.2: The hide looted highlights setting is removed. The game's grey outline for searched containers works better, so the mod no longer touches container outlines. If your config file still lists HideLootedHighlights, it does nothing and can be deleted.[/*]
 [*]0.3.1: The mod's own tooltip lines and tags now show in Chinese when the game is in Chinese, and the setting descriptions use the same words. Built for game version 1.1.18902.[/*]
 [*]0.3.0: New planning badges: cards on the Survival Planning screen show how long they last ("3d", "24h") or "1x" for a one-time effect, so timed and permanent cards are easy to tell apart. It is on by default. Turn off PlanningBadges in the config to hide them.[/*]
