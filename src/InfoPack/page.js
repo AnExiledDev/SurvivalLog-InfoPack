@@ -25,6 +25,7 @@
   var CURSOR_GAP = 15;
   var EDGE = 4;
   var SECONDS_PER_DAY = 86400;
+  var VUE_MOUNT_GRACE_MS = 5000;
 
   // The tooltip takes the look of the other Exiled mods (New Loop Plus, More Rewards, Cooking Hub): a warm brown
   // panel with an amber line along its top, amber section headings with a bar before and a fading line after, and
@@ -1101,6 +1102,20 @@
     return app && app._vnode && app._vnode.component ? app._vnode.component.setupState : null;
   }
 
+  // The backpack, trade and shop state as their one Vue app on #app holds it, or null while that app has not mounted
+  // yet. The app mounts while the page loads, so the next poll normally finds it; a page still without one after
+  // VUE_MOUNT_GRACE_MS is one a game update reshaped, and only that is reported.
+  function mountedSetup(doc, kind) {
+    var setup = vueSetup(doc);
+
+    if (setup) return setup;
+
+    if (!doc.__slipNoVueSince) doc.__slipNoVueSince = Date.now();
+    else if (Date.now() - doc.__slipNoVueSince >= VUE_MOUNT_GRACE_MS) diag(kind, 'no Vue state');
+
+    return null;
+  }
+
   // The game's Vue item tooltip: the element holding .tooltip-name (the same in BackpackUI, TradeUI and ShopUI).
   // Kept on the document while it is still in the page, so a poll costs no search.
   function vueTooltip(doc) {
@@ -1178,9 +1193,9 @@
   }
 
   function patchBackpack(win, doc) {
-    var setup = vueSetup(doc);
+    var setup = mountedSetup(doc, 'backpack');
 
-    if (!setup) return diag('backpack', 'no Vue state');
+    if (!setup) return;
 
     patchVueTooltip(win, doc, 'backpack', function (state, tip) {
       var hover = state.tooltipState;
@@ -1271,7 +1286,7 @@
   // Shelf items carry their config id as id. Everything else is named by instance id, which the plugin looks up.
   // Effects on shelf items follow the trade stats setting: those are the ones you are deciding whether to buy.
   function patchTrade(win, doc) {
-    if (!vueSetup(doc)) return diag('trade', 'no Vue state');
+    if (!mountedSetup(doc, 'trade')) return;
 
     patchVueTooltip(win, doc, 'trade', function (state, tip) {
       var hover = state.tooltipState;
@@ -1295,7 +1310,7 @@
   // The shop's bag tooltip is the same Vue tooltip as the backpack's, naming items by instance id. Items in the cart
   // (isShop) are the shop's, which the plugin cannot look up. The shop list's own parameter panel is left alone.
   function patchShop(win, doc) {
-    if (!vueSetup(doc)) return diag('shop', 'no Vue state');
+    if (!mountedSetup(doc, 'shop')) return;
 
     patchVueTooltip(win, doc, 'shop', function (state, tip) {
       var hover = state.tooltipState;
@@ -2204,7 +2219,8 @@
     } catch (e) {}
 
     if (!win || !doc) return diag('page access', 'cannot reach ' + src);
-    if (doc.readyState === 'loading') return;
+    // Between the game setting a frame's src and the page loading, the frame still holds an empty about:blank page.
+    if (doc.readyState === 'loading' || !page.pattern.test(doc.URL || '')) return;
     if (page.isFor && !page.isFor(win, src)) return;
 
     try {

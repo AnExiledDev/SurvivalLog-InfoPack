@@ -151,6 +151,55 @@ function findById(node, id) {
   return null;
 }
 
+// The game's pages, as the iframes in this page. The root page creates a frame, then sets its src; until the page
+// loads, the frame holds an empty about:blank document. A loaded Vue page has #app, and its app mounts on it later.
+var frames = [];
+
+function pageDoc(url) {
+  var app = url === 'about:blank' ? null : new FakeEl('div');
+
+  if (app) app.id = 'app';
+
+  return {
+    URL: url,
+    readyState: 'complete',
+    app: app,
+    stateReads: 0,
+    getElementById: function (id) { return id === 'app' ? app : null; },
+    getElementsByClassName: function () { return []; },
+    querySelector: function () { return null; },
+    querySelectorAll: function () { return []; },
+    addEventListener: function () {}
+  };
+}
+
+function gameFrame(src, url) {
+  var frame = { src: src, contentWindow: { addEventListener: function () {} }, contentDocument: pageDoc(url) };
+
+  frames.push(frame);
+
+  return frame;
+}
+
+// The app mounting on #app, with a state that counts how often the page reads it.
+function mountApp(frame) {
+  var doc = frame.contentDocument;
+  var state = { get visibleSides() { doc.stateReads++; return []; }, getBag: function () { return null; } };
+
+  doc.app._vnode = { component: { setupState: state } };
+}
+
+function pollFor(ms) {
+  for (var t = 0; t < ms; t += 250) {
+    poll();
+    wait(250);
+  }
+}
+
+function diags() {
+  return sent.filter(function (m) { return m.indexOf('|diag|') >= 0; });
+}
+
 var under = null;
 var document = {
   nodeType: 9,
@@ -158,7 +207,7 @@ var document = {
   listeners: {},
   createElement: function (tag) { return new FakeEl(tag); },
   getElementById: function (id) { return findById(this.head, id) || findById(this.body, id); },
-  getElementsByTagName: function () { return []; },
+  getElementsByTagName: function (tag) { return tag === 'iframe' ? frames : []; },
   querySelectorAll: function () { return []; },
   addEventListener: function (type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); },
   elementFromPoint: function () { return under; }
