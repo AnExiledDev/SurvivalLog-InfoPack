@@ -398,7 +398,8 @@
     wantWish: "You're craving this", wantAid: 'Relief request needs {0} more', untried: 'Never tried',
     useRobot: 'Robot module, level {0}', useBait: 'Trap bait: {0}', rate: '-{0} per hour, empty in about {1}',
     forecast: 'Food at home lasts you about {0}',
-    dayShort: '{0}d', hourShort: '{0}h', minuteShort: '{0}m', kg: '{0} kg', g: '{0} g'
+    dayShort: '{0}d', hourShort: '{0}h', minuteShort: '{0}m', kg: '{0} kg', g: '{0} g',
+    dayHour: '{0}d {1}h', hourMinute: '{0}h {1}m', listComma: ', '
   };
 
   // LightNeed: 1 grows under cloud, 2 needs sun or a grow lamp, 0 grows in any light and needs no line.
@@ -470,8 +471,8 @@
     var hours = Math.floor((minutes % 1440) / 60);
     var rest = minutes % 60;
 
-    if (days > 0) return hours > 0 ? say('dayShort', days) + ' ' + say('hourShort', hours) : say('dayShort', days);
-    if (hours > 0) return rest > 0 ? say('hourShort', hours) + ' ' + say('minuteShort', rest) : say('hourShort', hours);
+    if (days > 0) return hours > 0 ? say('dayHour', days, hours) : say('dayShort', days);
+    if (hours > 0) return rest > 0 ? say('hourMinute', hours, rest) : say('hourShort', hours);
 
     return say('minuteShort', Math.max(rest, seconds > 0 ? 1 : 0));
   }
@@ -818,7 +819,7 @@
 
   function foundInRows(context) {
     return (context.wiki.found || []).map(function (source) {
-      return { parts: [source.src], sub: source.at && source.at.length ? source.at.join(', ') : '' };
+      return { parts: [source.src], sub: source.at && source.at.length ? source.at.join(say('listComma')) : '' };
     });
   }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.23
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
+- In Chinese, tooltip times with two parts (days and hours, or hours and minutes) no longer have a space in the middle, and the places under Found in use the Chinese list comma.
+
 ## 0.8.22
 
 - Made for Survival Log 1.2.24330.

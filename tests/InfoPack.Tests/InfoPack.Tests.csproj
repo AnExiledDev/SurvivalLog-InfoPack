@@ -16,6 +16,7 @@
     <Compile Include="..\..\src\InfoPack\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\JoinTexts.cs" Link="Toolkit\JoinTexts.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
     <Compile Include="$(ToolkitSrc)\Core\SlicedJob.cs" Link="Toolkit\SlicedJob.cs" />
   </ItemGroup>

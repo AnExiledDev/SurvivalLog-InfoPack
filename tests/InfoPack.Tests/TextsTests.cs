@@ -81,6 +81,9 @@ public class TextsTests
         { "minuteShort", "{0}m" },
         { "kg", "{0} kg" },
         { "g", "{0} g" },
+        { "dayHour", "{0}d {1}h" },
+        { "hourMinute", "{0}h {1}m" },
+        { "listComma", ", " },
     };
 
     [Theory]

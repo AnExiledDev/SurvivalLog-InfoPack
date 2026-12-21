@@ -110,8 +110,11 @@ public static class Texts
         Key("dayShort", new("{0}d", "{0}天")),
         Key("hourShort", new("{0}h", "{0}小时")),
         Key("minuteShort", new("{0}m", "{0}分钟")),
+        Key("dayHour", new("{0}d {1}h", "{0}天{1}小时")),
+        Key("hourMinute", new("{0}h {1}m", "{0}小时{1}分钟")),
         Key("kg", new("{0} kg", "{0} 千克")),
         Key("g", new("{0} g", "{0} 克")),
+        Key("listComma", JoinTexts.ListComma),
     };
 
     private static KeyValuePair<string, Phrase> Key(string pageKey, Phrase phrase) => new(pageKey, phrase);

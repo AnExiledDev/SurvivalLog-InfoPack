@@ -206,6 +206,7 @@ var document = {
   readyState: 'complete',
   listeners: {},
   createElement: function (tag) { return new FakeEl(tag); },
+  createTextNode: function (text) { var node = new FakeEl('#text'); node.nodeType = 3; node.textContent = String(text); return node; },
   getElementById: function (id) { return findById(this.head, id) || findById(this.body, id); },
   getElementsByTagName: function (tag) { return tag === 'iframe' ? frames : []; },
   querySelectorAll: function () { return []; },
