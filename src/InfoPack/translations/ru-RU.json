@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "language": "ru-RU",
+  "name": "Русский",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "InfoPack.Texts.BrewQuality": {
+      "en": "Brew quality: {0} of {1}",
+      "zh": "酿造品质：第 {0} 档，共 {1} 档",
+      "text": "Качество варки: {0} из {1}"
+    },
+    "InfoPack.Texts.ScrapOnly": {
+      "en": "Only useful as scrap",
+      "zh": "只适合回收",
+      "text": "Годится только на лом"
+    },
+    "InfoPack.Texts.ScrapChip": {
+      "en": "Scrap",
+      "zh": "回收",
+      "text": "Лом"
+    },
+    "InfoPack.Texts.BrewScore": {
+      "en": "Quality {0}. {1} needs {2}, {3} needs {4}",
+      "zh": "品质 {0}。{1}需要 {2}，{3}需要 {4}",
+      "text": "Качество {0}. {1}: нужно {2}, {3}: нужно {4}"
+    },
+    "InfoPack.Texts.Inventory": {
+      "en": "Inventory",
+      "zh": "背包",
+      "text": "Инвентарь"
+    },
+    "InfoPack.Texts.WorkbenchDrawer": {
+      "en": "Workbench Drawer",
+      "zh": "工作台抽屉",
+      "text": "Ящик верстака"
+    },
+    "InfoPack.Texts.UnnamedStorage": {
+      "en": "Storage {0}",
+      "zh": "储物家具 {0}",
+      "text": "Хранилище {0}"
+    },
+    "InfoPack.about.Name": {
+      "en": "Info Pack",
+      "zh": "信息补充包",
+      "text": "Info Pack"
+    },
+    "InfoPack.about.Description": {
+      "en": "Turns item tooltips into a small wiki: effects, freshness, how many you have at home, what an item is used in and made from, and more while you hold Shift. It also shows what you are craving, how fast your stats drop, what a trader's food does, brew quality, loot that is only worth scrapping and how long planning cards last.",
+      "zh": "把物品提示变成小图鉴：效果、保质期、家里有多少、用途和获取方式，按住 Shift 还能看到更多。还会显示你正想吃什么、各项状态下降多快、商人食物的效果、酒的品质、只适合回收的物品，以及规划卡牌的持续时间。",
+      "text": "Превращает подсказки предметов в маленькую вики: эффекты, свежесть, сколько таких предметов у вас дома, где предмет применяется и как его получить, а если зажать Shift, то и больше. Ещё мод показывает, какой еды вам хочется, как быстро падают показатели, что даёт еда торговца, качество варки, какая добыча годится только на лом и сколько действуют карточки планирования."
+    },
+    "InfoPack.config.Features.BaseCounts": {
+      "en": "When on (the default), item tooltips in the backpack, storage, trade and cooking windows get an 'At home' section with how many of that item are in your backpack, every storage at home and the workbench drawer. Turn it off if you also use the ItemTotals mod, so tooltips don't show two counts.",
+      "zh": "开启时（默认），背包、储物、交易和烹饪界面的物品提示会多一栏「家中」，显示这件物品在背包、家里所有储物家具和工作台抽屉里一共有多少。如果同时装了 ItemTotals 模组，请关闭此项，免得提示里出现两行数量。",
+      "text": "Если включено (по умолчанию), в подсказках предметов в окнах рюкзака, хранилища, торговли и готовки есть раздел «Дома»: сколько таких предметов в рюкзаке, во всех хранилищах дома и в ящике верстака. Выключите, если у вас стоит и мод ItemTotals, чтобы количество не показывалось дважды."
+    },
+    "InfoPack.config.Features.TradeStats": {
+      "en": "When on (the default), hovering an item the trader sells shows what it does to satiety, mood, energy, health and life.",
+      "zh": "开启时（默认），在交易界面悬停商人出售的物品，会显示它对饱腹、心态、精力、健康和生命的影响。",
+      "text": "Если включено (по умолчанию), при наведении на товар торговца видно, как он влияет на сытость, настроение, выносливость, здоровье и жизнь."
+    },
+    "InfoPack.config.Features.AlcoholQuality": {
+      "en": "When on (the default), a brewed drink's tooltip shows its tier, like 'Brew quality: 2 of 3' (1 is the lowest). While you set up a brew, the brew panel also shows the batch's quality score and the score each better tier needs.",
+      "zh": "开启时（默认），酿出的酒在提示里会显示档次，例如「酿造品质：第 2 档，共 3 档」（1 为最低档）。在酿酒桶准备开始酿造时，面板还会显示这一批的品质分数，以及更高档次各需要多少分。",
+      "text": "Если включено (по умолчанию), в подсказке сваренного напитка виден его уровень, например «Качество варки: 2 из 3» (1 самый низкий). Пока вы готовите варку, на её панели также видны оценка качества этой партии и сколько нужно для каждого уровня выше."
+    },
+    "InfoPack.config.Features.ScrapOnly": {
+      "en": "When on (the default), items only worth shredding get an 'Only useful as scrap' line in their tooltip, a 'Scrap' chip on their backpack slot and a 'Scrap' tag in the pickup list.",
+      "zh": "开启时（默认），只值得粉碎的物品会在提示里多一行「只适合回收」，在背包格子上显示「回收」角标，并在拾取列表里带上「回收」标记。",
+      "text": "Если включено (по умолчанию), предметы, которые стоит только пустить в шредер, получают строку «Годится только на лом» в подсказке, значок «Лом» на ячейке рюкзака и метку «Лом» в списке подбора."
+    },
+    "InfoPack.config.Features.CookingCodex": {
+      "en": "When on (the default), hovering an ingredient in the cooking window adds its description and stats to the tooltip. Hovering a recipe does the same for the dish it makes. Turning it off leaves the cooking window's tooltips as the game draws them, with nothing added by Info Pack.",
+      "zh": "开启时（默认），在烹饪界面悬停食材，提示里会加上它的描述和属性；悬停菜谱，则加上做出的菜肴的描述和属性。关闭后，烹饪界面的提示恢复游戏原样，不再显示 Info Pack 的内容。",
+      "text": "Если включено (по умолчанию), при наведении на ингредиент в окне готовки в подсказку добавляются его описание и характеристики. При наведении на рецепт добавляется то же самое для готового блюда. Если выключить, подсказки в окне готовки останутся такими, как в игре, без дополнений Info Pack."
+    },
+    "InfoPack.config.Features.PlanningBadges": {
+      "en": "When on (the default), cards on the Survival Planning screen get a small badge on their picture. A timed card shows how long it lasts, like '3d' or '24h'. A card that takes effect once shows '1x'. Permanent cards get no badge.",
+      "zh": "开启时（默认），生存规划界面的卡牌图片上会显示一个小角标。有时限的卡牌显示持续时间，例如「3d」或「24h」；只生效一次的卡牌显示「1x」。永久生效的卡牌没有角标。",
+      "text": "Если включено (по умолчанию), на картинках карточек на экране «Планирование выживания» есть маленький значок. На временной карточке видно, сколько она действует, например «3d» или «24h». На карточке, которая срабатывает один раз, стоит «1x». На постоянных карточках значка нет."
+    },
+    "InfoPack.config.Features.Wanted": {
+      "en": "When on (the default), an item's tooltip says when it is the food you are craving, or how many more of it a relief request still needs. Items a relief request needs also get a star on their backpack slot.",
+      "zh": "开启时（默认），如果物品正是你想吃的食物，或者救助委托还需要它，提示里会写明，并显示还差几个。救助委托需要的物品在背包格子上还会显示一颗星。",
+      "text": "Если включено (по умолчанию), в подсказке предмета сказано, что это еда, которой вам сейчас хочется, или сколько ещё таких предметов нужно для запроса о помощи. Предметы, нужные для запроса, также отмечены звездой на ячейке рюкзака."
+    },
+    "InfoPack.config.Features.NeverTried": {
+      "en": "When on (the default), food and drink you have never had get a 'Never tried' line in their tooltip.",
+      "zh": "开启时（默认），从没吃过的食物和饮品，提示里会多一行「从没尝过」。",
+      "text": "Если включено (по умолчанию), у еды и напитков, которых вы ещё не пробовали, в подсказке есть строка «Ещё не пробовали»."
+    },
+    "InfoPack.config.Features.StatRates": {
+      "en": "When on (the default), hovering a stat bar on the HUD shows how much it drops per game hour and about how long until it is empty. The rate shows after about half a game hour of play.",
+      "zh": "开启时（默认），悬停界面上的状态条，会显示它每个游戏小时下降多少，以及大约多久后耗尽。游戏内过去约半小时后才会显示。",
+      "text": "Если включено (по умолчанию), при наведении на шкалу показателя на HUD видно, сколько теряется за игровой час и примерно через сколько шкала опустеет. Скорость появляется примерно через полчаса игрового времени."
+    },
+    "InfoPack.config.Features.FoodForecast": {
+      "en": "When on (the default), hovering the satiety bar on the HUD shows about how many days the food at home lasts you. It counts the satiety of every food item at home against how fast you get hungry, and leaves out spoiling and cooking.",
+      "zh": "开启时（默认），悬停界面上的饱腹条，会显示家中食物大约够你吃几天。按家中所有食物的饱腹值和你饿的速度估算，不计腐坏和烹饪。",
+      "text": "Если включено (по умолчанию), при наведении на шкалу сытости на HUD видно, примерно на сколько дней вам хватит еды дома. Сытость всей еды дома сравнивается с тем, как быстро вы голодаете. Порча и готовка не учитываются."
+    },
+    "InfoPack.config.Tooltip.Effects": {
+      "en": "Sets when item tooltips show the Effects section: what the item does to satiety, mood, energy, health and life. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「效果」一栏：物品对饱腹、心态、精力、健康和生命的影响。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Когда показывать в подсказках предметов раздел «Эффекты»: как предмет влияет на сытость, настроение, выносливость, здоровье и жизнь. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Always."
+    },
+    "InfoPack.config.Tooltip.Fresh": {
+      "en": "Sets when item tooltips show the Freshness section: time left before the item spoils, how long it keeps when fresh and what it rots into. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「保质期」一栏：距离腐败的剩余时间、新鲜时的保质期，以及会腐烂成什么。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Когда показывать в подсказках предметов раздел «Свежесть»: сколько осталось до порчи, сколько предмет хранится свежим и во что он сгнивает. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Always."
+    },
+    "InfoPack.config.Tooltip.Notes": {
+      "en": "Sets when item tooltips show Info Pack's short notes, like 'Only useful as scrap' and a brewed drink's quality. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示Info Pack 的简短提示，例如「只适合回收」和酒的酿造品质。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов короткие заметки Info Pack: например «Годится только на лом» и качество сваренного напитка. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Home": {
+      "en": "Sets when item tooltips show the At home section: how many you have at home, with the per-storage list while WhereKey is held. Needs BaseCounts on. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「家中」一栏：家里一共有多少，按住 WhereKey 时列出各储物家具里的数量。需要开启 BaseCounts。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Когда показывать в подсказках предметов раздел «Дома»: сколько таких предметов у вас дома, а пока зажата WhereKey, ещё и список по хранилищам. Нужно включить BaseCounts. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Always."
+    },
+    "InfoPack.config.Tooltip.UsedIn": {
+      "en": "Sets when item tooltips show the Used in section: workbench recipes, dishes and brewing that use the item. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「用途」一栏：用到这件物品的工作台配方、菜肴和酿造。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Применение»: рецепты верстака, блюда и варка, где используется предмет. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Grow": {
+      "en": "Sets when item tooltips show the Growing section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示种子的「种植」一栏：生长时间、收获窗口、光照需求、抗寒能力、产出和得到种子的概率。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Выращивание» для семян: время роста, срок сбора урожая, потребность в свете, устойчивость к холоду, урожай и шанс получить семя. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Value": {
+      "en": "Sets when item tooltips show the Value section: trade value, weight, trade value per kg and satiety per kg. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「价值」一栏：交易价值、重量、每千克交易价值和每千克饱腹。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Ценность»: ценность в обмене, вес, ценность в обмене на кг и сытость на кг. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.MadeFrom": {
+      "en": "Sets when item tooltips show the Made from section: the recipes, plants and shredding that give the item. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「获取方式」一栏：能得到这件物品的配方、作物和粉碎。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Как получить»: рецепты, растения и измельчение в шредере, которые дают этот предмет. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Breaks": {
+      "en": "Sets when item tooltips show the Breaks down into section: what shredding, cutting or rotting turns the item into. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「可分解为」一栏：粉碎、切割或腐烂后会变成什么。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Распадается на»: во что превращается предмет, если его измельчить, разрезать или сгноить. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Fuel": {
+      "en": "Sets when item tooltips show the Fuel section: the item's burn value as fuel, and how long one burns in a cooking pot, a heater and a fuel generator. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「燃料」一栏：作为燃料的燃烧值，以及一个在灶具、取暖器和燃油发电机里能烧多久。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Топливо»: теплотворность предмета и сколько одна штука горит в плите, обогревателе и топливном генераторе. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.FoundIn": {
+      "en": "Sets when item tooltips show the Found in section: the furniture the item can turn up in while searching, and where that furniture stands. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「搜寻来源」一栏：搜寻时可能找到这件物品的家具，以及这些家具所在的地点。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Где найти»: в какой мебели предмет может попасться при обыске и где эта мебель стоит. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.About": {
+      "en": "Sets when item tooltips show the About section: the item's description. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「描述」一栏：物品的描述。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Когда показывать в подсказках предметов раздел «Описание»: описание предмета. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
+    },
+    "InfoPack.config.Tooltip.Order": {
+      "en": "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.",
+      "zh": "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
+      "text": "Порядок разделов в части подсказки, которую добавляет Info Pack: названия разделов через запятую. Названия такие же, как в этих настройках: Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Разделы, которые вы не указали, идут после указанных в обычном порядке. Неизвестные и повторные названия пропускаются."
+    },
+    "InfoPack.config.Tooltip.DetailKey": {
+      "en": "Hold this key over an item to see the sections set to Detail, and all the rows of long lists. The tooltip shows a hint naming the key when there is more to see. Either side of Shift, Ctrl or Alt works.",
+      "zh": "在物品上按住此键，可查看设为 Detail 的栏目以及长列表的全部内容。有更多内容时，提示底部会显示此键的名称。Shift、Ctrl、Alt 左右两侧都可以。",
+      "text": "Зажмите эту клавишу над предметом, чтобы увидеть разделы с режимом Detail и все строки длинных списков. Если есть что показать ещё, в подсказке будет название клавиши. Shift, Ctrl и Alt работают и слева, и справа."
+    },
+    "InfoPack.config.Tooltip.WhereKey": {
+      "en": "Hold this key over an item to see the whole tooltip, as DetailKey does, and which storages at home hold it and how many each one has, under the home count. Either side of Shift, Ctrl or Alt works.",
+      "zh": "在物品上按住此键，会像 DetailKey 一样显示完整提示，并在家中数量下方列出家里哪些储物家具放着这件物品，以及各有多少。Shift、Ctrl、Alt 左右两侧都可以。",
+      "text": "Зажмите эту клавишу над предметом, чтобы увидеть всю подсказку, как с DetailKey, а под количеством дома ещё и в каких хранилищах лежит предмет и сколько его в каждом. Shift, Ctrl и Alt работают и слева, и справа."
+    },
+    "InfoPack.config.Tooltip.KeepOnScreen": {
+      "en": "When on (the default), a tooltip that would run past an edge of the window, such as a tall one near the bottom, is moved back inside it.",
+      "zh": "开启时（默认），会超出窗口边缘的物品提示（例如靠近底部的长提示）会被移回窗口内。",
+      "text": "Если включено (по умолчанию), подсказка, которая вышла бы за край окна, например высокая у нижнего края, сдвигается обратно внутрь."
+    },
+    "InfoPack.config.Tooltip.SpoilBadges": {
+      "en": "When on (the default), food in backpack and storage slots gets a small coloured corner when it is about to spoil: red when it spoils within a day, amber when it spoils within three days and half its shelf life is gone.",
+      "zh": "开启时（默认），背包和储物格子里快要腐败的食物会显示一个彩色小角标：一天内腐败为红色，三天内腐败且保质期已过半为橙色。",
+      "text": "Если включено (по умолчанию), у еды в ячейках рюкзака и хранилища появляется маленький цветной уголок, когда она скоро испортится: красный, если испортится в течение дня, оранжевый, если в течение трёх дней и прошла половина срока годности."
+    }
+  }
+}

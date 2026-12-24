@@ -71,11 +71,11 @@ When the mod isn't sure, it leaves the item unmarked.
 - The brew panel shows the quality score only while a brew is being set up. Once the barrel is brewing it is hidden.
 - A relief request that asks for an amount of any food or material, rather than one item, gets no line or star.
 - The food forecast counts only you, not other people at home, and leaves out spoiling and cooking. Cooked dishes in the codex are not marked `Never tried`.
-- The mod's own lines and tags follow the game's language, English or Simplified Chinese. The stat wording, item descriptions and brew tier names come from the game, in your language.
+- The mod's own lines and tags follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting. The stat wording, item descriptions and brew tier names come from the game, in your language.
 
 ## Requirements
 
-- Survival Log 1.2.24330. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Not together with ItemTotals, unless you turn off `BaseCounts` (see [Replaces ItemTotals](#replaces-itemtotals)).
