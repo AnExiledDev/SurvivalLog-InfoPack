@@ -75,7 +75,7 @@ When the mod isn't sure, it leaves the item unmarked.
 
 ## Requirements
 
-- Survival Log 1.2.24806. Built for this version. A game update can break it until the mod is updated.
+- Survival Log 1.2.25264. Built for this version. A game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 - Not together with ItemTotals, unless you turn off `BaseCounts` (see [Replaces ItemTotals](#replaces-itemtotals)).
@@ -102,7 +102,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.infopack.cfg`, created the 
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.8.24 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
+Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.8.25 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
 
 The same lines are in `BepInEx\info-pack.log`, which survives restarts.
 
@@ -118,6 +118,9 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 
 ## Changelog
 
+- 0.8.25: Fixed: the game's windows could freeze if something else kept changing the same tooltip as Info Pack. One player had a freeze when eating food from a storage with R, and this may be what caused it. Made for Survival Log 1.2.25264.
+- 0.8.24: Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later. Made for Survival Log 1.2.24806.
+- 0.8.23: In Chinese, tooltip times with two parts no longer have a space in the middle, and the places under Found in use the Chinese list comma. Made for Survival Log 1.2.24510.
 - 0.8.22: Door armor is no longer marked as scrap. Pet food and animal feed show the game's lines for the pet or animal in place of Effects. In the shop and at workstations, food and drinks with their own numbers show those. Made for Survival Log 1.2.24330.
 - 0.8.21: An item that makes a brew recipe drink on its own, like corn, shows that drink and its bottle size under Used in. Made for Survival Log 1.2.24311.
 - 0.8.20: The days of food on the satiety hover now count every use of food like compressed biscuits and oatmeal. Made for Survival Log 1.1.21671.

@@ -13,8 +13,8 @@ Description (Steam BBCode):
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.34.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
-[*]Subscribing doesn't put it in the game, and unsubscribing doesn't take it out. The guide shows how.[/*]
-[*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe.[/*]
+[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Survival Log knows a lot it never shows you. Info Pack adds that to the game's tooltips and windows, in the game's style. It only shows things, and never changes an item, a stat or a save.
@@ -46,8 +46,8 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\info-pack.log.
 [*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/zh/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.34.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
-[*]订阅不会把它装进游戏，取消订阅也不会移除它。教程里有做法。[/*]
-[*]适用于 Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。[/*]
+[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 Survival Log 知道很多信息，却从不显示给你。Info Pack 把这些信息加进游戏的提示和窗口里，风格和游戏一致。它只显示信息，从不改动物品、属性或存档。

@@ -44,6 +44,56 @@ function poll() {
   polls.forEach(function (fn) { fn(); });
 }
 
+// The browser's MutationObserver: a change to a watched element, or to anything inside it, waits on the watcher's queue
+// until deliver() hands it over.
+var watchers = [];
+
+class MutationObserver {
+  constructor(callback) {
+    this.callback = callback;
+    this.targets = [];
+    this.records = [];
+    watchers.push(this);
+  }
+
+  observe(target) { this.targets.push(target); }
+
+  takeRecords() { return this.records.splice(0); }
+}
+
+function mutated(el) {
+  for (var node = el; node; node = node.parentNode) {
+    watchers.forEach(function (w) { if (w.targets.indexOf(node) >= 0) w.records.push({ target: el, addedNodes: [] }); });
+  }
+}
+
+// Hands waiting changes to their watchers until none are left, as the browser does before it draws or does anything
+// else. False when they were still coming after 200 rounds, which in the game is a frozen page.
+function deliver() {
+  for (var round = 0; round < 200; round++) {
+    var due = watchers.filter(function (w) { return w.records.length; });
+
+    if (!due.length) return true;
+
+    due.forEach(function (w) { w.callback(w.takeRecords(), w); });
+  }
+
+  return false;
+}
+
+// Callbacks waiting for the next frame of a game page.
+var frameQueue = [];
+
+// The callbacks run in the order they were asked for, and changes are handed over after each one.
+function nextFrame() {
+  frameQueue.splice(0).forEach(function (fn) {
+    fn();
+    deliver();
+  });
+
+  return deliver();
+}
+
 class FakeEl {
   constructor(tag) {
     var el = this;
@@ -56,13 +106,22 @@ class FakeEl {
     this.attributes = {};
     this.className = '';
     this.id = '';
-    this.textContent = '';
+    this.text = '';
     this.classList = {
       add: function (name) { if (!el.classList.contains(name)) el.className = (el.className + ' ' + name).trim(); },
       remove: function (name) { el.className = el.className.split(' ').filter(function (c) { return c !== name; }).join(' '); },
       toggle: function (name, on) { if (on) el.classList.add(name); else el.classList.remove(name); },
       contains: function (name) { return el.className.split(' ').indexOf(name) >= 0; }
     };
+  }
+
+  // Setting an element's text throws out what was in it. Reading it back gives only its own text, not its children's.
+  get textContent() { return this.text; }
+
+  set textContent(value) {
+    this.children.slice().forEach(function (child) { child.remove(); });
+    this.text = String(value);
+    mutated(this);
   }
 
   get lastElementChild() { return this.children[this.children.length - 1] || null; }
@@ -79,6 +138,7 @@ class FakeEl {
     if (child.parentNode) child.remove();
     child.parentNode = this;
     this.children.push(child);
+    mutated(this);
 
     return child;
   }
@@ -90,6 +150,7 @@ class FakeEl {
 
     parent.children.splice(parent.children.indexOf(this), 1);
     this.parentNode = null;
+    mutated(parent);
   }
 
   after(node) {
@@ -174,7 +235,12 @@ function pageDoc(url) {
 }
 
 function gameFrame(src, url) {
-  var frame = { src: src, contentWindow: { addEventListener: function () {} }, contentDocument: pageDoc(url) };
+  var win = {
+    addEventListener: function () {},
+    MutationObserver: MutationObserver,
+    requestAnimationFrame: function (fn) { frameQueue.push(fn); }
+  };
+  var frame = { src: src, contentWindow: win, contentDocument: pageDoc(url) };
 
   frames.push(frame);
 
@@ -280,4 +346,43 @@ function sized(el, zoom) {
 
 function ownTip() {
   return document.getElementById('slip-own-tip');
+}
+
+// The backpack page with its app mounted and the game's item tooltip in it. tip.reads counts how often the tooltip
+// was redrawn, since each redraw reads the hovered item once.
+function backpackTip(url) {
+  var frame = gameFrame(url, url);
+  var doc = frame.contentDocument;
+  var tip = new FakeEl('div');
+  var name = tip.appendChild(new FakeEl('div'));
+  var hovered = { visible: true, item: null };
+
+  tip.className = 'tooltip';
+  tip.reads = 0;
+  tip.parentNode = document.body;
+  name.className = 'tooltip-name';
+  doc.createElement = document.createElement;
+  doc.createTextNode = document.createTextNode;
+  doc.querySelector = function (selector) { return selector === '.tooltip > .tooltip-name' ? name : null; };
+  mountApp(frame);
+  Object.defineProperty(doc.app._vnode.component.setupState, 'tooltipState', { get: function () { tip.reads++; return hovered; } });
+  tip.show = function (configId) {
+    hovered.item = { cfgId: configId };
+    mutated(tip);
+  };
+
+  return tip;
+}
+
+// Another script that also wants its line last in the tooltip, and puts it back whenever something lands after it.
+function rivalLine(tip) {
+  var line = new FakeEl('div');
+  var keepLast = function () { if (tip.lastElementChild !== line) tip.appendChild(line); };
+
+  new MutationObserver(keepLast).observe(tip);
+  keepLast();
+}
+
+function textOf(el) {
+  return el.textContent + el.children.map(textOf).join('');
 }

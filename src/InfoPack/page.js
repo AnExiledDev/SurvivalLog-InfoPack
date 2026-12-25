@@ -1069,16 +1069,54 @@
   function watchTooltip(win, tip, kind, redraw) {
     if (tip.__slipObserver) return;
 
-    tip.__slipObserver = new win.MutationObserver(function () {
+    redrawOnChange(win, tip, kind, { attributes: true, attributeFilter: ['style', 'class'], childList: true, characterData: true, subtree: true }, redraw);
+  }
+
+  // Redraws when something changes el: at once for the first change in a frame, and on the next frame for the rest of
+  // them. The limit is there because the browser hands over every change before it does anything else. If another
+  // script answers each of our redraws with a change of its own, redrawing every time never ends, and the whole UI
+  // freezes. A redraw left over from the last frame doesn't use up this frame's first one: the game moves its tooltip
+  // in a frame callback that runs after ours, and has to be answered before the frame is drawn (keepOnScreen).
+  function redrawOnChange(win, el, kind, changes, redraw) {
+    var isFrameAsked = false;
+    var isResting = false;
+    var isDue = false;
+
+    function draw() {
+      isDue = false;
+
+      if (!isFrameAsked) {
+        isFrameAsked = true;
+        win.requestAnimationFrame(onFrame);
+      }
+
       try {
         redraw();
       } catch (e) {
         diag(kind, e);
       }
 
-      settle(tip);
+      settle(el);
+    }
+
+    function onFrame() {
+      isFrameAsked = false;
+      isResting = false;
+
+      if (isDue) draw();
+    }
+
+    el.__slipObserver = new win.MutationObserver(function () {
+      if (isResting) {
+        isDue = true;
+
+        return;
+      }
+
+      isResting = true;
+      draw();
     });
-    tip.__slipObserver.observe(tip, { attributes: true, attributeFilter: ['style', 'class'], childList: true, characterData: true, subtree: true });
+    el.__slipObserver.observe(el, changes);
   }
 
   // Drops the changes waiting for a watched element's watcher. Called straight after our own drawing, in the same
@@ -1356,16 +1394,9 @@
     };
 
     trackPointer(win, doc);
-    tip.__slipObserver = new win.MutationObserver(function () {
-      try {
-        onCookingTipChanged(win, doc, tip);
-      } catch (e) {
-        diag('cooking recipe tooltip', e);
-      }
-
-      settle(tip);
+    redrawOnChange(win, tip, 'cooking recipe tooltip', { attributes: true, attributeFilter: ['style'], childList: true, characterData: true, subtree: true }, function () {
+      onCookingTipChanged(win, doc, tip);
     });
-    tip.__slipObserver.observe(tip, { attributes: true, attributeFilter: ['style'], childList: true, characterData: true, subtree: true });
   }
 
   // The tooltip's text without our block: what the page itself wrote.
@@ -1608,16 +1639,9 @@
     var grid = doc.__slipGrid && doc.__slipGrid.isConnected ? doc.__slipGrid : (doc.__slipGrid = doc.querySelector('.card-grid'));
 
     if (grid && !grid.__slipObserver) {
-      grid.__slipObserver = new win.MutationObserver(function () {
-        try {
-          patchPlanning(doc);
-        } catch (e) {
-          diag('planning observer', e);
-        }
-
-        settle(grid);
+      redrawOnChange(win, grid, 'planning observer', { childList: true, subtree: true }, function () {
+        patchPlanning(doc);
       });
-      grid.__slipObserver.observe(grid, { childList: true, subtree: true });
     }
 
     patchPlanning(doc);

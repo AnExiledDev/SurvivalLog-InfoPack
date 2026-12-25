@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.25
+
+- Made for Survival Log 1.2.25264.
+- Fixed: the game's windows could freeze if something else kept changing the same tooltip as Info Pack. One player had a freeze when eating food from a storage with R, and this may be what caused it.
+
 ## 0.8.24
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
