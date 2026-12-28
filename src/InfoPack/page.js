@@ -22,6 +22,8 @@
   // Some materials go into hundreds of recipes; even with the detail key held the tooltip has to fit the window.
   var DETAIL_LIST_ROWS = 12;
   // The game offsets its tooltips 15 page pixels from the cursor; EDGE keeps a moved one off the window's border.
+  // Finished tooltip blocks kept per page (blockFor).
+  var BLOCKS_KEPT = 40;
   var CURSOR_GAP = 15;
   var EDGE = 4;
   var SECONDS_PER_DAY = 86400;
@@ -34,8 +36,10 @@
     'border:1px solid rgba(220,188,120,.3);border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,230,180,.08)';
   var HAIRLINE = "content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,transparent 8%,#ffc83a 50%,transparent 92%);opacity:.75;pointer-events:none";
   var HOSTS = ['.tooltip', '#recipeTooltip', '#itemTooltip', '#itemTip', '#fuelTooltip', '#tooltip'];
-  var HOST_PANEL = HOSTS.map(function (host) { return host + ':has(>.slip-tip)'; }).join(',');
-  var HOST_LINE = HOSTS.map(function (host) { return host + ':has(>.slip-tip)::before'; }).join(',');
+  // drawBlock marks a tooltip with slip-host while our block is in it. :has(>.slip-tip) would say the same, but the
+  // browser checks a :has rule again on every change inside the tooltip.
+  var HOST_PANEL = HOSTS.map(function (host) { return host + '.slip-host'; }).join(',');
+  var HOST_LINE = HOSTS.map(function (host) { return host + '.slip-host::before'; }).join(',');
 
   var CSS = [
     HOST_PANEL + ',.slip-own-tip{' + PANEL + '}',
@@ -92,27 +96,27 @@
     '.tooltip.slip-own-effects .tooltip-attrs:not(:has(>.tooltip-attr>.value:not(.pos):not(.neg))){display:none}',
     '.tooltip.slip-own-home .tooltip-home,.tooltip.slip-own-home .tooltip-where,.tooltip.slip-own-home .tooltip-home-hint{display:none}',
     // What the game still shows above our block, in our type and colours.
-    '.tooltip:has(>.slip-tip)>.tooltip-category,.tooltip:has(>.slip-tip)>.tooltip-des{font-size:11.75px;color:#a89a82}',
-    '.tooltip:has(>.slip-tip) .tooltip-attrs{min-width:0;padding:0}',
-    '.tooltip:has(>.slip-tip) .tooltip-attr{font-size:11.75px;line-height:1.5}',
-    '.tooltip:has(>.slip-tip) .tooltip-attr .label,.tooltip:has(>.slip-tip) .tooltip-where-row .label{color:#a89a82;font-weight:normal}',
-    '.tooltip:has(>.slip-tip) .tooltip-attr .value,.tooltip:has(>.slip-tip) .tooltip-where-row .value{color:#f0e8d8;font-weight:700;font-variant-numeric:tabular-nums}',
-    '.tooltip:has(>.slip-tip) .tooltip-attr .value.pos{color:#b5e09a}',
-    '.tooltip:has(>.slip-tip) .tooltip-attr .value.neg{color:#ff9a90}',
-    '.tooltip:has(>.slip-tip) .tooltip-home{font-size:11.75px;color:#b5e09a;border-top:1px solid rgba(220,188,120,.16)}',
-    '.tooltip:has(>.slip-tip) .tooltip-home-hint{font-size:11px;color:#8f826c}',
+    '.tooltip.slip-host>.tooltip-category,.tooltip.slip-host>.tooltip-des{font-size:11.75px;color:#a89a82}',
+    '.tooltip.slip-host .tooltip-attrs{min-width:0;padding:0}',
+    '.tooltip.slip-host .tooltip-attr{font-size:11.75px;line-height:1.5}',
+    '.tooltip.slip-host .tooltip-attr .label,.tooltip.slip-host .tooltip-where-row .label{color:#a89a82;font-weight:normal}',
+    '.tooltip.slip-host .tooltip-attr .value,.tooltip.slip-host .tooltip-where-row .value{color:#f0e8d8;font-weight:700;font-variant-numeric:tabular-nums}',
+    '.tooltip.slip-host .tooltip-attr .value.pos{color:#b5e09a}',
+    '.tooltip.slip-host .tooltip-attr .value.neg{color:#ff9a90}',
+    '.tooltip.slip-host .tooltip-home{font-size:11.75px;color:#b5e09a;border-top:1px solid rgba(220,188,120,.16)}',
+    '.tooltip.slip-host .tooltip-home-hint{font-size:11px;color:#8f826c}',
     // A fixed tooltip of auto width narrows near the right border, so its size would change as it is moved there;
     // sized by its content it measures the same wherever keepOnScreen puts it.
-    '.tooltip:has(>.slip-tip){width:max-content;max-width:309px}',
-    '#recipeTooltip:has(>.slip-tip){width:max-content}',
+    '.tooltip.slip-host{width:max-content;max-width:309px}',
+    '#recipeTooltip.slip-host{width:max-content}',
     // The cooking page writes its recipe and item tooltips as plain lines; with our block below them, our header
     // stands in for those lines and the page's own text is kept but not shown.
     '#recipeTooltip.slip-headed{font-size:0}',
     '.slip-head{display:flex;flex-direction:column;gap:1px;font-size:11.75px;line-height:1.45;color:#a89a82;text-align:left;white-space:normal}',
     '.slip-head>.slip-own-name{margin-bottom:2px}',
-    '#itemTooltip:has(>.slip-tip),#itemTip:has(>.slip-tip),#fuelTooltip:has(>.slip-tip),#tooltip:has(>.slip-tip){width:max-content;max-width:309px}',
+    '#itemTooltip.slip-host,#itemTip.slip-host,#fuelTooltip.slip-host,#tooltip.slip-host{width:max-content;max-width:309px}',
     // These pages write their lines as one text with line breaks; the workbench's tip is markup, where it would add blank lines.
-    '#itemTooltip:has(>.slip-tip),#itemTip:has(>.slip-tip),#fuelTooltip:has(>.slip-tip){white-space:pre-line}',
+    '#itemTooltip.slip-host,#itemTip.slip-host,#fuelTooltip.slip-host{white-space:pre-line}',
     // A station's own item tooltip, for an item the station page has nothing to say about; it copies their look.
     '.slip-own-tip{position:fixed;display:none;z-index:2147483600;pointer-events:none;width:max-content;max-width:309px;padding:10px 12px;color:#cbbfa8;font-size:12px;line-height:1.5;text-align:left}',
     '.slip-own-name{color:#ffc83a;font-weight:bold;font-size:14px;text-shadow:0 0 12px rgba(255,200,58,.25)}',
@@ -183,6 +187,8 @@
   // only when its data changed.
   var dataVersion = 0;
   var isRepaintDue = false;
+  // Goes up on every poll. A tooltip's size is measured at least once a poll (placeOf).
+  var pollCount = 0;
   // The game's page iframes, a list the browser keeps current.
   var pageFrames = document.getElementsByTagName('iframe');
 
@@ -243,7 +249,7 @@
 
   function clearPage(doc) {
     doc.querySelectorAll(DRAWN).forEach(function (el) { el.remove(); });
-    ['slip-own-fresh', 'slip-own-effects', 'slip-own-home'].forEach(function (name) {
+    ['slip-host', 'slip-own-fresh', 'slip-own-effects', 'slip-own-home'].forEach(function (name) {
       doc.querySelectorAll('.' + name).forEach(function (el) { el.classList.remove(name); });
     });
     doc.querySelectorAll('.slip-headed').forEach(function (el) { el.classList.remove('slip-headed'); });
@@ -330,6 +336,8 @@
   }
 
   function repaint() {
+    pollCount++;
+
     try {
       patchPages();
     } catch (e) {
@@ -410,9 +418,13 @@
   }
 
   function say(key) {
+    var text = phrase(key);
+
+    if (text.indexOf('{') < 0) return text;
+
     var values = Array.prototype.slice.call(arguments, 1);
 
-    return phrase(key).replace(/\{(\d)\}/g, function (token, slot) { return values[slot]; });
+    return text.replace(/\{(\d)\}/g, function (token, slot) { return values[slot]; });
   }
 
   // say() for lines that hold item references: the phrase split into text and the parts put in its slots, so an icon
@@ -520,13 +532,16 @@
 
     tipSettings.order.forEach(function (key) {
       var mode = tipSettings.modes[key];
+
+      context.isOpen = isOpen(mode);
+
       var rows = mode === 'always' || mode === 'detail' ? sectionRows(key, context) : [];
 
       if (!rows.length) return;
 
       owned[key] = true;
 
-      if (!isOpen(mode)) {
+      if (!context.isOpen) {
         needsHint = true;
 
         return;
@@ -539,6 +554,7 @@
         if (!keys.detail) needsHint = true;
       }
 
+      rows = rows.map(function (row) { return typeof row === 'function' ? row() : row; });
       sections.push({ key: key, title: SECTION_TITLES[key] ? say(SECTION_TITLES[key]) : '', rows: rows });
     });
 
@@ -555,14 +571,42 @@
   // tipModel for one tooltip, built again only when the item, the page's own values or the plugin's data changed: the
   // game moves its tooltips on every mouse move, and each move draws the tooltip again.
   function cachedModel(holder, configId, page) {
-    var input = dataVersion + '|' + configId + '|' + JSON.stringify(page);
+    var seen = holder.__slipSeen;
 
-    if (holder.__slipModelFor !== input) {
-      holder.__slipModelFor = input;
+    if (!seen || seen.version !== dataVersion || seen.configId !== configId || !isSamePage(seen, page)) {
+      var live = page.live;
+
+      holder.__slipSeen = {
+        version: dataVersion,
+        configId: configId,
+        withEffects: page.withEffects,
+        hasLive: !!live,
+        days: live ? live.days : null,
+        expired: !!(live && live.expired),
+        polluted: !!(live && live.polluted),
+        stats: Array.isArray(page.stats) ? page.stats.slice() : null
+      };
       holder.__slipModel = configId > 0 ? tipModel(configId, page) : null;
     }
 
     return holder.__slipModel;
+  }
+
+  // seen holds copies, since the page may change its own objects in place.
+  function isSamePage(seen, page) {
+    var live = page.live;
+    var values = Array.isArray(page.stats) ? page.stats : null;
+
+    if (seen.withEffects !== page.withEffects || seen.hasLive !== !!live) return false;
+    if (live && (seen.days !== live.days || seen.expired !== !!live.expired || seen.polluted !== !!live.polluted)) return false;
+    if (!values || !seen.stats) return !values && !seen.stats;
+    if (values.length !== seen.stats.length) return false;
+
+    for (var i = 0; i < values.length; i++) {
+      if (values[i] !== seen.stats[i]) return false;
+    }
+
+    return true;
   }
 
   // What a model says as one text, worked out once per model. The stored text is not enumerable, so it stays out of it.
@@ -574,7 +618,8 @@
 
   // Rows are { chips } or { parts, cls, meta, metaCls, sub, subChips, bar }: parts are text and item references, meta
   // sits on the right in small type, sub is a second, quieter line, subChips a line of small stat chips, and bar (0 to
-  // 1) draws a bar before the text.
+  // 1) draws a bar before the text. The long lists give each row as a function that makes it, so an item used in
+  // hundreds of recipes only pays for the few rows shown.
   function sectionRows(key, context) {
     switch (key) {
       case 'effects': return effectRows(context);
@@ -687,8 +732,8 @@
     return times === Infinity ? null : times;
   }
 
-  // Recipes you could make right now come first, then a robot module's level and a bait's kind, so the three rows
-  // shown by default are the useful ones.
+  // Recipes you could make right now come first (worked out only while the section is open), then a robot module's
+  // level and a bait's kind, so the three rows shown by default are the useful ones.
   function usedInRows(context) {
     var ready = [];
     var other = [];
@@ -701,15 +746,19 @@
 
     (context.wiki.use || []).forEach(function (use) {
       if (use.k === 'bench' && use.out > 0) {
-        var times = timesCraftable(use.need);
+        var times = context.isOpen ? timesCraftable(use.need) : null;
 
-        (times > 0 ? ready : rest).push({
-          parts: [itemRef(use.out)],
-          meta: times > 0 ? say('makeNow', times) : say('useBench'),
-          metaCls: times > 0 ? 'slip-good' : 'slip-dim'
+        (times > 0 ? ready : rest).push(function () {
+          return {
+            parts: [itemRef(use.out)],
+            meta: times > 0 ? say('makeNow', times) : say('useBench'),
+            metaCls: times > 0 ? 'slip-good' : 'slip-dim'
+          };
         });
       } else if (use.k === 'cook' && use.out > 0) {
-        rest.push({ parts: [itemRef(use.out)], meta: use.t > 0 ? say('useCookTime', formatSeconds(use.t)) : say('useCook'), metaCls: 'slip-dim', subChips: dishChips(use.out) });
+        rest.push(function () {
+          return { parts: [itemRef(use.out)], meta: use.t > 0 ? say('useCookTime', formatSeconds(use.t)) : say('useCook'), metaCls: 'slip-dim', subChips: dishChips(use.out) };
+        });
       } else if (use.k === 'brew') {
         rest.push.apply(rest, brewRows(use));
       }
@@ -797,10 +846,10 @@
     var rows = [];
 
     (context.wiki.make || []).forEach(function (make) {
-      if (make.k === 'bench' && make.need) rows.push({ parts: sayParts('makeBench', itemList(make.need)) });
-      else if (make.k === 'cook' && make.need) rows.push({ parts: sayParts('makeCook', itemList(make.need)), meta: make.t > 0 ? formatSeconds(make.t) : '', metaCls: 'slip-dim' });
-      else if (make.k === 'plant' && make.from > 0) rows.push({ parts: sayParts('makePlant', itemRef(make.from)) });
-      else if (make.k === 'shred' && make.from > 0) rows.push({ parts: sayParts('makeShred', itemRef(make.from)), meta: make.n > 1 ? 'x' + make.n : '', metaCls: 'slip-dim' });
+      if (make.k === 'bench' && make.need) rows.push(function () { return { parts: sayParts('makeBench', itemList(make.need)) }; });
+      else if (make.k === 'cook' && make.need) rows.push(function () { return { parts: sayParts('makeCook', itemList(make.need)), meta: make.t > 0 ? formatSeconds(make.t) : '', metaCls: 'slip-dim' }; });
+      else if (make.k === 'plant' && make.from > 0) rows.push(function () { return { parts: sayParts('makePlant', itemRef(make.from)) }; });
+      else if (make.k === 'shred' && make.from > 0) rows.push(function () { return { parts: sayParts('makeShred', itemRef(make.from)), meta: make.n > 1 ? 'x' + make.n : '', metaCls: 'slip-dim' }; });
     });
 
     return rows;
@@ -831,28 +880,58 @@
     var box = ownChild(tip, '__slipBox', 'slip-tip');
 
     if (!model || (!model.sections.length && !model.hint)) {
-      if (box) box.remove();
+      if (box) {
+        box.remove();
+        forgetSize(tip);
+      }
 
       tip.__slipBox = null;
+      setClass(tip, 'slip-host', false);
 
       return false;
     }
 
-    if (!box) {
-      box = doc.createElement('div');
-      box.className = 'slip-tip';
+    if (!box || box.__slipKey !== modelKey(model)) {
+      var next = blockFor(doc, model);
+
+      if (box) box.remove();
+
+      box = next;
+      forgetSize(tip);
     }
 
     tip.__slipBox = box;
 
     if (tip.lastElementChild !== box) tip.appendChild(box);
 
+    setClass(tip, 'slip-host', true);
+
+    return true;
+  }
+
+  // The block for a model. The last BLOCKS_KEPT of a page are kept, so going back over the same items, or pressing the
+  // detail key again, puts a finished block back with its icons loaded instead of building it from nothing.
+  function blockFor(doc, model) {
+    var blocks = doc.__slipBlocks || (doc.__slipBlocks = new Map());
     var key = modelKey(model);
+    var box = blocks.get(key);
 
-    if (box.__slipKey === key) return true;
+    // A block can only be in one tooltip at a time.
+    if (!box || box.parentNode) box = buildBlock(doc, model);
 
-    box.__slipKey = key;
-    box.textContent = '';
+    // A Map lists its keys in the order they went in, so the first one is the block used longest ago.
+    blocks.delete(key);
+    blocks.set(key, box);
+    if (blocks.size > BLOCKS_KEPT) blocks.delete(blocks.keys().next().value);
+
+    return box;
+  }
+
+  function buildBlock(doc, model) {
+    var box = doc.createElement('div');
+
+    box.className = 'slip-tip';
+    box.__slipKey = modelKey(model);
     box.classList.toggle('slip-hint-only', !model.sections.length);
     model.sections.forEach(function (section) { box.appendChild(sectionElement(doc, section)); });
 
@@ -862,7 +941,7 @@
       addElement(doc, hint, 'span', 'slip-key').textContent = model.hint;
     }
 
-    return true;
+    return box;
   }
 
   // A node of ours directly under parent, kept on the parent in slot so finding it again costs no search. Only this
@@ -967,8 +1046,12 @@
     setClass(tip, 'slip-own-home', !!(model && model.owns.home));
   }
 
-  function setClass(el, className, isOn) {
-    if (el.classList.contains(className) !== isOn) el.classList.toggle(className, isOn);
+  // The tooltip classes all change what it shows, and so its size.
+  function setClass(tip, className, isOn) {
+    if (tip.classList.contains(className) === isOn) return;
+
+    tip.classList.toggle(className, isOn);
+    forgetSize(tip);
   }
 
   // ===== Keeping a tooltip on screen =====
@@ -982,22 +1065,50 @@
 
     if (tip.style.display === 'none') {
       tip.__slipZoom = 0;
+      forgetSize(tip);
 
       return;
     }
 
-    var rect = tip.getBoundingClientRect();
-
-    if (!rect.width || !rect.height) return;
-
-    var zoom = zoomFor(win, tip);
     var pointer = win.__slipPointer;
     var hasPointer = !!(pointer && pointer.isKnown);
-    var left = hasPointer ? besideCursor(pointer.x, rect.width, win.innerWidth, CURSOR_GAP * zoom) : insideWindow(rect.left, rect.width, win.innerWidth);
-    var top = hasPointer ? besideCursor(pointer.y, rect.height, win.innerHeight, CURSOR_GAP * zoom) : insideWindow(rect.top, rect.height, win.innerHeight);
+    var place = hasPointer ? placeOf(win, tip) : measure(win, tip);
+
+    if (!place) return;
+
+    var zoom = place.zoom;
+    var left = hasPointer ? besideCursor(pointer.x, place.width, place.roomX, CURSOR_GAP * zoom) : insideWindow(place.left, place.width, place.roomX);
+    var top = hasPointer ? besideCursor(pointer.y, place.height, place.roomY, CURSOR_GAP * zoom) : insideWindow(place.top, place.height, place.roomY);
 
     // Sizes and the cursor are window pixels; the tooltip's left and top are in its zoomed page's own pixels.
     moveTip(tip, left / zoom, top / zoom);
+  }
+
+  // The tooltip's size and the window's. Measuring makes the browser lay the page out on the spot, and the game moves
+  // its tooltip on every mouse move, so one measurement is kept until the tooltip's content changes (forgetSize) or the
+  // next poll. Without our block a tooltip has no fixed width and narrows near the window's edge, so that one is
+  // measured every time.
+  function placeOf(win, tip) {
+    var place = tip.__slipPlace;
+
+    if (place && place.poll === pollCount) return place;
+
+    place = measure(win, tip);
+    tip.__slipPlace = tip.__slipBox || tip.id === 'slip-own-tip' ? place : null;
+
+    return place;
+  }
+
+  function measure(win, tip) {
+    var rect = tip.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return null;
+
+    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, roomX: win.innerWidth, roomY: win.innerHeight, zoom: zoomFor(win, tip), poll: pollCount };
+  }
+
+  function forgetSize(tip) {
+    tip.__slipPlace = null;
   }
 
   function besideCursor(at, size, room, gap) {
@@ -1049,9 +1160,11 @@
 
   // The cursor as the page last saw it, read in the capture phase so it is current before the game's handlers run.
   function trackPointer(win, doc) {
-    if (win.__slipPointer) return;
+    // The browser keeps the window when a new frame's empty page gives way to the real one, but the listeners go with
+    // the empty page.
+    if (win.__slipPointer && win.__slipPointer.doc === doc) return;
 
-    var pointer = { x: 0, y: 0, isKnown: false };
+    var pointer = { doc: doc, x: 0, y: 0, isKnown: false };
     var follow = function (e) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
@@ -1106,7 +1219,9 @@
       if (isDue) draw();
     }
 
-    el.__slipObserver = new win.MutationObserver(function () {
+    el.__slipObserver = new win.MutationObserver(function (records) {
+      if (!isOnlyMove(records, el)) forgetSize(el);
+
       if (isResting) {
         isDue = true;
 
@@ -1117,6 +1232,15 @@
       draw();
     });
     el.__slipObserver.observe(el, changes);
+  }
+
+  // The game moves a tooltip by writing its style, which leaves its size as it was.
+  function isOnlyMove(records, tip) {
+    for (var i = 0; i < records.length; i++) {
+      if (records[i].target !== tip || records[i].attributeName !== 'style') return false;
+    }
+
+    return true;
   }
 
   // Drops the changes waiting for a watched element's watcher. Called straight after our own drawing, in the same
@@ -1181,11 +1305,11 @@
 
     if (!tip) return;
 
-    var redraw = function () {
+    var redraw = tip.__slipRedraw || (tip.__slipRedraw = function () {
       var setup = vueSetup(doc);
 
       if (setup && features) draw(setup, tip);
-    };
+    });
 
     trackPointer(win, doc);
     watchTooltip(win, tip, kind + ' tooltip observer', redraw);
@@ -1252,7 +1376,9 @@
   }
 
   // One .grid-container per visible side, in order, whose .item children follow that side's items array. Any
-  // mismatch (a redraw in flight) skips the side until the next poll rather than mark the wrong slot.
+  // mismatch (a redraw in flight) skips the side until the next poll rather than mark the wrong slot. The game puts a
+  // new items array in on every change, so a side with the same array, the same cells and the same data from the plugin
+  // still has the right marks and is left alone.
   function patchBackpackSlots(doc, setup) {
     var sides = setup.visibleSides;
     // A list the browser keeps current, kept on the document instead of searching it each poll.
@@ -1265,9 +1391,17 @@
     for (var s = 0; s < sides.length; s++) {
       var bag = setup.getBag(sides[s]);
       var items = bag && bag.items ? bag.items : [];
-      var cells = grids[s].querySelectorAll(':scope > .item');
+      var grid = grids[s];
+      var marked = grid.__slipMarked;
+
+      if (marked && marked.items === items && marked.length === items.length && marked.version === dataVersion) continue;
+
+      var cells = grid.querySelectorAll(':scope > .item');
 
       if (cells.length !== items.length) continue;
+
+      watchCells(doc, grid);
+      grid.__slipMarked = { items: items, length: items.length, version: dataVersion };
 
       for (var i = 0; i < cells.length; i++) {
         var item = items[i];
@@ -1277,6 +1411,15 @@
         setChip(cells[i], doc, !!(features.wanted && wanted.aid[item.cfgId] > 0), 'slip-wanted', '\u2605');
       }
     }
+  }
+
+  // The game adding, moving or removing a cell has the side marked again on the next poll. Our own marks sit inside the
+  // cells, so they do not wake this.
+  function watchCells(doc, grid) {
+    if (grid.__slipCells) return;
+
+    grid.__slipCells = new doc.defaultView.MutationObserver(function () { grid.__slipMarked = null; });
+    grid.__slipCells.observe(grid, { childList: true });
   }
 
   // Red for food that spoils within a day. Amber under three days, but only once half the item's shelf life is gone,
@@ -1467,7 +1610,10 @@
     var isDrawn = drawBlock(doc, tip, model);
     var width = isDrawn ? COOKING_TIP_WIDTH : '';
 
-    if (tip.style.maxWidth !== width) tip.style.maxWidth = width;
+    if (tip.style.maxWidth !== width) {
+      tip.style.maxWidth = width;
+      forgetSize(tip);
+    }
 
     drawCookingHead(doc, tip, isDrawn ? cookingHeadLines(tip, model) : null);
 
@@ -1511,7 +1657,7 @@
     var head = ownChild(tip, '__slipHead', 'slip-head');
     var isHeaded = !!lines;
 
-    if (tip.classList.contains('slip-headed') !== isHeaded) tip.classList.toggle('slip-headed', isHeaded);
+    setClass(tip, 'slip-headed', isHeaded);
 
     if (!lines) {
       if (head) head.remove();
@@ -1541,6 +1687,7 @@
     head.__slipLines = lines;
     head.__slipKey = key;
     head.textContent = '';
+    forgetSize(tip);
     addElement(doc, head, 'div', 'slip-own-name').textContent = lines.name;
     lines.rest.forEach(function (line) { addElement(doc, head, 'div', '').textContent = line; });
 
@@ -1839,7 +1986,7 @@
     var name = ownChild(own, '__slipName', 'slip-own-name');
     var text = known && known[0] ? known[0] : '';
 
-    if (name.textContent !== text) name.textContent = text;
+    setLine(own, name, text);
 
     drawNote(doc, own, note);
     askWhere(configId);
@@ -1866,7 +2013,7 @@
   var TAGGED = '[data-slip-item],[data-slip-name],[data-slip-tip]';
 
   function patchTagged(win, doc) {
-    if (win.__slipTagged) {
+    if (win.__slipTagged && win.__slipTagged.doc === doc) {
       // Held keys and late breakdown rows change what the tooltip says, so a shown one is drawn again each poll.
       if (isTaggedHover(win)) redrawTagged(win, doc);
 
@@ -1875,7 +2022,7 @@
 
     if (!doc.body) return;
 
-    var hover = { configId: 0, text: '', since: 0, isPressed: false };
+    var hover = { doc: doc, configId: 0, text: '', since: 0, isPressed: false };
     var redraw = function () { redrawTagged(win, doc); };
 
     win.__slipTagged = hover;
@@ -2012,8 +2159,16 @@
     if (own.style.zoom === value) return;
 
     own.style.zoom = value;
+    forgetSize(own);
     // keepOnScreen reads a shown tooltip's zoom once, and this one has a new zoom.
     own.__slipZoom = 0;
+  }
+
+  function setLine(own, line, text) {
+    if (line.textContent === text) return;
+
+    line.textContent = text;
+    forgetSize(own);
   }
 
   function drawNote(doc, own, note) {
@@ -2026,7 +2181,7 @@
       own.__slipNote = line;
     }
 
-    if (line.textContent !== (note || '')) line.textContent = note || '';
+    setLine(own, line, note || '');
 
     var display = note ? 'block' : 'none';
 
@@ -2042,7 +2197,7 @@
     zoomOwn(own, zoom);
     var name = ownChild(own, '__slipName', 'slip-own-name');
 
-    if (name.textContent !== text) name.textContent = text;
+    setLine(own, name, text);
 
     drawNote(doc, own, note);
     drawBlock(doc, own, null);
@@ -2212,25 +2367,11 @@
   }
 
   // The game's pages are same-origin iframes of this document, created and dropped whenever the game likes. Which
-  // pages match a frame is worked out again only when its address changes.
+  // pages match a frame is worked out once per document it loads.
   function patchPages() {
-    if (!features) return;
+    if (!features || !etk) return;
 
-    for (var i = 0; i < pageFrames.length; i++) {
-      var frame = pageFrames[i];
-      var src = addressOf(frame);
-
-      if (frame.__slipSrc !== src) {
-        frame.__slipSrc = src;
-        frame.__slipPages = PAGES.filter(function (page) { return page.pattern.test(src); });
-      }
-
-      for (var p = 0; p < frame.__slipPages.length; p++) {
-        if (frame.__slipPages[p].isOn()) patchFrame(frame, frame.__slipPages[p], src);
-      }
-
-      watchTagged(frame);
-    }
+    for (var i = 0; i < pageFrames.length; i++) patchFrame(pageFrames[i]);
 
     // Other mods' panels drawn over the game (Storage Hub's) live in this page itself, not in a game page.
     watchTaggedHere();
@@ -2242,7 +2383,7 @@
     } catch (e) {}
   }
 
-  function patchFrame(frame, page, src) {
+  function patchFrame(frame) {
     var win = null;
     var doc = null;
 
@@ -2251,11 +2392,44 @@
       doc = frame.contentDocument;
     } catch (e) {}
 
-    if (!win || !doc) return diag('page access', 'cannot reach ' + src);
-    // Between the game setting a frame's src and the page loading, the frame still holds an empty about:blank page.
-    if (doc.readyState === 'loading' || !page.pattern.test(addressOf(frame, doc))) return;
-    if (page.isFor && !page.isFor(win, src)) return;
+    if (!win || !doc) return reportUnreachable(frame);
 
+    if (frame.__slipDoc !== doc) {
+      if (doc.readyState === 'loading') return;
+
+      // Between the game setting a frame's src and the page loading, the frame still holds an empty about:blank page,
+      // which no pattern matches.
+      frame.__slipDoc = doc;
+      frame.__slipSrc = addressOf(frame, doc);
+      frame.__slipPages = pagesFor(frame.__slipSrc);
+      frame.__slipWasShown = false;
+    }
+
+    // The game hides a closed page's frame and keeps it. Once it has been patched while it showed there is nothing to do
+    // in it until it shows again.
+    var isHidden = !!frame.style && frame.style.display === 'none';
+
+    if (isHidden && frame.__slipWasShown) return;
+
+    for (var p = 0; p < frame.__slipPages.length; p++) {
+      var page = frame.__slipPages[p];
+
+      if (page.isOn() && (!page.isFor || page.isFor(win, frame.__slipSrc))) runPatch(page, win, doc);
+    }
+
+    // Every page gets the tagged-row watcher, patched by this mod or not; it costs nothing until a tagged row shows.
+    try {
+      patchTagged(win, doc);
+    } catch (e) {}
+
+    if (!isHidden) frame.__slipWasShown = true;
+  }
+
+  function pagesFor(src) {
+    return PAGES.filter(function (page) { return page.pattern.test(src); });
+  }
+
+  function runPatch(page, win, doc) {
     try {
       addStyle(doc);
       page.patch(win, doc);
@@ -2264,14 +2438,10 @@
     }
   }
 
-  // Every page gets the tagged-row watcher, patched by this mod or not; it costs nothing until a tagged row shows.
-  function watchTagged(frame) {
-    try {
-      var win = frame.contentWindow;
-      var doc = frame.contentDocument;
+  function reportUnreachable(frame) {
+    var src = addressOf(frame);
 
-      if (win && doc && doc.readyState !== 'loading') patchTagged(win, doc);
-    } catch (e) {}
+    if (pagesFor(src).some(function (page) { return page.isOn(); })) diag('page access', 'cannot reach ' + src);
   }
 
   setInterval(repaint, POLL_MS);

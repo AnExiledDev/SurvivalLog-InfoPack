@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.27
+
+- Made for Survival Log 1.2.25264.
+- Fixed: moving the mouse over items could make the bag stutter, most of all with long tooltips. A tooltip that follows the mouse now takes much less work.
+- Info Pack does much less work while a bag is open and nothing in it changes, and leaves closed screens alone.
+- Holding or tapping the detail key redraws the tooltip faster.
+- Counting what you have at home no longer goes looking for your storages each time. It only does that after your furniture changes.
+
 ## 0.8.26
 
 - Made for Survival Log 1.2.25264.

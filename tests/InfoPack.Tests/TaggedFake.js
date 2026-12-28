@@ -61,9 +61,10 @@ class MutationObserver {
   takeRecords() { return this.records.splice(0); }
 }
 
-function mutated(el) {
+// attribute names the attribute that changed; without one the change is to the content.
+function mutated(el, attribute) {
   for (var node = el; node; node = node.parentNode) {
-    watchers.forEach(function (w) { if (w.targets.indexOf(node) >= 0) w.records.push({ target: el, addedNodes: [] }); });
+    watchers.forEach(function (w) { if (w.targets.indexOf(node) >= 0) w.records.push({ target: el, addedNodes: [], attributeName: attribute || null }); });
   }
 }
 
@@ -226,11 +227,12 @@ function pageDoc(url) {
     readyState: 'complete',
     app: app,
     stateReads: 0,
+    listeners: {},
     getElementById: function (id) { return id === 'app' ? app : null; },
     getElementsByClassName: function () { return []; },
     querySelector: function () { return null; },
     querySelectorAll: function () { return []; },
-    addEventListener: function () {}
+    addEventListener: function (type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); }
   };
 }
 
@@ -238,9 +240,14 @@ function gameFrame(src, url) {
   var win = {
     addEventListener: function () {},
     MutationObserver: MutationObserver,
+    innerWidth: 1920,
+    innerHeight: 1080,
+    getComputedStyle: window.getComputedStyle,
     requestAnimationFrame: function (fn) { frameQueue.push(fn); }
   };
-  var frame = { src: src, contentWindow: win, contentDocument: pageDoc(url) };
+  var frame = { src: src, contentWindow: win, contentDocument: pageDoc(url), style: { display: 'block' } };
+
+  frame.contentDocument.defaultView = win;
 
   frames.push(frame);
 
@@ -372,6 +379,56 @@ function backpackTip(url) {
   };
 
   return tip;
+}
+
+// The cursor moving over a game page.
+function moveCursor(frame, x, y) {
+  frame.contentDocument.listeners.mousemove.forEach(function (fn) { fn({ clientX: x, clientY: y }); });
+}
+
+// The backpack page with its tooltip up, a box for it, and counts of how often it was measured. tip.move is the game
+// putting the tooltip somewhere else.
+function measuredTip(url) {
+  var tip = backpackTip(url);
+
+  tip.frame = frames[frames.length - 1];
+  tip.measures = 0;
+  tip.size = { width: 200, height: 300 };
+  tip.getBoundingClientRect = function () {
+    tip.measures++;
+
+    return { left: 0, top: 0, width: tip.size.width, height: tip.size.height };
+  };
+  tip.move = function (x, y) {
+    moveCursor(tip.frame, x, y);
+    tip.style.left = (x + 15) + 'px';
+    tip.style.top = (y + 15) + 'px';
+    mutated(tip, 'style');
+  };
+
+  return tip;
+}
+
+// The backpack page with one bag of items, a cell for each. grid.searches counts how often the marks were gone over.
+function bagGrid(url, configIds) {
+  var frame = gameFrame(url, url);
+  var doc = frame.contentDocument;
+  var grid = new FakeEl('div');
+  var bag = { items: [] };
+
+  grid.searches = 0;
+  grid.querySelectorAll = function () { grid.searches++; return grid.children.slice(); };
+  grid.cell = function () { return grid.appendChild(new FakeEl('div')); };
+  grid.put = function (ids) { bag.items = ids.map(function (id) { return { cfgId: id, shelfLifeDays: -1 }; }); };
+  grid.marks = function () { return grid.children.map(function (cell) { return cell.children.length; }).join(','); };
+  grid.frame = frame;
+  configIds.forEach(grid.cell);
+  grid.put(configIds);
+  doc.createElement = document.createElement;
+  doc.getElementsByClassName = function () { return [grid]; };
+  doc.app._vnode = { component: { setupState: { visibleSides: ['A'], getBag: function () { return bag; } } } };
+
+  return grid;
 }
 
 // Another script that also wants its line last in the tooltip, and puts it back whenever something lands after it.

@@ -23,7 +23,8 @@ internal sealed class TipKeys
         _where = where;
     }
 
-    public HeldKeys Read() => new(IsHeld(_detail), IsHeld(_where));
+    /// <summary>Runs every frame, so with nothing pressed at all it asks Unity once instead of once per key.</summary>
+    public HeldKeys Read() => Input.anyKey ? new(IsHeld(_detail), IsHeld(_where)) : default;
 
     /// <summary>The name the tooltip hint shows for a key: "Shift" for either Shift key, and so on.</summary>
     public static string Display(KeyCode key) => KeyNames.Display(key.ToString());

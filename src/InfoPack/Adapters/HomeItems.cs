@@ -17,7 +17,8 @@ namespace InfoPack.Adapters;
 /// reads), with home meaning the pool the game's crafting draws from: the player's bag, every storage on the home map
 /// and its home group, and the workbench drawer. Read only. One instance is read again at every count into the same
 /// buffers, and the cache and the furniture list are read straight from the game's memory, so a count makes no
-/// interop object per stack or per storage. If that memory is ever not laid out as expected, the count goes through
+/// interop object per stack or per storage. The storages are only looked for again when the furniture changed
+/// (<see cref="FurnitureStamp"/>). If that memory is ever not laid out as expected, the count goes through
 /// the game's objects instead, as it always did, and says so once in the log. What a read finds is only good for the
 /// frame it was taken in.
 /// </summary>
@@ -35,18 +36,24 @@ internal sealed unsafe class HomeItems : IHomeItems
     private Il2CppItems? _cache;
     private long _playerId;
 
+    // The stamp the storages above were found for; null when they have to be found again.
+    private ulong? _storagesFor;
+
     // The memory reader, learned at the first read; off for good after anything unexpected.
     private bool _hasLearned;
     private bool _isDirect;
     private RawDictionary? _owners;
     private RawDictionary? _held;
     private RawList? _furniture;
+    private RawList? _agents;
+    private IntPtr _furnitureClass;
     private IntPtr _itemClass;
     private int _ownerIdAt;
     private int _itemCountAt;
     private int _itemConfigIdAt;
     private int _instanceIdAt;
     private int _agentConfigIdAt;
+    private int _mapConfigIdAt;
 
     public HomeItems(Action<string> log)
     {
@@ -56,37 +63,84 @@ internal sealed unsafe class HomeItems : IHomeItems
     /// <summary>False until a save is loaded. On true, the storages and their stacks can be asked for this frame.</summary>
     public bool TryRead()
     {
-        _storageIds.Clear();
-        _homeIds.Clear();
-        _furnitureConfigIds.Clear();
         _heldByOwner.Clear();
         _cache = ItemCache();
 
         var agents = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager;
         var player = agents?.GetLeadingRole();
 
-        if (_cache == null || agents == null || player == null) return false;
+        if (_cache == null || agents == null || player == null)
+        {
+            ForgetStorages();
+
+            return false;
+        }
 
         Learn(_cache);
         _playerId = player.InstanceId;
-        AddStorage(_playerId);
-        AddStorage(WorkbenchDrawerConfig.DrawerOwnerId);
 
-        // The same call and scope the game's GetAvailableItemCount uses for crafting: hidden storages count too.
-        var found = agents.GetFurnituresWithBag(agents.GetHomeMapId(), false, true, false);
+        // What is staged in the neighbor's basket is going to her, so it is not counted as at home. The game's
+        // storage query includes the basket; its config id is 0 when there is none.
+        var basketId = NeighborRules.GetBasketFurnitureId();
+        var homeMapId = agents.GetHomeMapId();
+        var stamp = StampOf(agents, homeMapId, basketId);
 
-        if (found != null && found.Count > 0)
+        if (stamp == null || stamp != _storagesFor)
         {
-            // What is staged in the neighbor's basket is going to her, so it is not counted as at home. The game's
-            // storage query includes the basket; its config id is 0 when there is none.
-            var basketId = NeighborRules.GetBasketFurnitureId();
-
-            if (!_isDirect || !TryAddFurnitureDirect(found.Pointer, basketId)) AddFurniture(found, basketId);
+            FindStorages(agents, homeMapId, basketId);
+            _storagesFor = _isDirect ? stamp : null;
         }
 
         if (_isDirect) TryFindHeldDirect();
 
         return true;
+    }
+
+    private void ForgetStorages()
+    {
+        _storageIds.Clear();
+        _homeIds.Clear();
+        _furnitureConfigIds.Clear();
+        _storagesFor = null;
+    }
+
+    private void FindStorages(AgentManager agents, int homeMapId, int basketId)
+    {
+        ForgetStorages();
+        AddStorage(_playerId);
+        AddStorage(WorkbenchDrawerConfig.DrawerOwnerId);
+
+        // The same call and scope the game's GetAvailableItemCount uses for crafting: hidden storages count too.
+        var found = agents.GetFurnituresWithBag(homeMapId, false, true, false);
+
+        if (found == null || found.Count == 0) return;
+
+        if (!_isDirect || !TryAddFurnitureDirect(found.Pointer, basketId)) AddFurniture(found, basketId);
+    }
+
+    /// <summary>What the storages depend on right now, or null when it cannot be read and they have to be found again.</summary>
+    private ulong? StampOf(AgentManager agents, int homeMapId, int basketId)
+    {
+        var list = _isDirect && _mapConfigIdAt > 0 ? agents.agentList : null;
+
+        if (list == null) return null;
+
+        _agents ??= RawList.Learn(IL2CPP.il2cpp_object_get_class(list.Pointer));
+
+        if (_agents == null || !_agents.TryOpen(list.Pointer, out var items, out var count)) return null;
+
+        var stamp = new FurnitureStamp(_playerId, homeMapId, basketId);
+
+        for (var i = 0; i < count; i++)
+        {
+            var agent = RawList.Item(items, i);
+
+            if (agent == IntPtr.Zero || *(IntPtr*)agent != _furnitureClass) continue;
+
+            stamp.Add(*(long*)(agent + _instanceIdAt), *(int*)(agent + _agentConfigIdAt), *(int*)(agent + _mapConfigIdAt));
+        }
+
+        return stamp.Value;
     }
 
     public IReadOnlyList<long> HomeStorageIds() => _storageIds;
@@ -317,6 +371,8 @@ internal sealed unsafe class HomeItems : IHomeItems
             _itemConfigIdAt = RawDictionary.FieldOffset(_itemClass, "<ItemConfigId>k__BackingField");
             _instanceIdAt = RawDictionary.FieldOffset(Il2CppClassPointerStore<BaseEntity>.NativeClassPtr, "<InstanceId>k__BackingField");
             _agentConfigIdAt = RawDictionary.FieldOffset(Il2CppClassPointerStore<BaseAgent>.NativeClassPtr, "<AgentConfigId>k__BackingField");
+            _furnitureClass = Il2CppClassPointerStore<Furniture>.NativeClassPtr;
+            _mapConfigIdAt = RawDictionary.FieldOffset(_furnitureClass, "<MapConfigId>k__BackingField");
             _isDirect = _owners != null && _held != null && _itemClass != IntPtr.Zero
                 && _ownerIdAt > 0 && _itemCountAt > 0 && _itemConfigIdAt > 0 && _instanceIdAt > 0 && _agentConfigIdAt > 0;
         }
@@ -334,6 +390,7 @@ internal sealed unsafe class HomeItems : IHomeItems
     private bool GiveUp(string what)
     {
         _isDirect = false;
+        _storagesFor = null;
         _heldByOwner.Clear();
         _log("could not read " + what + " directly, counting through the game's objects instead (reported once)");
 
