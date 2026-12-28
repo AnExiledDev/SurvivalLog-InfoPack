@@ -18,7 +18,7 @@ public class TextsTests
         { "secFresh", "Freshness" },
         { "secHome", "At home" },
         { "secUsedIn", "Used in" },
-        { "secGrow", "Growing" },
+        { "secGrow", "How it grows" },
         { "secValue", "Value" },
         { "secMadeFrom", "Made from" },
         { "secBreaks", "Breaks down into" },
@@ -34,8 +34,6 @@ public class TextsTests
         { "freshBase", "Keeps {0} when fresh" },
         { "freshRots", "Rots into {0}" },
         { "spoiled", "Spoiled" },
-        { "homeCount", "{0} at home" },
-        { "where", "{0}: {1}" },
         { "whereNone", "None stored at home" },
         { "makeNow", "can make {0} now" },
         { "useBench", "Workbench" },
@@ -45,28 +43,26 @@ public class TextsTests
         { "useBrewMix", "In a barrel: {0} satiety and {1} mood each, {2} for one bottle" },
         { "useBrewMood", "In a barrel: {0} mood each, no satiety" },
         { "more", "+{0} more" },
-        { "growTime", "Grows in {0}" },
-        { "growHarvest", "Harvest within {0}" },
-        { "growLight", "Light: {0}" },
-        { "lightLow", "low" },
-        { "lightMid", "medium" },
-        { "lightHigh", "high" },
+        { "growTime", "Grows in" },
+        { "growHarvest", "Harvest within" },
+        { "growLight", "Light needed" },
+        { "lightLow", "A little" },
+        { "lightMid", "Some" },
+        { "lightHigh", "A lot" },
         { "growCold", "Cold resistant" },
-        { "growYield", "Yields {0}" },
-        { "growSeed", "{0} chance of a seed" },
-        { "valueTrade", "Trade value {0}" },
-        { "valueWeight", "Weight {0}" },
-        { "valuePerKg", "{0} trade value per kg" },
-        { "satietyPerKg", "{0} satiety per kg" },
-        { "makeBench", "Workbench: {0}" },
-        { "makeCook", "Cooking: {0}" },
+        { "growYield", "Yields" },
+        { "growSeed", "Seed chance" },
+        { "valueTrade", "Trade value" },
+        { "valueWeight", "Weight" },
+        { "valuePerKg", "Trade value per kg" },
+        { "satietyPerKg", "Satiety per kg" },
         { "makePlant", "Harvest of {0}" },
         { "makeShred", "Shredding {0}" },
-        { "fuelBurn", "Burn value {0}" },
-        { "fuelCook", "Cooks for {0}" },
-        { "fuelHeat", "Heats for {0}" },
-        { "fuelPower", "Runs a generator for {0}" },
-        { "span", "{0} to {1}" },
+        { "fuelBurn", "Burn value" },
+        { "fuelCook", "Cooks for" },
+        { "fuelHeat", "Heats for" },
+        { "fuelPower", "Runs a generator for" },
+        { "span", "{0} - {1}" },
         { "hintMore", "{0}: more" },
         { "hintWhere", "{0}: where" },
         { "wantWish", "You're craving this" },
@@ -90,7 +86,7 @@ public class TextsTests
     [MemberData(nameof(PagePhrases))]
     public void Every_word_the_tooltip_asks_for_is_sent_in_the_english_the_page_falls_back_to(string key, string english)
     {
-        var phrase = Assert.Single(Texts.ByPageKey, pair => pair.Key == key).Value;
+        var phrase = Assert.Single(Texts.Page, pair => pair.Key == key).Value;
 
         Assert.Equal(english, phrase.En);
     }
@@ -99,7 +95,7 @@ public class TextsTests
     [MemberData(nameof(PagePhrases))]
     public void Every_word_the_tooltip_asks_for_has_chinese_with_the_same_blanks_to_fill(string key, string english)
     {
-        var phrase = Texts.ByPageKey.Single(pair => pair.Key == key).Value;
+        var phrase = Texts.Page.Single(pair => pair.Key == key).Value;
 
         Assert.False(string.IsNullOrWhiteSpace(phrase.Zh));
         Assert.NotEqual(english, phrase.Zh);
@@ -109,7 +105,7 @@ public class TextsTests
     [Fact]
     public void No_two_phrases_share_a_key_so_the_page_never_shows_the_wrong_one()
     {
-        var keys = Texts.ByPageKey.Select(pair => pair.Key).ToList();
+        var keys = Texts.Page.Select(pair => pair.Key).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }

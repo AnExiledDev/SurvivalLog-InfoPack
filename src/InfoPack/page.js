@@ -29,66 +29,77 @@
   var SECONDS_PER_DAY = 86400;
   var VUE_MOUNT_GRACE_MS = 5000;
 
-  // The tooltip takes the look of the other Exiled mods (New Loop Plus, More Rewards, Cooking Hub): a warm brown
-  // panel with an amber line along its top, amber section headings with a bar before and a fading line after, and
-  // round green and red stat chips. The game's tooltip is restyled only while it holds our block.
-  var PANEL = 'background:radial-gradient(ellipse at 12% 0%,rgba(150,100,40,.28),transparent 60%),linear-gradient(180deg,#3a3129,#2b241d 55%,#221c16);' +
-    'border:1px solid rgba(220,188,120,.3);border-radius:5px;box-shadow:0 18px 50px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,230,180,.08)';
-  var HAIRLINE = "content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,transparent 8%,#ffc83a 50%,transparent 92%);opacity:.75;pointer-events:none";
+  // The flat look the Exiled mods share. No shadows, gradients or glows: a tooltip moves with the mouse, and each of
+  // those is painted again on every move. The game's tooltip is restyled only while it holds our block.
+  var PANEL = 'background:#17130f;border:1px solid #5a4d3e;border-radius:10px;box-shadow:none';
   var HOSTS = ['.tooltip', '#recipeTooltip', '#itemTooltip', '#itemTip', '#fuelTooltip', '#tooltip'];
   // drawBlock marks a tooltip with slip-host while our block is in it. :has(>.slip-tip) would say the same, but the
   // browser checks a :has rule again on every change inside the tooltip.
   var HOST_PANEL = HOSTS.map(function (host) { return host + '.slip-host'; }).join(',');
-  var HOST_LINE = HOSTS.map(function (host) { return host + '.slip-host::before'; }).join(',');
 
   var CSS = [
     HOST_PANEL + ',.slip-own-tip{' + PANEL + '}',
-    HOST_LINE + ',.slip-own-tip::before{' + HAIRLINE + '}',
-    '.slip-tip{display:flex;flex-direction:column;min-width:190px;max-width:289px;margin-top:5px;padding-top:8px;border-top:1px solid rgba(220,188,120,.16);font-size:11.75px;line-height:1.5;font-weight:normal;color:#cbbfa8;text-align:left;white-space:normal}',
+    '.slip-tip{display:flex;flex-direction:column;min-width:190px;max-width:289px;margin-top:6px;padding-top:8px;border-top:1px solid #ffffff1c;font-size:12px;line-height:1.4;font-weight:normal;color:#d9cfc0;text-align:left;white-space:normal}',
     '.slip-sec{display:flex;flex-direction:column;gap:2px}',
-    '.slip-sec+.slip-sec{margin-top:7px;padding-top:7px;border-top:1px solid rgba(220,188,120,.11)}',
-    '.slip-h{display:flex;align-items:center;gap:7px;margin-bottom:3px;font-size:10.5px;font-weight:700;line-height:14px;letter-spacing:2.2px;text-transform:uppercase;color:#ffc83a;text-shadow:0 0 10px rgba(255,200,58,.35)}',
-    ".slip-h::before{content:'';flex:none;width:3px;height:11px;background:#ffc83a;box-shadow:0 0 6px rgba(255,200,58,.35)}",
-    ".slip-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,200,58,.25),transparent)}",
+    '.slip-sec+.slip-sec{margin-top:6px;padding-top:6px;border-top:1px solid #ffffff14}',
+    '.slip-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:#ffc933}',
+    '.slip-h>b{color:#f4efe6;font-variant-numeric:tabular-nums}',
     '.slip-row{display:flex;align-items:baseline;gap:8px}',
     '.slip-txt{flex:1 1 auto;min-width:0;overflow-wrap:break-word}',
-    '.slip-meta{flex:none;font-size:11px;color:#8f826c;white-space:nowrap}',
-    '.slip-subline{display:block;font-size:11px;line-height:1.35;color:#a89a82}',
-    '.slip-where{padding-left:10px;color:#a89a82}',
-    '.slip-dim{color:#a89a82}',
-    '.slip-good{color:#b5e09a}',
-    '.slip-bad{color:#ff9a90}',
-    '.slip-amber{color:#ffc83a}',
-    '.slip-fresh{color:#b5e09a}',
-    '.slip-warn{color:#e0b070}',
-    '.slip-more{font-size:11px;color:#a89a82}',
-    '.slip-about{color:#a89a82;line-height:1.5}',
-    '.slip-ref{color:#f0e8d8;font-weight:600}',
-    '.slip-ico{display:inline-block;width:18px;height:18px;object-fit:contain;vertical-align:-5px;margin-right:4px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}',
-    '.slip-noico{background:rgba(255,240,210,.08);border-radius:3px}',
-    '.slip-n{color:#a89a82;margin-left:3px}',
+    // A name on the left and its value on the right.
+    '.slip-pair>.slip-txt{color:#a9a196}',
+    '.slip-pair>.slip-meta{flex:0 1 auto;min-width:0;font-size:12px;font-weight:700;color:#f4efe6;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}',
+    '.slip-meta{flex:none;font-size:11px;color:#a9a196;white-space:nowrap}',
+    '.slip-subline{display:block;font-size:11px;line-height:1.35;color:#a9a196}',
+    '.slip-dim{color:#a9a196}',
+    '.slip-good{color:#74d162}',
+    '.slip-bad{color:#ff8a78}',
+    '.slip-amber{color:#ffb02e}',
+    '.slip-fresh{color:#74d162}',
+    '.slip-warn{color:#ffb02e}',
+    '.slip-more{font-size:11px;color:#a9a196}',
+    '.slip-about{color:#a9a196}',
+    '.slip-ref{color:#f4efe6;font-weight:600}',
+    '.slip-ico{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-6px;margin:-2px 5px -2px 0}',
+    // A row about one item: a long name wraps beside the picture.
+    '.slip-one{align-items:flex-start}',
+    '.slip-one>.slip-meta{line-height:17px}',
+    '.slip-one>.slip-txt>.slip-ref{display:flex}',
+    '.slip-one>.slip-txt>.slip-ref>.slip-ico{flex:none}',
+    '.slip-noico{background:#2c251e;border-radius:4px}',
+    '.slip-n{color:#a9a196;margin-left:4px}',
+    // A furniture picture beside its name and places.
+    '.slip-place{align-items:center}',
+    '.slip-place>.slip-ico{flex:none;width:26px;height:26px;margin:0}',
+    // A recipe's materials: each with its picture and how many are at home out of how many it takes.
+    '.slip-label{color:#a9a196}',
+    '.slip-items{display:flex;flex-direction:column;gap:2px}',
+    '.slip-item{display:flex;color:#f4efe6}',
+    '.slip-item>.slip-ico{flex:none}',
+    '.slip-item>.slip-txt{padding-right:8px}',
+    '.slip-item>b{flex:none;font-variant-numeric:tabular-nums}',
     // How much of an item's fresh life is left, coloured like the line beside it.
     '.slip-barrow{align-items:center}',
     '.slip-barrow>.slip-txt{flex:none;font-weight:700}',
-    '.slip-track{flex:1 1 60px;height:6px;border-radius:3px;background:rgba(10,6,2,.55);border:1px solid rgba(0,0,0,.4);overflow:hidden}',
-    '.slip-fill{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8cc56a,#b5e09a);box-shadow:0 0 8px rgba(140,197,106,.45)}',
-    '.slip-amber .slip-fill{background:linear-gradient(90deg,#e8a91c,#ffd25a);box-shadow:0 0 8px rgba(255,200,58,.35)}',
-    '.slip-bad .slip-fill{background:linear-gradient(90deg,#c8372d,#ff6b5e);box-shadow:0 0 8px rgba(255,107,94,.5)}',
-    '.slip-chips{display:flex;flex-wrap:wrap;gap:5px}',
-    '.slip-chip{display:inline-flex;align-items:center;gap:4px;padding:0 8px 0 6px;border:1px solid;border-radius:10px;font-size:11.75px;font-weight:700;line-height:18px;font-variant-numeric:tabular-nums}',
-    '.slip-chip svg{width:12px;height:12px;flex:none}',
-    '.slip-chip-name{font-weight:500;opacity:.85}',
-    '.slip-up{color:#b5e09a;background:rgba(140,197,106,.14);border-color:rgba(140,197,106,.4)}',
-    '.slip-down{color:#ff9a90;background:rgba(255,107,94,.13);border-color:rgba(255,107,94,.4)}',
+    '.slip-track{flex:1 1 60px;height:6px;border-radius:3px;background:#0f0c0a;overflow:hidden}',
+    '.slip-fill{display:block;height:100%;border-radius:3px;background:#74d162}',
+    '.slip-amber .slip-fill{background:#ffb02e}',
+    '.slip-bad .slip-fill{background:#ff6b57}',
+    '.slip-chips{display:flex;flex-wrap:wrap;gap:4px}',
+    '.slip-chip{display:inline-flex;align-items:center;gap:4px;padding:0 7px 0 5px;border-radius:6px;font-weight:700;line-height:20px;font-variant-numeric:tabular-nums}',
+    '.slip-chip svg{width:13px;height:13px;flex:none}',
+    '.slip-chip-name{font-weight:500}',
+    '.slip-up{color:#9be08c;background:#25331f}',
+    '.slip-down{color:#ff9a8a;background:#3b211c}',
     // A recipe's stats under its name: the same chips, smaller.
-    '.slip-subchips{gap:4px;margin-top:2px}',
-    '.slip-subchips .slip-chip{font-size:10.5px;line-height:15px;padding:0 6px 0 4px;gap:3px}',
+    '.slip-subchips{gap:3px;margin-top:2px}',
+    '.slip-subchips .slip-chip{font-size:10.5px;line-height:16px;padding:0 5px 0 4px;gap:3px}',
     '.slip-subchips .slip-chip svg{width:10px;height:10px}',
-    '.slip-key{display:inline-block;font-size:10px;font-weight:700;line-height:15px;color:#f0e8d8;background:linear-gradient(180deg,rgba(92,78,60,.95),rgba(60,50,38,.95));border:1px solid rgba(220,188,120,.4);border-radius:3px;padding:0 5px;box-shadow:0 1px 0 rgba(0,0,0,.6)}',
-    '.slip-hint{margin-top:8px;padding-top:6px;border-top:1px solid rgba(220,188,120,.11);text-align:right}',
+    '.slip-hint{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:8px}',
+    '.slip-key{font-size:10.5px;font-weight:600;line-height:17px;color:#d9cfc0;background:#40372d;border-radius:5px;padding:0 6px}',
     // Our own box with nothing above the key hint: the name, then the hint, with no empty space ruled off between.
     '.slip-own-tip>.slip-tip.slip-hint-only{min-width:0;margin-top:4px;padding-top:0;border-top:0}',
-    '.slip-hint-only>.slip-hint{margin-top:0;padding-top:0;border-top:0}',
+    '.slip-hint-only>.slip-hint{margin-top:0}',
     '.tooltip.slip-own-fresh>.tooltip-shelf-life{display:none}',
     // The game's stat rows and home stock lines say what our Effects and At home sections say, so while ours
     // show, theirs are hidden. Stat rows are the ones whose value is coloured; the uses row is not and stays.
@@ -96,15 +107,15 @@
     '.tooltip.slip-own-effects .tooltip-attrs:not(:has(>.tooltip-attr>.value:not(.pos):not(.neg))){display:none}',
     '.tooltip.slip-own-home .tooltip-home,.tooltip.slip-own-home .tooltip-where,.tooltip.slip-own-home .tooltip-home-hint{display:none}',
     // What the game still shows above our block, in our type and colours.
-    '.tooltip.slip-host>.tooltip-category,.tooltip.slip-host>.tooltip-des{font-size:11.75px;color:#a89a82}',
+    '.tooltip.slip-host>.tooltip-category,.tooltip.slip-host>.tooltip-des{font-size:12px;color:#a9a196}',
     '.tooltip.slip-host .tooltip-attrs{min-width:0;padding:0}',
-    '.tooltip.slip-host .tooltip-attr{font-size:11.75px;line-height:1.5}',
-    '.tooltip.slip-host .tooltip-attr .label,.tooltip.slip-host .tooltip-where-row .label{color:#a89a82;font-weight:normal}',
-    '.tooltip.slip-host .tooltip-attr .value,.tooltip.slip-host .tooltip-where-row .value{color:#f0e8d8;font-weight:700;font-variant-numeric:tabular-nums}',
-    '.tooltip.slip-host .tooltip-attr .value.pos{color:#b5e09a}',
-    '.tooltip.slip-host .tooltip-attr .value.neg{color:#ff9a90}',
-    '.tooltip.slip-host .tooltip-home{font-size:11.75px;color:#b5e09a;border-top:1px solid rgba(220,188,120,.16)}',
-    '.tooltip.slip-host .tooltip-home-hint{font-size:11px;color:#8f826c}',
+    '.tooltip.slip-host .tooltip-attr{font-size:12px;line-height:1.5}',
+    '.tooltip.slip-host .tooltip-attr .label,.tooltip.slip-host .tooltip-where-row .label{color:#a9a196;font-weight:normal}',
+    '.tooltip.slip-host .tooltip-attr .value,.tooltip.slip-host .tooltip-where-row .value{color:#f4efe6;font-weight:700;font-variant-numeric:tabular-nums}',
+    '.tooltip.slip-host .tooltip-attr .value.pos{color:#74d162}',
+    '.tooltip.slip-host .tooltip-attr .value.neg{color:#ff8a78}',
+    '.tooltip.slip-host .tooltip-home{font-size:12px;color:#74d162;border-top:1px solid #ffffff1c}',
+    '.tooltip.slip-host .tooltip-home-hint{font-size:11px;color:#a9a196}',
     // A fixed tooltip of auto width narrows near the right border, so its size would change as it is moved there;
     // sized by its content it measures the same wherever keepOnScreen puts it.
     '.tooltip.slip-host{width:max-content;max-width:309px}',
@@ -112,27 +123,28 @@
     // The cooking page writes its recipe and item tooltips as plain lines; with our block below them, our header
     // stands in for those lines and the page's own text is kept but not shown.
     '#recipeTooltip.slip-headed{font-size:0}',
-    '.slip-head{display:flex;flex-direction:column;gap:1px;font-size:11.75px;line-height:1.45;color:#a89a82;text-align:left;white-space:normal}',
+    '.slip-head{display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.45;color:#a9a196;text-align:left;white-space:normal}',
     '.slip-head>.slip-own-name{margin-bottom:2px}',
     '#itemTooltip.slip-host,#itemTip.slip-host,#fuelTooltip.slip-host,#tooltip.slip-host{width:max-content;max-width:309px}',
     // These pages write their lines as one text with line breaks; the workbench's tip is markup, where it would add blank lines.
     '#itemTooltip.slip-host,#itemTip.slip-host,#fuelTooltip.slip-host{white-space:pre-line}',
+    '#itemTooltip.slip-host::first-line,#itemTip.slip-host::first-line,#fuelTooltip.slip-host::first-line{color:#ffc933;font-weight:700}',
     // A station's own item tooltip, for an item the station page has nothing to say about; it copies their look.
-    '.slip-own-tip{position:fixed;display:none;z-index:2147483600;pointer-events:none;width:max-content;max-width:309px;padding:10px 12px;color:#cbbfa8;font-size:12px;line-height:1.5;text-align:left}',
-    '.slip-own-name{color:#ffc83a;font-weight:bold;font-size:14px;text-shadow:0 0 12px rgba(255,200,58,.25)}',
-    '.slip-own-note{display:none;margin-top:2px;color:#b5e09a;font-size:11.75px;font-weight:700;white-space:pre-line}',
-    '.slip-scrap{position:absolute;bottom:5px;left:3px;font-size:10px;font-weight:700;color:#c9a94f;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12);padding:0 5px;border-radius:8px;line-height:13px;text-shadow:0 1px 2px rgba(0,0,0,.85);box-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none;z-index:4}',
-    '.slip-spoil{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 13px 13px 0;pointer-events:none;z-index:2;filter:drop-shadow(0 0 1px rgba(0,0,0,.7))}',
-    '.slip-spoil-red{border-color:transparent #ef5350 transparent transparent}',
-    '.slip-spoil-amber{border-color:transparent #e8a33a transparent transparent}',
-    '.slip-tag{font-size:11px;font-weight:bold;color:#c9a94f;background-color:rgba(0,0,0,.35);border:1px solid rgba(201,169,79,.35);padding:1px 6px;border-radius:3px;text-shadow:.7px .7px 1.4px black;flex-shrink:0}',
-    '.slip-brew{margin-top:4px;font-size:10px;color:#7e756c;text-align:center}',
-    '.slip-plan{position:absolute;right:3px;bottom:3px;font-size:12px;font-weight:700;line-height:15px;padding:0 5px;border-radius:3px;letter-spacing:0;pointer-events:none;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.6)}',
-    '.slip-plan-timed{color:#1a1a1a;background:#ffc83a;border:1px solid rgba(255,235,180,.6)}',
-    '.slip-plan-once{color:#0d1f27;background:#6ec6e6;border:1px solid rgba(205,240,255,.6)}',
+    '.slip-own-tip{position:fixed;display:none;z-index:2147483600;pointer-events:none;width:max-content;max-width:309px;padding:10px 12px;color:#d9cfc0;font-size:12px;line-height:1.5;text-align:left}',
+    '.slip-own-name{color:#ffc933;font-weight:bold;font-size:14px}',
+    '.slip-own-note{display:none;margin-top:2px;color:#74d162;font-size:12px;font-weight:700;white-space:pre-line}',
+    '.slip-scrap{position:absolute;bottom:4px;left:3px;font-size:10px;font-weight:700;color:#ffb02e;background:#17130f;padding:0 5px;border-radius:5px;line-height:15px;pointer-events:none;z-index:4}',
+    '.slip-spoil{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 14px 14px 0;pointer-events:none;z-index:2}',
+    '.slip-spoil-red{border-color:transparent #ff6b57 transparent transparent}',
+    '.slip-spoil-amber{border-color:transparent #ffb02e transparent transparent}',
+    '.slip-tag{font-size:11px;font-weight:700;color:#ffb02e;background:#2c251e;padding:1px 7px;border-radius:5px;flex-shrink:0}',
+    '.slip-brew{margin-top:4px;font-size:11px;color:#a9a196;text-align:center}',
+    '.slip-plan{position:absolute;right:3px;bottom:3px;font-size:12px;font-weight:700;line-height:17px;padding:0 6px;border-radius:5px;letter-spacing:0;pointer-events:none;z-index:2}',
+    '.slip-plan-timed{color:#17130f;background:#ffc933}',
+    '.slip-plan-once{color:#0d1f27;background:#6ec6e6}',
     '.card.locked .slip-plan{opacity:.45}',
-    '.slip-wanted{position:absolute;top:1px;left:3px;font-size:12px;line-height:12px;color:#ffc83a;text-shadow:0 1px 2px rgba(0,0,0,.9);pointer-events:none;z-index:4}',
-    '.slip-rate{margin-top:6px;padding-top:5px;border-top:1px solid rgba(220,188,120,.22);font-size:12px;line-height:1.5;color:#cbbfa8}'
+    '.slip-wanted{position:absolute;top:1px;left:3px;font-size:12px;line-height:12px;color:#ffc933;text-shadow:0 1px 2px rgba(0,0,0,.9);pointer-events:none;z-index:4}',
+    '.slip-rate{margin-top:6px;padding-top:5px;border-top:1px solid #ffffff1c;font-size:12px;line-height:1.5;color:#d9cfc0}'
   ].join('\n');
 
   // Everything Info Pack draws, so a change of settings can take it all away again.
@@ -171,7 +183,7 @@
 
   var features = null;
   var tipSettings = readTipSettings(null);
-  var facts = { desc: {}, dish: {}, brew: {}, scrap: {}, plan: {}, bait: {}, robot: {}, ui: {}, items: {}, wiki: {} };
+  var facts = { desc: {}, dish: {}, brew: {}, scrap: {}, plan: {}, bait: {}, robot: {}, ui: {}, items: {}, wiki: {}, furn: {} };
   var wanted = { wish: {}, aid: {}, untried: {} };
   var stats = { rates: {}, food: null };
   var counts = {};
@@ -262,7 +274,7 @@
     (data.scrap || []).forEach(function (id) { scrap[id] = true; });
     facts = {
       desc: data.desc || {}, dish: data.dish || {}, brew: data.brew || {}, scrap: scrap, plan: data.plan || {},
-      bait: data.bait || {}, robot: data.robot || {}, ui: data.ui || {}, items: data.items || {}, wiki: data.wiki || {}
+      bait: data.bait || {}, robot: data.robot || {}, ui: data.ui || {}, items: data.items || {}, wiki: data.wiki || {}, furn: data.furn || {}
     };
     dataVersion++;
   }
@@ -386,23 +398,23 @@
     scrap: 'Only useful as scrap',
     scrapChip: 'Scrap',
     brewScore: 'Quality {0}. {1} needs {2}, {3} needs {4}',
-    secEffects: 'Effects', secFresh: 'Freshness', secHome: 'At home', secUsedIn: 'Used in', secGrow: 'Growing',
+    secEffects: 'Effects', secFresh: 'Freshness', secHome: 'At home', secUsedIn: 'Used in', secGrow: 'How it grows',
     secValue: 'Value', secMadeFrom: 'Made from', secBreaks: 'Breaks down into', secFuel: 'Fuel', secFoundIn: 'Found in',
     secAbout: 'About',
     statSatiety: 'Satiety', statMood: 'Mood', statEnergy: 'Energy', statHealth: 'Health', statLife: 'Life',
     freshLeft: '{0} left', freshBase: 'Keeps {0} when fresh', freshRots: 'Rots into {0}', spoiled: 'Spoiled',
-    homeCount: '{0} at home', where: '{0}: {1}', whereNone: 'None stored at home',
+    whereNone: 'None stored at home',
     makeNow: 'can make {0} now', useBench: 'Workbench', useCook: 'Cooking', useCookTime: 'Cooking, {0}', useBrew: 'Brewed alone, quality {0}',
     useBrewMix: 'In a barrel: {0} satiety and {1} mood each, {2} for one bottle', useBrewMood: 'In a barrel: {0} mood each, no satiety',
     more: '+{0} more',
-    growTime: 'Grows in {0}', growHarvest: 'Harvest within {0}', growLight: 'Light: {0}', lightLow: 'low',
-    lightMid: 'medium', lightHigh: 'high', growCold: 'Cold resistant', growYield: 'Yields {0}',
-    growSeed: '{0} chance of a seed',
-    valueTrade: 'Trade value {0}', valueWeight: 'Weight {0}', valuePerKg: '{0} trade value per kg',
-    satietyPerKg: '{0} satiety per kg',
-    makeBench: 'Workbench: {0}', makeCook: 'Cooking: {0}', makePlant: 'Harvest of {0}', makeShred: 'Shredding {0}',
-    fuelBurn: 'Burn value {0}', fuelCook: 'Cooks for {0}', fuelHeat: 'Heats for {0}', fuelPower: 'Runs a generator for {0}',
-    span: '{0} to {1}', hintMore: '{0}: more', hintWhere: '{0}: where',
+    growTime: 'Grows in', growHarvest: 'Harvest within', growLight: 'Light needed', lightLow: 'A little',
+    lightMid: 'Some', lightHigh: 'A lot', growCold: 'Cold resistant', growYield: 'Yields',
+    growSeed: 'Seed chance',
+    valueTrade: 'Trade value', valueWeight: 'Weight', valuePerKg: 'Trade value per kg',
+    satietyPerKg: 'Satiety per kg',
+    makePlant: 'Harvest of {0}', makeShred: 'Shredding {0}',
+    fuelBurn: 'Burn value', fuelCook: 'Cooks for', fuelHeat: 'Heats for', fuelPower: 'Runs a generator for',
+    span: '{0} - {1}', hintMore: '{0}: more', hintWhere: '{0}: where',
     wantWish: "You're craving this", wantAid: 'Relief request needs {0} more', untried: 'Never tried',
     useRobot: 'Robot module, level {0}', useBait: 'Trap bait: {0}', rate: '-{0} per hour, empty in about {1}',
     forecast: 'Food at home lasts you about {0}',
@@ -452,16 +464,18 @@
     return { ref: id, name: known && known[0] ? known[0] : '#' + id, icon: known && known[1] ? known[1] : '', n: count > 1 ? count : 0 };
   }
 
-  function itemList(pairs) {
-    var parts = [];
+  // A recipe's materials with how many of each are at home out of how many it takes, or only how many it takes while
+  // the home counts are off or not in yet.
+  function materials(need) {
+    return need.map(function (pair) {
+      var ref = itemRef(pair[0]);
+      var have = homeCount(pair[0]);
 
-    (pairs || []).forEach(function (pair, i) {
-      if (i > 0) parts.push(', ');
+      ref.amount = knowsHome() ? have + '/' + pair[1] : 'x' + pair[1];
+      ref.isShort = knowsHome() && have < pair[1];
 
-      parts.push(itemRef(pair[0], pair[1]));
+      return ref;
     });
-
-    return parts;
   }
 
   function trimNumber(value, decimals) {
@@ -535,9 +549,11 @@
 
       context.isOpen = isOpen(mode);
 
-      var rows = mode === 'always' || mode === 'detail' ? sectionRows(key, context) : [];
+      var isWanted = mode === 'always' || mode === 'detail';
+      var rows = isWanted ? sectionRows(key, context) : [];
 
-      if (!rows.length) return;
+      // The home section's count is in its heading, so it shows with no rows under it.
+      if (!rows.length && !(isWanted && key === 'home' && knowsHome())) return;
 
       owned[key] = true;
 
@@ -555,7 +571,7 @@
       }
 
       rows = rows.map(function (row) { return typeof row === 'function' ? row() : row; });
-      sections.push({ key: key, title: SECTION_TITLES[key] ? say(SECTION_TITLES[key]) : '', rows: rows });
+      sections.push({ key: key, title: SECTION_TITLES[key] ? say(SECTION_TITLES[key]) : '', count: key === 'home' ? String(homeCount(configId)) : '', rows: rows });
     });
 
     return {
@@ -563,9 +579,19 @@
       // Sections the game also shows on its own tooltips: ours stand in for theirs whenever ours is on for the item,
       // shown now or waiting for the detail key.
       owns: { effects: owned.effects === true, home: owned.home === true },
-      hint: needsHint && !keys.detail ? say('hintMore', tipSettings.detailKey) : '',
+      hints: hints(needsHint, sections.some(function (section) { return section.key === 'home'; }) && homeCount(configId) > 0),
       isOwnFresh: isOpen(tipSettings.modes.fresh) && liveDaysLeft(page) > 0 && !page.live.expired && !page.live.polluted
     };
+  }
+
+  // The keys that would show more of this tooltip right now.
+  function hints(needsDetail, hasStock) {
+    var said = [];
+
+    if (needsDetail && !keys.detail) said.push(say('hintMore', tipSettings.detailKey));
+    if (hasStock && !keys.where && tipSettings.whereKey) said.push(say('hintWhere', tipSettings.whereKey));
+
+    return said;
   }
 
   // tipModel for one tooltip, built again only when the item, the page's own values or the plugin's data changed: the
@@ -616,9 +642,10 @@
     return model.__slipKey;
   }
 
-  // Rows are { chips } or { parts, cls, meta, metaCls, sub, subChips, bar }: parts are text and item references, meta
-  // sits on the right in small type, sub is a second, quieter line, subChips a line of small stat chips, and bar (0 to
-  // 1) draws a bar before the text. The long lists give each row as a function that makes it, so an item used in
+  // Rows are { chips }, { items, label } or { parts, cls, meta, metaCls, sub, subChips, bar, pic }: parts are text and
+  // item references, meta sits on the right in small type, sub is a second, quieter line, subChips a line of small stat
+  // chips, pic a picture before the text, and bar (0 to 1) draws a bar before the text. items are item references shown
+  // as small tiles under their label. The long lists give each row as a function that makes it, so an item used in
   // hundreds of recipes only pays for the few rows shown.
   function sectionRows(key, context) {
     switch (key) {
@@ -695,27 +722,27 @@
     return rows;
   }
 
-  // The breakdown key shows where the stock is; until it is held, the key's name sits beside the count as a hint.
+  function knowsHome() {
+    return !!features.counts && hasCounts;
+  }
+
+  function homeCount(configId) {
+    return counts[String(configId)] || 0;
+  }
+
+  // Where the stock is, while the breakdown key is held.
   function homeRows(context) {
-    var key = String(context.id);
-    var have = counts[key] || 0;
-    var rows = [];
+    var places = keys.where && knowsHome() ? whereRows[String(context.id)] : null;
 
-    if (!features.counts || !hasCounts) return rows;
+    if (!places) return [];
+    if (!places.length) return [{ parts: [say('whereNone')], cls: 'slip-dim' }];
 
-    rows.push({
-      parts: [say('homeCount', have)],
-      meta: !keys.where && have > 0 && tipSettings.whereKey ? say('hintWhere', tipSettings.whereKey) : '',
-      metaCls: 'slip-key'
-    });
+    return places.map(function (place) { return pair(place[0], place[1]); });
+  }
 
-    if (!keys.where || !whereRows[key]) return rows;
-
-    if (!whereRows[key].length) rows.push({ parts: [say('whereNone')], cls: 'slip-where' });
-
-    whereRows[key].forEach(function (place) { rows.push({ parts: [say('where', place[0], place[1])], cls: 'slip-where' }); });
-
-    return rows;
+  // A row with a name on the left and its value on the right.
+  function pair(label, value) {
+    return { parts: [label], meta: String(value), cls: 'slip-pair' };
   }
 
   // How many times a workbench recipe could run from what is at home: the scarcest material decides. null when the
@@ -723,10 +750,10 @@
   function timesCraftable(need) {
     var times = Infinity;
 
-    if (!features.counts || !hasCounts || !need || !need.length) return null;
+    if (!knowsHome() || !need || !need.length) return null;
 
     need.forEach(function (pair) {
-      if (pair[1] > 0) times = Math.min(times, Math.floor((counts[String(pair[0])] || 0) / pair[1]));
+      if (pair[1] > 0) times = Math.min(times, Math.floor(homeCount(pair[0]) / pair[1]));
     });
 
     return times === Infinity ? null : times;
@@ -799,11 +826,11 @@
 
     if (!(wiki.burn > 0)) return rows;
 
-    rows.push({ parts: [say('fuelBurn', wiki.burn)] });
+    rows.push(pair(say('fuelBurn'), wiki.burn));
 
-    if (times.c) rows.push({ parts: [say('fuelCook', burnSpan(times.c))] });
-    if (times.h) rows.push({ parts: [say('fuelHeat', burnSpan(times.h))] });
-    if (times.g) rows.push({ parts: [say('fuelPower', burnSpan(times.g))] });
+    if (times.c) rows.push(pair(say('fuelCook'), burnSpan(times.c)));
+    if (times.h) rows.push(pair(say('fuelHeat'), burnSpan(times.h)));
+    if (times.g) rows.push(pair(say('fuelPower'), burnSpan(times.g)));
 
     return rows;
   }
@@ -818,12 +845,12 @@
 
     if (!grow) return rows;
 
-    if (grow.t > 0) rows.push({ parts: [say('growTime', formatSeconds(grow.t))] });
-    if (grow.h > 0) rows.push({ parts: [say('growHarvest', formatSeconds(grow.h))] });
-    if (LIGHT_PHRASES[grow.light]) rows.push({ parts: [say('growLight', say(LIGHT_PHRASES[grow.light]))] });
+    if (grow.t > 0) rows.push(pair(say('growTime'), formatSeconds(grow.t)));
+    if (grow.h > 0) rows.push(pair(say('growHarvest'), formatSeconds(grow.h)));
+    if (LIGHT_PHRASES[grow.light]) rows.push(pair(say('growLight'), say(LIGHT_PHRASES[grow.light])));
     if (grow.cold > 0) rows.push({ parts: [say('growCold')] });
-    if (grow.gain && grow.gain.length) rows.push({ parts: sayParts('growYield', itemList(grow.gain.map(function (id) { return [id, 1]; }))) });
-    if (grow.seed > 0) rows.push({ parts: [say('growSeed', formatChance(grow.seed))] });
+    if (grow.gain && grow.gain.length) rows.push({ label: say('growYield'), items: grow.gain.map(function (id) { return itemRef(id); }) });
+    if (grow.seed > 0) rows.push(pair(say('growSeed'), formatChance(grow.seed)));
 
     return rows;
   }
@@ -834,10 +861,10 @@
     var satiety = wiki.fx ? wiki.fx[0] : 0;
     var rows = [];
 
-    if (wiki.tv > 0) rows.push({ parts: [say('valueTrade', wiki.tv)] });
-    if (kilos) rows.push({ parts: [say('valueWeight', formatWeight(wiki.wt))] });
-    if (kilos && wiki.tv > 0) rows.push({ parts: [say('valuePerKg', trimNumber(wiki.tv / kilos, 1))], cls: 'slip-dim' });
-    if (kilos && satiety > 0) rows.push({ parts: [say('satietyPerKg', trimNumber(satiety / kilos, 1))], cls: 'slip-dim' });
+    if (wiki.tv > 0) rows.push(pair(say('valueTrade'), wiki.tv));
+    if (kilos) rows.push(pair(say('valueWeight'), formatWeight(wiki.wt)));
+    if (kilos && wiki.tv > 0) rows.push(pair(say('valuePerKg'), trimNumber(wiki.tv / kilos, 1)));
+    if (kilos && satiety > 0) rows.push(pair(say('satietyPerKg'), trimNumber(satiety / kilos, 1)));
 
     return rows;
   }
@@ -846,8 +873,8 @@
     var rows = [];
 
     (context.wiki.make || []).forEach(function (make) {
-      if (make.k === 'bench' && make.need) rows.push(function () { return { parts: sayParts('makeBench', itemList(make.need)) }; });
-      else if (make.k === 'cook' && make.need) rows.push(function () { return { parts: sayParts('makeCook', itemList(make.need)), meta: make.t > 0 ? formatSeconds(make.t) : '', metaCls: 'slip-dim' }; });
+      if (make.k === 'bench' && make.need) rows.push(function () { return { label: say('useBench'), items: materials(make.need) }; });
+      else if (make.k === 'cook' && make.need) rows.push(function () { return { label: make.t > 0 ? say('useCookTime', formatSeconds(make.t)) : say('useCook'), items: materials(make.need) }; });
       else if (make.k === 'plant' && make.from > 0) rows.push(function () { return { parts: sayParts('makePlant', itemRef(make.from)) }; });
       else if (make.k === 'shred' && make.from > 0) rows.push(function () { return { parts: sayParts('makeShred', itemRef(make.from)), meta: make.n > 1 ? 'x' + make.n : '', metaCls: 'slip-dim' }; });
     });
@@ -868,7 +895,7 @@
 
   function foundInRows(context) {
     return (context.wiki.found || []).map(function (source) {
-      return { parts: [source.src], sub: source.at && source.at.length ? source.at.join(say('listComma')) : '' };
+      return { parts: [source.src], cls: 'slip-place', pic: facts.furn[source.src] || '', sub: source.at && source.at.length ? source.at.join(say('listComma')) : '' };
     });
   }
 
@@ -879,7 +906,7 @@
   function drawBlock(doc, tip, model) {
     var box = ownChild(tip, '__slipBox', 'slip-tip');
 
-    if (!model || (!model.sections.length && !model.hint)) {
+    if (!model || (!model.sections.length && !model.hints.length)) {
       if (box) {
         box.remove();
         forgetSize(tip);
@@ -935,10 +962,10 @@
     box.classList.toggle('slip-hint-only', !model.sections.length);
     model.sections.forEach(function (section) { box.appendChild(sectionElement(doc, section)); });
 
-    if (model.hint) {
+    if (model.hints.length) {
       var hint = addElement(doc, box, 'div', 'slip-hint');
 
-      addElement(doc, hint, 'span', 'slip-key').textContent = model.hint;
+      model.hints.forEach(function (text) { addElement(doc, hint, 'span', 'slip-key').textContent = text; });
     }
 
     return box;
@@ -969,9 +996,38 @@
 
     el.className = 'slip-sec';
 
-    if (section.title) addElement(doc, el, 'div', 'slip-h').textContent = section.title;
+    if (section.title) {
+      var heading = addElement(doc, el, 'div', 'slip-h');
 
-    section.rows.forEach(function (row) { el.appendChild(row.chips ? chipRow(doc, row.chips) : textRow(doc, row)); });
+      addElement(doc, heading, 'span', '').textContent = section.title;
+      if (section.count) addElement(doc, heading, 'b', '').textContent = section.count;
+    }
+
+    section.rows.forEach(function (row) { el.appendChild(rowElement(doc, row)); });
+
+    return el;
+  }
+
+  function rowElement(doc, row) {
+    if (row.chips) return chipRow(doc, row.chips);
+
+    return row.items ? itemsRow(doc, row) : textRow(doc, row);
+  }
+
+  function itemsRow(doc, row) {
+    var el = doc.createElement('div');
+
+    addElement(doc, el, 'div', 'slip-label').textContent = row.label;
+
+    var lines = addElement(doc, el, 'div', 'slip-items');
+
+    row.items.forEach(function (item) {
+      var line = addElement(doc, lines, 'div', 'slip-item');
+
+      picture(doc, line, item.icon);
+      addElement(doc, line, 'span', 'slip-txt').textContent = item.name;
+      if (item.amount) addElement(doc, line, 'b', item.isShort ? 'slip-amber' : 'slip-good').textContent = item.amount;
+    });
 
     return el;
   }
@@ -995,6 +1051,9 @@
 
   function textRow(doc, row) {
     var el = doc.createElement('div');
+
+    if (row.pic != null) picture(doc, el, row.pic);
+
     var text = addElement(doc, el, 'span', 'slip-txt');
 
     el.className = 'slip-row' + (row.cls ? ' ' + row.cls : '') + (row.bar != null ? ' slip-barrow' : '');
@@ -1003,6 +1062,8 @@
       addElement(doc, addElement(doc, el, 'span', 'slip-track'), 'span', 'slip-fill').style.width = Math.round(row.bar * 100) + '%';
       el.appendChild(text);
     }
+
+    if (row.parts.length === 1 && row.parts[0].ref) el.className += ' slip-one';
 
     row.parts.forEach(function (part) { text.appendChild(typeof part === 'string' ? doc.createTextNode(part) : refElement(doc, part)); });
 
@@ -1013,28 +1074,30 @@
     return el;
   }
 
-  // Page iframes sit two folders below WebUI, so the game's relative icon path works as it is. A missing icon
-  // keeps its square so names stay aligned.
   function refElement(doc, ref) {
     var el = doc.createElement('span');
 
     el.className = 'slip-ref';
-
-    if (ref.icon) {
-      var img = addElement(doc, el, 'img', 'slip-ico');
-
-      img.draggable = false;
-      img.onerror = function () { img.className = 'slip-ico slip-noico'; img.removeAttribute('src'); };
-      img.src = ref.icon;
-    } else {
-      addElement(doc, el, 'span', 'slip-ico slip-noico');
-    }
-
+    picture(doc, el, ref.icon);
     el.appendChild(doc.createTextNode(ref.name));
 
     if (ref.n) addElement(doc, el, 'span', 'slip-n').textContent = 'x' + ref.n;
 
     return el;
+  }
+
+  // Page iframes sit two folders below WebUI, so the game's relative icon path works as it is. A missing icon
+  // keeps its square so names stay aligned.
+  function picture(doc, parent, icon) {
+    if (!icon) return addElement(doc, parent, 'span', 'slip-ico slip-noico');
+
+    var img = addElement(doc, parent, 'img', 'slip-ico');
+
+    img.draggable = false;
+    img.onerror = function () { img.className = 'slip-ico slip-noico'; img.removeAttribute('src'); };
+    img.src = icon;
+
+    return img;
   }
 
   // The block's live freshness line replaces the game's shelf-life line, which says the same in plainer type, and
@@ -2122,7 +2185,7 @@
     var known = facts.items[hover.configId];
 
     // An item with nothing more to say still shows its name.
-    if (model && !model.sections.length && !model.hint) return drawOwnText(win, doc, known && known[0] ? known[0] : hover.text, note, zoom);
+    if (model && !model.sections.length && !model.hints.length) return drawOwnText(win, doc, known && known[0] ? known[0] : hover.text, note, zoom);
 
     drawOwnTip(win, doc, isShown ? hover.configId : 0, model, note, zoom);
   }

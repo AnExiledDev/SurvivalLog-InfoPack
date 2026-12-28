@@ -501,7 +501,7 @@ internal sealed class GameTableReader
                 if (group > 0 && !groups.Contains(group)) groups.Add(group);
             }
 
-            if (groups.Count > 0) furnitureWithLoot.Add(new LootFurniture(furniture.ID, groups));
+            if (groups.Count > 0) furnitureWithLoot.Add(new LootFurniture(furniture.ID, groups, furniture.ICON ?? ""));
 
             yield return true;
         }

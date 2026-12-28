@@ -36,7 +36,7 @@ One setting per section says when it shows: `Always`, `Detail` (only while `Deta
 | `Notes` | `Detail` | Info Pack's short notes, like `Only useful as scrap` and a brewed drink's quality. |
 | `Home` | `Always` | At home: how many you have at home, with the per-storage list while `WhereKey` is held. Needs `BaseCounts`. |
 | `UsedIn` | `Detail` | Used in: workbench recipes, dishes and brewing that use the item. |
-| `Grow` | `Detail` | Growing, for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. |
+| `Grow` | `Detail` | How it grows, for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. |
 | `Value` | `Detail` | Value: trade value, weight, trade value per kg and satiety per kg. |
 | `MadeFrom` | `Detail` | Made from: the recipes, plants and shredding that give the item. |
 | `Breaks` | `Detail` | Breaks down into: what shredding, cutting or rotting turns the item into. |

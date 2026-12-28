@@ -12,7 +12,7 @@ Survival Log knows a lot it never puts on screen. You can't see how many planks 
   - **Notes**: the scrap and brew quality lines below.
   - **At home**: the home count. Hold Ctrl to list which storages hold the item and how many each has.
   - **Used in**: workbench recipes, dishes and brewing that use the item, with how many you can make now from what is at home. A dish shows its cook time and what eating it does, and dishes are listed best first by their stats added up. A brewable item shows the drink a barrel of only that item makes and its quality, and the satiety and mood each one adds to a brew (quality is total mood over total satiety). It shows up to three rows. Hold Shift to see all of them.
-  - **Growing**: for seeds, the grow time, harvest window, light need, cold resistance, yield and seed chance.
+  - **How it grows**: for seeds, the grow time, harvest window, light need, cold resistance, yield and seed chance.
   - Shown while Shift is held: **Value** (trade value, weight, value and satiety per kg), **Made from** (recipes, plants and shredding that give the item), **Breaks down into** (shredding, cutting and rotting), **Fuel** (burn value, and how long one burns in a cooking pot, a heater and a fuel generator), **Found in** (furniture it turns up in while searching, and where) and **About** (the item's description). A `Shift: more` hint shows when there is more to see.
 - **Cravings and relief requests**: the food you are craving says `You're craving this`, and an item a relief request still needs says how many more, like `Relief request needs 3 more`, with a small gold star on its backpack slot. Food and drink you have never had say `Never tried`. Under Used in, a robot module shows its level and a bait item shows what kind of bait it is.
 - **Stat bars**: hover a stat bar on the HUD to see how much it drops per game hour and about how long until it is empty. The satiety bar also shows about how many days the food at home lasts you. The numbers show after about half a game hour of play.
@@ -26,7 +26,7 @@ Survival Log knows a lot it never puts on screen. You can't see how many planks 
 - **Planning badges**: on the Survival Planning screen, each card's picture gets a badge in its corner. A timed card shows how long it lasts in an amber badge, like `3d` (days), `24h` (hours) or `90m` (minutes). A card that takes effect once, like an airdrop, shows `1x` in a blue badge. Permanent cards get no badge.
 - **A log file**: what the mod did and anything that went wrong is written to `BepInEx\info-pack.log`.
 
-Every piece has its own setting, so you can turn off the ones you don't want. The tooltip lines draw inside the game's windows, in the game's tooltip style.
+Every piece has its own setting, so you can turn off the ones you don't want.
 
 There are no buttons. Everything shows up in tooltips and windows the game already has. Two keys, both changeable in the settings:
 
@@ -102,7 +102,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.infopack.cfg`, created the 
 
 Built against BepInEx `6.0.0-be.788`.
 
-Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.8.27 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
+Check `BepInEx\LogOutput.log` for a line starting `===== Info Pack 0.9.0 started`. The `features` line after it lists which pieces are on, and is written again when a setting changes on the Mods screen. The lines after it say when the item facts were built for a loaded game (how many items, which language, whether the player was found yet, and how long it took). A game table that could not be read or a page piece that failed each get one line.
 
 The same lines are in `BepInEx\info-pack.log`, which survives restarts.
 
@@ -118,6 +118,7 @@ A Survival Log wiki with detailed documentation for all of my mods is coming soo
 
 ## Changelog
 
+- 0.9.0: New look for every tooltip, in the same colors as the new Cooking Hub and Crafting Hub. Names and numbers line up, a recipe's materials show how many you have out of how many it takes, and the furniture an item is found in shows its picture. The tooltip's lines are now translated into Korean, Japanese, Russian and French. Made for Survival Log 1.2.25264.
 - 0.8.27: Fixed: moving the mouse over items could make the bag stutter, most of all with long tooltips. Info Pack now does much less work while a tooltip follows the mouse, while a bag is open and while a screen is closed. Counting what you have at home is lighter too. Made for Survival Log 1.2.25264.
 - 0.8.26: Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens. AetherStorage renames those screens' files, which it shouldn't do. Needs Exiled's Toolkit 0.50.2 or later. Made for Survival Log 1.2.25264.
 - 0.8.25: Fixed: the game's windows could freeze if something else kept changing the same tooltip as Info Pack. One player had a freeze when eating food from a storage with R, and this may be what caused it. Made for Survival Log 1.2.25264.

@@ -16,10 +16,10 @@ public static class PageFacts
     /// <summary>
     /// {"desc":{id:text},"dish":{recipeId:itemId},"brew":{id:[rank,of]},"scrap":[id],
     /// "plan":{talentId:badge},"bait":{id:text},"robot":{id:level},"items":{id:[name,icon]},"wiki":{id:{...}},
-    /// "ui":{key:text}}, with a key left out when its piece is off. "desc", "bait", "robot", "items", "wiki" and "ui" are
-    /// always there, because every tooltip draws on them. "ui" holds the
-    /// page's own words in the language the game shows. Keys are in ascending id order so the same tables always give the
-    /// same text.
+    /// "furn":{name:icon},"ui":{key:text}}, with a key left out when its piece is off. "desc", "bait", "robot", "items",
+    /// "wiki", "furn" and "ui" are always there, because every tooltip draws on them. "furn" has the picture of each
+    /// furniture a "Found in" line names. "ui" holds the words the page adds, in the language the game shows.
+    /// Keys are in ascending id order so the same tables always give the same text.
     /// </summary>
     public static string Build(GameTables tables, IGameText text, Features features)
     {
@@ -37,14 +37,34 @@ public static class PageFacts
         parts.Add(Member("robot", NumberObject(new SortedDictionary<int, int>(tables.RobotModules.ToDictionary(pair => pair.Key, pair => pair.Value)))));
         parts.Add(Member("items", WikiJson.Items(tables, text, wiki)));
         parts.Add(Member("wiki", WikiJson.Wiki(wiki)));
+        parts.Add(Member("furn", FurniturePictures(tables.LootFurniture, text, wiki)));
         parts.Add(Member("ui", Ui(text.IsChinese())));
 
         return "{" + string.Join(",", parts) + "}";
     }
 
+    /// <summary>
+    /// {name:icon} for the furniture the "Found in" lines name. They go by name, as those lines do: kinds that share a
+    /// name share one line there, and the lowest id with a picture gives it.
+    /// </summary>
+    private static string FurniturePictures(IEnumerable<LootFurniture> furniture, IGameText text, IReadOnlyDictionary<int, WikiEntry> wiki)
+    {
+        var named = wiki.Values.SelectMany(entry => entry.FoundIn).Select(source => source.Furniture).ToHashSet();
+        var pictures = new SortedDictionary<string, string>(System.StringComparer.Ordinal);
+
+        foreach (var kind in furniture.Where(kind => kind.Icon.Length > 0).OrderBy(kind => kind.Id))
+        {
+            var name = text.FurnitureName(kind.Id)?.Trim();
+
+            if (name != null && named.Contains(name)) pictures.TryAdd(name, kind.Icon);
+        }
+
+        return "{" + string.Join(",", pictures.Select(pair => Member(pair.Key, JsText.Literal(pair.Value)))) + "}";
+    }
+
     /// <summary>{key:text} for every phrase the page script shows, in English or Chinese.</summary>
     public static string Ui(bool isChinese) =>
-        "{" + string.Join(",", Texts.ByPageKey.Select(pair => Member(pair.Key, JsText.Literal(pair.Value.Pick(isChinese))))) + "}";
+        "{" + string.Join(",", Texts.Page.Select(pair => Member(pair.Key, JsText.Literal(pair.Value.Pick(isChinese))))) + "}";
 
     /// <summary>{configId:count} in ascending id order, so equal counts always give equal text.</summary>
     public static string Counts(IReadOnlyDictionary<int, int> counts) =>

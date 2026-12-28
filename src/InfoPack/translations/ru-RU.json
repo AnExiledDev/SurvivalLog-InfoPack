@@ -126,7 +126,7 @@
       "text": "Когда показывать в подсказках предметов раздел «Применение»: рецепты верстака, блюда и варка, где используется предмет. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
     },
     "InfoPack.config.Tooltip.Grow": {
-      "en": "Sets when item tooltips show the Growing section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "en": "Sets when item tooltips show the How it grows section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
       "zh": "物品提示何时显示种子的「种植」一栏：生长时间、收获窗口、光照需求、抗寒能力、产出和得到种子的概率。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
       "text": "Когда показывать в подсказках предметов раздел «Выращивание» для семян: время роста, срок сбора урожая, потребность в свете, устойчивость к холоду, урожай и шанс получить семя. Always: всегда. Detail: только пока зажата DetailKey или WhereKey. Off: никогда. По умолчанию Detail."
     },
@@ -184,6 +184,336 @@
       "en": "When on (the default), food in backpack and storage slots gets a small coloured corner when it is about to spoil: red when it spoils within a day, amber when it spoils within three days and half its shelf life is gone.",
       "zh": "开启时（默认），背包和储物格子里快要腐败的食物会显示一个彩色小角标：一天内腐败为红色，三天内腐败且保质期已过半为橙色。",
       "text": "Если включено (по умолчанию), у еды в ячейках рюкзака и хранилища появляется маленький цветной уголок, когда она скоро испортится: красный, если испортится в течение дня, оранжевый, если в течение трёх дней и прошла половина срока годности."
+    },
+    "InfoPack.Texts.Page.secEffects": {
+      "en": "Effects",
+      "zh": "效果",
+      "text": "Эффекты"
+    },
+    "InfoPack.Texts.Page.secFresh": {
+      "en": "Freshness",
+      "zh": "保质期",
+      "text": "Свежесть"
+    },
+    "InfoPack.Texts.Page.secHome": {
+      "en": "At home",
+      "zh": "家中",
+      "text": "Дома"
+    },
+    "InfoPack.Texts.Page.secUsedIn": {
+      "en": "Used in",
+      "zh": "用途",
+      "text": "Применение"
+    },
+    "InfoPack.Texts.Page.secGrow": {
+      "en": "How it grows",
+      "zh": "种植",
+      "text": "Выращивание"
+    },
+    "InfoPack.Texts.Page.secValue": {
+      "en": "Value",
+      "zh": "价值",
+      "text": "Ценность"
+    },
+    "InfoPack.Texts.Page.secMadeFrom": {
+      "en": "Made from",
+      "zh": "获取方式",
+      "text": "Как получить"
+    },
+    "InfoPack.Texts.Page.secBreaks": {
+      "en": "Breaks down into",
+      "zh": "可分解为",
+      "text": "Распадается на"
+    },
+    "InfoPack.Texts.Page.secFuel": {
+      "en": "Fuel",
+      "zh": "燃料",
+      "text": "Топливо"
+    },
+    "InfoPack.Texts.Page.secFoundIn": {
+      "en": "Found in",
+      "zh": "搜寻来源",
+      "text": "Где найти"
+    },
+    "InfoPack.Texts.Page.secAbout": {
+      "en": "About",
+      "zh": "描述",
+      "text": "Описание"
+    },
+    "InfoPack.Texts.Page.statSatiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "Сытость"
+    },
+    "InfoPack.Texts.Page.statMood": {
+      "en": "Mood",
+      "zh": "心态",
+      "text": "Настроение"
+    },
+    "InfoPack.Texts.Page.statEnergy": {
+      "en": "Energy",
+      "zh": "精力",
+      "text": "Выносливость"
+    },
+    "InfoPack.Texts.Page.statHealth": {
+      "en": "Health",
+      "zh": "健康",
+      "text": "Здоровье"
+    },
+    "InfoPack.Texts.Page.statLife": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "Жизнь"
+    },
+    "InfoPack.Texts.Page.freshLeft": {
+      "en": "{0} left",
+      "zh": "剩余 {0}",
+      "text": "осталось: {0}"
+    },
+    "InfoPack.Texts.Page.freshBase": {
+      "en": "Keeps {0} when fresh",
+      "zh": "新鲜时保质期 {0}",
+      "text": "Свежим хранится {0}"
+    },
+    "InfoPack.Texts.Page.freshRots": {
+      "en": "Rots into {0}",
+      "zh": "腐烂成 {0}",
+      "text": "Сгнивает в: {0}"
+    },
+    "InfoPack.Texts.Page.spoiled": {
+      "en": "Spoiled",
+      "zh": "已腐败",
+      "text": "Испорчено"
+    },
+    "InfoPack.Texts.Page.whereNone": {
+      "en": "None stored at home",
+      "zh": "家中没有存放",
+      "text": "Дома на хранении нет"
+    },
+    "InfoPack.Texts.Page.makeNow": {
+      "en": "can make {0} now",
+      "zh": "现可制作 {0}",
+      "text": "сейчас можно сделать: {0}"
+    },
+    "InfoPack.Texts.Page.useBench": {
+      "en": "Workbench",
+      "zh": "工作台",
+      "text": "Верстак"
+    },
+    "InfoPack.Texts.Page.useCook": {
+      "en": "Cooking",
+      "zh": "烹饪",
+      "text": "Готовка"
+    },
+    "InfoPack.Texts.Page.useCookTime": {
+      "en": "Cooking, {0}",
+      "zh": "烹饪，{0}",
+      "text": "Готовка, {0}"
+    },
+    "InfoPack.Texts.Page.useBrew": {
+      "en": "Brewed alone, quality {0}",
+      "zh": "单独酿造，品质 {0}",
+      "text": "Варка без добавок, качество {0}"
+    },
+    "InfoPack.Texts.Page.useBrewMix": {
+      "en": "In a barrel: {0} satiety and {1} mood each, {2} for one bottle",
+      "zh": "酒桶中：每个 {0} 饱腹、{1} 心态，{2} 个酿一瓶",
+      "text": "В бочке: каждый даёт {0} сытости и {1} настроения, на бутылку нужно {2}"
+    },
+    "InfoPack.Texts.Page.useBrewMood": {
+      "en": "In a barrel: {0} mood each, no satiety",
+      "zh": "酒桶中：每个 {0} 心态，不加饱腹",
+      "text": "В бочке: каждый даёт {0} настроения, сытости нет"
+    },
+    "InfoPack.Texts.Page.more": {
+      "en": "+{0} more",
+      "zh": "另有 {0} 项",
+      "text": "ещё {0}"
+    },
+    "InfoPack.Texts.Page.growTime": {
+      "en": "Grows in",
+      "zh": "生长时间",
+      "text": "Растёт"
+    },
+    "InfoPack.Texts.Page.growHarvest": {
+      "en": "Harvest within",
+      "zh": "收获窗口",
+      "text": "Собрать за"
+    },
+    "InfoPack.Texts.Page.growLight": {
+      "en": "Light needed",
+      "zh": "光照需求",
+      "text": "Свет"
+    },
+    "InfoPack.Texts.Page.lightLow": {
+      "en": "A little",
+      "zh": "低",
+      "text": "Низкий"
+    },
+    "InfoPack.Texts.Page.lightMid": {
+      "en": "Some",
+      "zh": "中",
+      "text": "Средний"
+    },
+    "InfoPack.Texts.Page.lightHigh": {
+      "en": "A lot",
+      "zh": "高",
+      "text": "Высокий"
+    },
+    "InfoPack.Texts.Page.growCold": {
+      "en": "Cold resistant",
+      "zh": "抗寒",
+      "text": "Устойчиво к холоду"
+    },
+    "InfoPack.Texts.Page.growYield": {
+      "en": "Yields",
+      "zh": "产出",
+      "text": "Даёт"
+    },
+    "InfoPack.Texts.Page.growSeed": {
+      "en": "Seed chance",
+      "zh": "得到种子的概率",
+      "text": "Шанс получить семя"
+    },
+    "InfoPack.Texts.Page.valueTrade": {
+      "en": "Trade value",
+      "zh": "交易价值",
+      "text": "Ценность в обмене"
+    },
+    "InfoPack.Texts.Page.valueWeight": {
+      "en": "Weight",
+      "zh": "重量",
+      "text": "Вес"
+    },
+    "InfoPack.Texts.Page.valuePerKg": {
+      "en": "Trade value per kg",
+      "zh": "每千克交易价值",
+      "text": "Ценность в обмене на кг"
+    },
+    "InfoPack.Texts.Page.satietyPerKg": {
+      "en": "Satiety per kg",
+      "zh": "每千克饱腹",
+      "text": "Сытость на кг"
+    },
+    "InfoPack.Texts.Page.makePlant": {
+      "en": "Harvest of {0}",
+      "zh": "收获自 {0}",
+      "text": "Урожай: {0}"
+    },
+    "InfoPack.Texts.Page.makeShred": {
+      "en": "Shredding {0}",
+      "zh": "粉碎 {0}",
+      "text": "Измельчить: {0}"
+    },
+    "InfoPack.Texts.Page.fuelBurn": {
+      "en": "Burn value",
+      "zh": "燃烧值",
+      "text": "Теплотворность"
+    },
+    "InfoPack.Texts.Page.fuelCook": {
+      "en": "Cooks for",
+      "zh": "可烹饪",
+      "text": "Готовит"
+    },
+    "InfoPack.Texts.Page.fuelHeat": {
+      "en": "Heats for",
+      "zh": "可取暖",
+      "text": "Греет"
+    },
+    "InfoPack.Texts.Page.fuelPower": {
+      "en": "Runs a generator for",
+      "zh": "可供发电机运转",
+      "text": "Питает генератор"
+    },
+    "InfoPack.Texts.Page.span": {
+      "en": "{0} - {1}",
+      "zh": "{0} 至 {1}",
+      "text": "{0} - {1}"
+    },
+    "InfoPack.Texts.Page.hintMore": {
+      "en": "{0}: more",
+      "zh": "{0}：更多",
+      "text": "{0}: ещё"
+    },
+    "InfoPack.Texts.Page.hintWhere": {
+      "en": "{0}: where",
+      "zh": "{0}：存放位置",
+      "text": "{0}: где лежит"
+    },
+    "InfoPack.Texts.Page.wantWish": {
+      "en": "You're craving this",
+      "zh": "正想吃这个",
+      "text": "Вам хочется именно этого"
+    },
+    "InfoPack.Texts.Page.wantAid": {
+      "en": "Relief request needs {0} more",
+      "zh": "救助委托还需 {0} 个",
+      "text": "Для запроса помощи нужно ещё {0}"
+    },
+    "InfoPack.Texts.Page.untried": {
+      "en": "Never tried",
+      "zh": "从没尝过",
+      "text": "Ещё не пробовали"
+    },
+    "InfoPack.Texts.Page.useRobot": {
+      "en": "Robot module, level {0}",
+      "zh": "机器人模块，{0} 级",
+      "text": "Модуль робота, уровень {0}"
+    },
+    "InfoPack.Texts.Page.useBait": {
+      "en": "Trap bait: {0}",
+      "zh": "陷阱诱饵：{0}",
+      "text": "Приманка для ловушки: {0}"
+    },
+    "InfoPack.Texts.Page.rate": {
+      "en": "-{0} per hour, empty in about {1}",
+      "zh": "每小时 -{0}，约 {1} 后耗尽",
+      "text": "-{0} в час, хватит примерно на {1}"
+    },
+    "InfoPack.Texts.Page.forecast": {
+      "en": "Food at home lasts you about {0}",
+      "zh": "家中食物约够你吃 {0}",
+      "text": "Еды дома хватит примерно на {0}"
+    },
+    "InfoPack.Texts.Page.dayShort": {
+      "en": "{0}d",
+      "zh": "{0}天",
+      "text": "{0} д"
+    },
+    "InfoPack.Texts.Page.hourShort": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0} ч"
+    },
+    "InfoPack.Texts.Page.minuteShort": {
+      "en": "{0}m",
+      "zh": "{0}分钟",
+      "text": "{0} мин"
+    },
+    "InfoPack.Texts.Page.dayHour": {
+      "en": "{0}d {1}h",
+      "zh": "{0}天{1}小时",
+      "text": "{0} д {1} ч"
+    },
+    "InfoPack.Texts.Page.hourMinute": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分钟",
+      "text": "{0} ч {1} мин"
+    },
+    "InfoPack.Texts.Page.kg": {
+      "en": "{0} kg",
+      "zh": "{0} 千克",
+      "text": "{0} кг"
+    },
+    "InfoPack.Texts.Page.g": {
+      "en": "{0} g",
+      "zh": "{0} 克",
+      "text": "{0} г"
+    },
+    "InfoPack.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
     }
   }
 }

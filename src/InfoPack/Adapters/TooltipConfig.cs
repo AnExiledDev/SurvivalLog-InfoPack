@@ -83,7 +83,7 @@ internal sealed class TooltipConfig
             "「家中」一栏：家里一共有多少，按住 WhereKey 时列出各储物家具里的数量。需要开启 BaseCounts"),
         TipSection.UsedIn => new("the Used in section: workbench recipes, dishes and brewing that use the item",
             "「用途」一栏：用到这件物品的工作台配方、菜肴和酿造"),
-        TipSection.Grow => new("the Growing section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance",
+        TipSection.Grow => new("the How it grows section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance",
             "种子的「种植」一栏：生长时间、收获窗口、光照需求、抗寒能力、产出和得到种子的概率"),
         TipSection.Value => new("the Value section: trade value, weight, trade value per kg and satiety per kg",
             "「价值」一栏：交易价值、重量、每千克交易价值和每千克饱腹"),

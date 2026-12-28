@@ -4,11 +4,11 @@ Summary: Turns Survival Log's item tooltips into a wiki: effects, freshness, hom
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
 
-Survival Log knows a lot it never shows you. Info Pack adds that information to the game's tooltips and windows, in the game's style. It only shows things. It never changes an item, a stat or a save.
+Survival Log knows a lot it never shows you. Info Pack adds that information to the game's tooltips and windows. It only shows things. It never changes an item, a stat or a save.
 
 [size=5]Main features[/size]
 [list]
-[*][b]Tooltip wiki[/b]: item tooltips in the backpack, storage, trade and cooking windows get one Info Pack block below the game's lines, split into sections. Effects (green for gains, red for losses) and Freshness (time left, shelf life, what it rots into) show at once. Hold Shift or Ctrl for the rest: At home, Used in (with how many you can make now, and each dish's cook time and what eating it does, best dishes first), Growing for seeds, Value, Made from, Breaks down into, Fuel (with how long it burns in a cooking pot, heater or generator), Found in and About. Sections with nothing to say are left out.[/*]
+[*][b]Tooltip wiki[/b]: item tooltips in the backpack, storage, trade and cooking windows get one Info Pack block below the game's lines, split into sections. Effects (green for gains, red for losses) and Freshness (time left, shelf life, what it rots into) show at once. Hold Shift or Ctrl for the rest: At home, Used in (with how many you can make now, and each dish's cook time and what eating it does, best dishes first), How it grows for seeds, Value, Made from, Breaks down into, Fuel (with how long it burns in a cooking pot, heater or generator), Found in and About. Sections with nothing to say are left out.[/*]
 [*][b]Where it's stored[/b]: hold Ctrl over an item to see which storages at home hold it and how many each has.[/*]
 [*][b]Cravings and relief requests[/b]: the food you are craving says "You're craving this", and an item a relief request still needs says how many more, with a gold star on its backpack slot. Food and drink you have never had say "Never tried". Robot modules show their level, and bait shows what kind it is.[/*]
 [*][b]Stat bars[/b]: hover a stat bar on the HUD to see how much it drops per game hour and about how long until it is empty. The satiety bar also shows about how many days the food at home lasts you.[/*]
@@ -73,6 +73,7 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 
 [size=5]Changelog[/size]
 [list]
+[*]0.9.0: New look for every tooltip, in the same colors as the new Cooking Hub and Crafting Hub. Names and numbers line up, a recipe's materials show how many you have out of how many it takes, and the furniture an item is found in shows its picture. The tooltip's lines are now translated into Korean, Japanese, Russian and French. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.27: Fixed: moving the mouse over items could make the bag stutter, most of all with long tooltips. Info Pack now does much less work while a tooltip follows the mouse, while a bag is open and while a screen is closed. Counting what you have at home is lighter too. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.26: Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens. AetherStorage renames those screens' files, which it shouldn't do. Needs Exiled's Toolkit 0.50.2 or later. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.25: Fixed: the game's windows could freeze if something else kept changing the same tooltip as Info Pack. One player had a freeze when eating food from a storage with R, and this may be what caused it. Made for Survival Log 1.2.25264.[/*]

@@ -146,7 +146,8 @@ public sealed record PlantRow(int Id, int GrowthTime, int HarvestTime, int Light
 
 /// <summary>A furniture kind that holds loot.</summary>
 /// <param name="Groups">LootRandomGroupId and its _P1 to _P4 character variants, the ones that are set.</param>
-public sealed record LootFurniture(int Id, IReadOnlyList<int> Groups);
+/// <param name="Icon">The path of its picture as the game's pages use it, or empty.</param>
+public sealed record LootFurniture(int Id, IReadOnlyList<int> Groups, string Icon = "");
 
 /// <summary>One piece of furniture the game sets down at a place (a Config_MapPoint id).</summary>
 public readonly record struct Placement(int FurnitureId, int PlaceId);

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0
+
+- Made for Survival Log 1.2.25264.
+- New look for every tooltip. It's flat, in the same colors as the new Cooking Hub and Crafting Hub. Names sit on the left and numbers on the right, so they're quick to read.
+- A recipe's materials each get a line with a picture and how many you have at home out of how many it takes. The ones you're short of are orange.
+- Found in shows a picture of each piece of furniture.
+- The home count sits right in the At home heading.
+- Long tooltips are a little shorter than before.
+- Fixed: most of the tooltip's lines were still in English in Korean, Japanese, Russian and French. They're translated now.
+
 ## 0.8.27
 
 - Made for Survival Log 1.2.25264.

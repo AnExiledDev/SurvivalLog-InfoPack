@@ -52,29 +52,29 @@ public class PageFactsTests
     [Fact]
     public void With_every_piece_on_the_page_gets_every_kind_of_fact()
     {
-        Assert.Equal(new[] { "desc", "dish", "brew", "scrap", "plan", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOn)));
+        Assert.Equal(new[] { "desc", "dish", "brew", "scrap", "plan", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOn)));
     }
 
     [Fact]
     public void A_piece_turned_off_sends_nothing_for_it()
     {
-        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff)));
-        Assert.Equal(new[] { "desc", "scrap", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { ScrapOnly = true })));
-        Assert.Equal(new[] { "desc", "brew", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { AlcoholQuality = true })));
-        Assert.Equal(new[] { "desc", "dish", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { CookingCodex = true })));
-        Assert.Equal(new[] { "desc", "plan", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { PlanningBadges = true })));
+        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff)));
+        Assert.Equal(new[] { "desc", "scrap", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { ScrapOnly = true })));
+        Assert.Equal(new[] { "desc", "brew", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { AlcoholQuality = true })));
+        Assert.Equal(new[] { "desc", "dish", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { CookingCodex = true })));
+        Assert.Equal(new[] { "desc", "plan", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { PlanningBadges = true })));
     }
 
     [Fact]
     public void Trade_stats_need_no_facts_of_their_own_because_the_wiki_carries_the_effects()
     {
-        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { TradeStats = true })));
+        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { TradeStats = true })));
     }
 
     [Fact]
     public void Base_counts_need_no_facts_because_counts_travel_on_their_own()
     {
-        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "ui" }, Keys(Build(AllOff with { BaseCounts = true })));
+        Assert.Equal(new[] { "desc", "bait", "robot", "items", "wiki", "furn", "ui" }, Keys(Build(AllOff with { BaseCounts = true })));
     }
 
     [Fact]
@@ -182,18 +182,39 @@ public class PageFactsTests
     }
 
     [Fact]
+    public void Furniture_in_found_in_lines_goes_with_its_picture_and_other_furniture_does_not()
+    {
+        var tables = Tables(
+            new[] { Plain(Wire) },
+            lootGroups: new Dictionary<int, IReadOnlyList<int>> { [1] = new[] { Wire } },
+            lootFurniture: new[]
+            {
+                new LootFurniture(12, new[] { 1 }, "second.png"),
+                new LootFurniture(11, new[] { 1 }, "first.png"),
+                new LootFurniture(10, new[] { 1 }),
+                new LootFurniture(20, new[] { 2 }, "empty.png"),
+            });
+        var text = new FakeText().NamesFurniture(10, "Crate").NamesFurniture(11, "Crate").NamesFurniture(12, "Crate").NamesFurniture(20, "Shelf");
+
+        var pictures = JsonDocument.Parse(PageFacts.Build(tables, text, AllOff)).RootElement.GetProperty("furn");
+
+        Assert.Equal(new[] { "Crate" }, Keys(pictures));
+        Assert.Equal("first.png", pictures.GetProperty("Crate").GetString());
+    }
+
+    [Fact]
     public void Every_page_word_is_sent_under_its_own_key()
     {
         var ui = JsonDocument.Parse(PageFacts.Ui(false)).RootElement;
 
-        Assert.Equal(Texts.ByPageKey.Select(pair => pair.Key), Keys(ui));
-        Assert.All(Texts.ByPageKey, pair => Assert.Equal(pair.Value.En, ui.GetProperty(pair.Key).GetString()));
+        Assert.Equal(Texts.Page.Select(pair => pair.Key), Keys(ui));
+        Assert.All(Texts.Page, pair => Assert.Equal(pair.Value.En, ui.GetProperty(pair.Key).GetString()));
     }
 
     [Fact]
     public void Every_phrase_has_both_languages_and_the_same_placeholders()
     {
-        foreach (var pair in Texts.ByPageKey)
+        foreach (var pair in Texts.Page)
         {
             Assert.False(string.IsNullOrWhiteSpace(pair.Value.En));
             Assert.False(string.IsNullOrWhiteSpace(pair.Value.Zh));
