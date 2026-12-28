@@ -24,6 +24,25 @@ public class VueMountTests
         Assert.Equal(("0", "0", "true"), (whileBlank, page.Text("diags().length"), page.Text("frame.contentDocument.stateReads > 0")));
     }
 
+    /// <summary>
+    /// AetherStorage loads its own copies of these screens under other file names, into the frames the game made. The
+    /// report names the patch that ran, so it shows each screen got its own and only once it had loaded.
+    /// </summary>
+    [Theory]
+    [InlineData("Backpack", "backpack")]
+    [InlineData("Trade", "trade")]
+    public void A_screen_whose_file_another_mod_renamed_still_gets_its_own_patch(string frameId, string kind)
+    {
+        var page = RootPage.WithTooltipsOnScreen();
+        var url = $"https://game/mods/cache/{frameId}.html";
+
+        page.Run($"var frame = gameFrame('{url}', 'about:blank'); frame.id = '{frameId}'; pollFor(10000)");
+        var whileBlank = page.Text("diags().length");
+        page.Run($"frame.contentDocument = pageDoc('{url}'); pollFor(13000)");
+
+        Assert.Equal(("0", "slmod|infopack|diag|" + kind + ": no Vue state"), (whileBlank, page.Text("diags().join(';')")));
+    }
+
     [Fact]
     public void An_app_that_mounts_a_few_polls_after_the_page_loads_is_not_reported_and_gets_patched()
     {

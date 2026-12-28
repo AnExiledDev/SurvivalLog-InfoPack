@@ -73,6 +73,7 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 
 [size=5]Changelog[/size]
 [list]
+[*]0.8.26: Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens. AetherStorage renames those screens' files, which it shouldn't do. Needs Exiled's Toolkit 0.50.2 or later. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.25: Fixed: the game's windows could freeze if something else kept changing the same tooltip as Info Pack. One player had a freeze when eating food from a storage with R, and this may be what caused it. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.24: Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later. Made for Survival Log 1.2.24806.[/*]
 [*]0.8.23: In Chinese, tooltip times with two parts no longer have a space in the middle, and the places under Found in use the Chinese list comma. Made for Survival Log 1.2.24510.[/*]

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.26
+
+- Made for Survival Log 1.2.25264.
+- Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens.
+- AetherStorage swaps the game's bag and trade screens for its own copies and changes their file names. It shouldn't do that. Mods often find a screen by its file name, so renaming it can break any mod that works with that screen. The rename wasn't needed either, because AetherStorage's copy of the shop screen keeps its name. Info Pack now finds these screens even when they have been renamed, as long as you have Exiled's Toolkit 0.50.2 or later.
+
 ## 0.8.25
 
 - Made for Survival Log 1.2.25264.

@@ -2203,6 +2203,14 @@
     { pattern: /\.html/, isOn: always, isFor: isStationPage, patch: patchStation }
   ];
 
+  // The address of the page in frame, or the one doc was loaded from. The Toolkit (0.50.2 and newer) knows the bag and
+  // trade screens when another mod has renamed their files.
+  function addressOf(frame, doc) {
+    if (etk && etk.pageAddress) return etk.pageAddress(frame, doc);
+
+    return (doc ? doc.URL : frame.src) || '';
+  }
+
   // The game's pages are same-origin iframes of this document, created and dropped whenever the game likes. Which
   // pages match a frame is worked out again only when its address changes.
   function patchPages() {
@@ -2210,7 +2218,7 @@
 
     for (var i = 0; i < pageFrames.length; i++) {
       var frame = pageFrames[i];
-      var src = frame.src || '';
+      var src = addressOf(frame);
 
       if (frame.__slipSrc !== src) {
         frame.__slipSrc = src;
@@ -2245,7 +2253,7 @@
 
     if (!win || !doc) return diag('page access', 'cannot reach ' + src);
     // Between the game setting a frame's src and the page loading, the frame still holds an empty about:blank page.
-    if (doc.readyState === 'loading' || !page.pattern.test(doc.URL || '')) return;
+    if (doc.readyState === 'loading' || !page.pattern.test(addressOf(frame, doc))) return;
     if (page.isFor && !page.isFor(win, src)) return;
 
     try {
