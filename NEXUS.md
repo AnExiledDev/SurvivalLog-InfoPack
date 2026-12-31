@@ -28,7 +28,7 @@ The home count does the job of ItemTotals. If you have ItemTotals installed, rem
 
 Info Pack adds no data to your save and does not edit game files. You can remove it at any time.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -73,7 +73,7 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 
 [size=5]Changelog[/size]
 [list]
-[*]0.10.0: Hold Shift over a piece of furniture to see what it does once you place it: its size, what you can do with it, its power and its storage. Needs Exiled's Toolkit 0.53.0 or newer. Made for Survival Log 1.3.26018.[/*]
+[*]0.10.1: Hold Shift over a piece of furniture to see what it does once you place it: its size, what you can do with it, its power and its storage. Now in Spanish too, as a machine translation. Needs Exiled's Toolkit 0.53.0 or newer. Made for Survival Log 1.3.26018.[/*]
 [*]0.9.0: New look for every tooltip, in the same colors as the new Cooking Hub and Crafting Hub. Names and numbers line up, a recipe's materials show how many you have out of how many it takes, and the furniture an item is found in shows its picture. The tooltip's lines are now translated into Korean, Japanese, Russian and French. Made for Survival Log 1.3.25706.[/*]
 [*]0.8.27: Fixed: moving the mouse over items could make the bag stutter, most of all with long tooltips. Info Pack now does much less work while a tooltip follows the mouse, while a bag is open and while a screen is closed. Counting what you have at home is lighter too. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.26: Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens. AetherStorage renames those screens' files, which it shouldn't do. Needs Exiled's Toolkit 0.50.2 or later. Made for Survival Log 1.2.25264.[/*]
@@ -145,7 +145,7 @@ Survival Log 知道很多信息，却从不显示给你。Info Pack 把这些信
 
 Info Pack 不会往存档里写入任何内容，也不会修改游戏文件。你可以随时移除它。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]

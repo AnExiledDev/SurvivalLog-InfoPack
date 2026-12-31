@@ -1,0 +1,529 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "InfoPack.Texts.BrewQuality": {
+      "en": "Brew quality: {0} of {1}",
+      "zh": "酿造品质：第 {0} 档，共 {1} 档",
+      "text": "Calidad de la bebida: {0} de {1}"
+    },
+    "InfoPack.Texts.ScrapOnly": {
+      "en": "Only useful as scrap",
+      "zh": "只适合回收",
+      "text": "Solo sirve como chatarra"
+    },
+    "InfoPack.Texts.ScrapChip": {
+      "en": "Scrap",
+      "zh": "回收",
+      "text": "Chatarra"
+    },
+    "InfoPack.Texts.BrewScore": {
+      "en": "Quality {0}. {1} needs {2}, {3} needs {4}",
+      "zh": "品质 {0}。{1}需要 {2}，{3}需要 {4}",
+      "text": "Calidad {0}. {1} necesita {2}, {3} necesita {4}"
+    },
+    "InfoPack.Texts.Inventory": {
+      "en": "Inventory",
+      "zh": "背包",
+      "text": "Mochila"
+    },
+    "InfoPack.Texts.WorkbenchDrawer": {
+      "en": "Workbench Drawer",
+      "zh": "工作台抽屉",
+      "text": "Cajón del banco de trabajo"
+    },
+    "InfoPack.Texts.UnnamedStorage": {
+      "en": "Storage {0}",
+      "zh": "储物家具 {0}",
+      "text": "Almacenamiento {0}"
+    },
+    "InfoPack.about.Name": {
+      "en": "Info Pack",
+      "zh": "信息补充包",
+      "text": "Info Pack"
+    },
+    "InfoPack.about.Description": {
+      "en": "Turns item tooltips into a small wiki: effects, freshness, how many you have at home, what an item is used in and made from, and more while you hold Shift. It also shows what you are craving, how fast your stats drop, what a trader's food does, brew quality, loot that is only worth scrapping and how long planning cards last.",
+      "zh": "把物品提示变成小图鉴：效果、保质期、家里有多少、用途和获取方式，按住 Shift 还能看到更多。还会显示你正想吃什么、各项状态下降多快、商人食物的效果、酒的品质、只适合回收的物品，以及规划卡牌的持续时间。",
+      "text": "Convierte las descripciones emergentes de los objetos en una pequeña wiki: efectos, frescura, cuántos tienes en casa, en qué se usa un objeto y de qué se hace, y más mientras mantienes pulsado Shift. También muestra qué se te antoja, a qué ritmo bajan tus indicadores, qué hace la comida de un comerciante, la calidad de las bebidas, el botín que solo vale la pena reciclar y cuánto duran las cartas de planificación."
+    },
+    "InfoPack.config.Features.BaseCounts": {
+      "en": "When on (the default), item tooltips in the backpack, storage, trade and cooking windows get an 'At home' section with how many of that item are in your backpack, every storage at home and the workbench drawer. Turn it off if you also use the ItemTotals mod, so tooltips don't show two counts.",
+      "zh": "开启时（默认），背包、储物、交易和烹饪界面的物品提示会多一栏「家中」，显示这件物品在背包、家里所有储物家具和工作台抽屉里一共有多少。如果同时装了 ItemTotals 模组，请关闭此项，免得提示里出现两行数量。",
+      "text": "Si está activado (el valor predeterminado), las descripciones emergentes de los objetos en la mochila, el almacenamiento, el intercambio y la cocina incluyen una sección «En casa» con cuántas unidades de ese objeto hay en tu mochila, en cada almacenamiento de la casa y en el cajón del banco de trabajo. Desactívalo si también usas el mod ItemTotals, para que no aparezcan dos recuentos."
+    },
+    "InfoPack.config.Features.TradeStats": {
+      "en": "When on (the default), hovering an item the trader sells shows what it does to satiety, mood, energy, health and life.",
+      "zh": "开启时（默认），在交易界面悬停商人出售的物品，会显示它对饱腹、心态、精力、健康和生命的影响。",
+      "text": "Si está activado (el valor predeterminado), al pasar el cursor por un objeto que vende el comerciante se muestra su efecto en la saciedad, el ánimo, la energía, la salud y la vida."
+    },
+    "InfoPack.config.Features.AlcoholQuality": {
+      "en": "When on (the default), a brewed drink's tooltip shows its tier, like 'Brew quality: 2 of 3' (1 is the lowest). While you set up a brew, the brew panel also shows the batch's quality score and the score each better tier needs.",
+      "zh": "开启时（默认），酿出的酒在提示里会显示档次，例如「酿造品质：第 2 档，共 3 档」（1 为最低档）。在酿酒桶准备开始酿造时，面板还会显示这一批的品质分数，以及更高档次各需要多少分。",
+      "text": "Si está activado (el valor predeterminado), la descripción emergente de una bebida fermentada muestra su nivel, como «Calidad de la bebida: 2 de 3» (1 es el más bajo). Mientras preparas una fermentación, el panel también muestra la puntuación de calidad del lote y la que necesita cada nivel superior."
+    },
+    "InfoPack.config.Features.ScrapOnly": {
+      "en": "When on (the default), items only worth shredding get an 'Only useful as scrap' line in their tooltip, a 'Scrap' chip on their backpack slot and a 'Scrap' tag in the pickup list.",
+      "zh": "开启时（默认），只值得粉碎的物品会在提示里多一行「只适合回收」，在背包格子上显示「回收」角标，并在拾取列表里带上「回收」标记。",
+      "text": "Si está activado (el valor predeterminado), los objetos que solo vale la pena triturar llevan la línea «Solo sirve como chatarra» en su descripción emergente, una marca «Chatarra» en su espacio de la mochila y una etiqueta «Chatarra» en la lista de recogida."
+    },
+    "InfoPack.config.Features.CookingCodex": {
+      "en": "When on (the default), hovering an ingredient in the cooking window adds its description and stats to the tooltip. Hovering a recipe does the same for the dish it makes. Turning it off leaves the cooking window's tooltips as the game draws them, with nothing added by Info Pack.",
+      "zh": "开启时（默认），在烹饪界面悬停食材，提示里会加上它的描述和属性；悬停菜谱，则加上做出的菜肴的描述和属性。关闭后，烹饪界面的提示恢复游戏原样，不再显示 Info Pack 的内容。",
+      "text": "Si está activado (el valor predeterminado), al pasar el cursor por un ingrediente en la ventana de cocina se añaden su descripción y sus valores a la descripción emergente. Al pasar el cursor por una receta ocurre lo mismo con el plato que prepara. Si lo desactivas, las descripciones emergentes de la ventana de cocina quedan como las muestra el juego, sin nada añadido por Info Pack."
+    },
+    "InfoPack.config.Features.PlanningBadges": {
+      "en": "When on (the default), cards on the Survival Planning screen get a small badge on their picture. A timed card shows how long it lasts, like '3d' or '24h'. A card that takes effect once shows '1x'. Permanent cards get no badge.",
+      "zh": "开启时（默认），生存规划界面的卡牌图片上会显示一个小角标。有时限的卡牌显示持续时间，例如「3d」或「24h」；只生效一次的卡牌显示「1x」。永久生效的卡牌没有角标。",
+      "text": "Si está activado (el valor predeterminado), las cartas de la pantalla Plan de supervivencia llevan una pequeña marca en su imagen. Una carta con tiempo muestra cuánto dura, como «3d» o «24h». Una carta que hace efecto una sola vez muestra «1x». Las cartas permanentes no llevan marca."
+    },
+    "InfoPack.config.Features.Wanted": {
+      "en": "When on (the default), an item's tooltip says when it is the food you are craving, or how many more of it a relief request still needs. Items a relief request needs also get a star on their backpack slot.",
+      "zh": "开启时（默认），如果物品正是你想吃的食物，或者救助委托还需要它，提示里会写明，并显示还差几个。救助委托需要的物品在背包格子上还会显示一颗星。",
+      "text": "Si está activado (el valor predeterminado), la descripción emergente de un objeto indica si es la comida que se te antoja, o cuántas unidades más necesita una petición de ayuda. Los objetos que necesita una petición de ayuda también llevan una estrella en su espacio de la mochila."
+    },
+    "InfoPack.config.Features.NeverTried": {
+      "en": "When on (the default), food and drink you have never had get a 'Never tried' line in their tooltip.",
+      "zh": "开启时（默认），从没吃过的食物和饮品，提示里会多一行「从没尝过」。",
+      "text": "Si está activado (el valor predeterminado), la comida y la bebida que nunca has tomado llevan la línea «Sin probar» en su descripción emergente."
+    },
+    "InfoPack.config.Features.StatRates": {
+      "en": "When on (the default), hovering a stat bar on the HUD shows how much it drops per game hour and about how long until it is empty. The rate shows after about half a game hour of play.",
+      "zh": "开启时（默认），悬停界面上的状态条，会显示它每个游戏小时下降多少，以及大约多久后耗尽。游戏内过去约半小时后才会显示。",
+      "text": "Si está activado (el valor predeterminado), al pasar el cursor por una barra de estado del HUD se muestra cuánto baja por hora del juego y cuánto falta más o menos para que se vacíe. El ritmo aparece cuando ha pasado cerca de media hora del juego."
+    },
+    "InfoPack.config.Features.FoodForecast": {
+      "en": "When on (the default), hovering the satiety bar on the HUD shows about how many days the food at home lasts you. It counts the satiety of every food item at home against how fast you get hungry, and leaves out spoiling and cooking.",
+      "zh": "开启时（默认），悬停界面上的饱腹条，会显示家中食物大约够你吃几天。按家中所有食物的饱腹值和你饿的速度估算，不计腐坏和烹饪。",
+      "text": "Si está activado (el valor predeterminado), al pasar el cursor por la barra de saciedad del HUD se muestra para cuántos días te alcanza más o menos la comida de casa. Compara la saciedad de toda la comida que hay en casa con el ritmo al que te da hambre, sin tener en cuenta lo que se pudre ni lo que se cocina."
+    },
+    "InfoPack.config.Tooltip.Effects": {
+      "en": "Sets when item tooltips show the Effects section: what the item does to satiety, mood, energy, health and life. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「效果」一栏：物品对饱腹、心态、精力、健康和生命的影响。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Efectos»: lo que hace el objeto a la saciedad, el ánimo, la energía, la salud y la vida. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Always."
+    },
+    "InfoPack.config.Tooltip.Fresh": {
+      "en": "Sets when item tooltips show the Freshness section: time left before the item spoils, how long it keeps when fresh and what it rots into. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「保质期」一栏：距离腐败的剩余时间、新鲜时的保质期，以及会腐烂成什么。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Frescura»: el tiempo que falta para que el objeto se pudra, cuánto dura si está fresco y en qué se convierte al pudrirse. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Always."
+    },
+    "InfoPack.config.Tooltip.Placed": {
+      "en": "Sets when item tooltips show the When placed section for furniture: its size, what you can do with it, and its power and storage. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示家具的「摆放后」一栏：尺寸、可以进行的活动，以及用电和储物情况。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Una vez colocado» de los muebles: su tamaño, lo que puedes hacer con ellos, su electricidad y su almacenamiento. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Notes": {
+      "en": "Sets when item tooltips show Info Pack's short notes, like 'Only useful as scrap' and a brewed drink's quality. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示Info Pack 的简短提示，例如「只适合回收」和酒的酿造品质。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos las notas breves de Info Pack, como «Solo sirve como chatarra» y la calidad de una bebida fermentada. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Home": {
+      "en": "Sets when item tooltips show the At home section: how many you have at home, with the per-storage list while WhereKey is held. Needs BaseCounts on. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Always by default.",
+      "zh": "物品提示何时显示「家中」一栏：家里一共有多少，按住 WhereKey 时列出各储物家具里的数量。需要开启 BaseCounts。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «En casa»: cuántas unidades tienes en casa, con la lista por almacenamiento mientras se mantiene pulsada WhereKey. Necesita BaseCounts activado. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Always."
+    },
+    "InfoPack.config.Tooltip.UsedIn": {
+      "en": "Sets when item tooltips show the Used in section: workbench recipes, dishes and brewing that use the item. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「用途」一栏：用到这件物品的工作台配方、菜肴和酿造。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Se usa en»: las recetas del banco de trabajo, los platos y las fermentaciones que usan el objeto. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Grow": {
+      "en": "Sets when item tooltips show the How it grows section for seeds: grow time, harvest window, light need, cold resistance, yield and seed chance. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示种子的「种植」一栏：生长时间、收获窗口、光照需求、抗寒能力、产出和得到种子的概率。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Cómo crece» de las semillas: tiempo de crecimiento, plazo de cosecha, luz necesaria, resistencia al frío, producción y probabilidad de semilla. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Value": {
+      "en": "Sets when item tooltips show the Value section: trade value, weight, trade value per kg and satiety per kg. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「价值」一栏：交易价值、重量、每千克交易价值和每千克饱腹。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Valor»: valor de intercambio, peso, valor de intercambio por kg y saciedad por kg. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.MadeFrom": {
+      "en": "Sets when item tooltips show the Made from section: the recipes, plants and shredding that give the item. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「获取方式」一栏：能得到这件物品的配方、作物和粉碎。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Se obtiene de»: las recetas, las plantas y los objetos triturados que dan el objeto. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Breaks": {
+      "en": "Sets when item tooltips show the Breaks down into section: what shredding, cutting or rotting turns the item into. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「可分解为」一栏：粉碎、切割或腐烂后会变成什么。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Se descompone en»: en qué se convierte el objeto al triturarlo, cortarlo o pudrirse. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Fuel": {
+      "en": "Sets when item tooltips show the Fuel section: the item's burn value as fuel, and how long one burns in a cooking pot, a heater and a fuel generator. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「燃料」一栏：作为燃料的燃烧值，以及一个在灶具、取暖器和燃油发电机里能烧多久。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Combustible»: el valor de combustión del objeto y cuánto dura una unidad en una olla, un calefactor y un generador de combustible. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.FoundIn": {
+      "en": "Sets when item tooltips show the Found in section: the furniture the item can turn up in while searching, and where that furniture stands. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「搜寻来源」一栏：搜寻时可能找到这件物品的家具，以及这些家具所在的地点。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Se encuentra en»: los muebles donde puede aparecer el objeto al registrar y dónde están esos muebles. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.About": {
+      "en": "Sets when item tooltips show the About section: the item's description. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示「描述」一栏：物品的描述。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "Elige cuándo muestran las descripciones emergentes de los objetos la sección «Descripción»: la descripción del objeto. Always: siempre. Detail: solo mientras se mantiene pulsada DetailKey o WhereKey. Off: nunca. Valor predeterminado: Detail."
+    },
+    "InfoPack.config.Tooltip.Order": {
+      "en": "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.",
+      "zh": "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Placed、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
+      "text": "El orden de las secciones en la parte de Info Pack de las descripciones emergentes de los objetos, con los nombres de las secciones separados por comas. Los nombres son los que usan estos ajustes: Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Las secciones que no pongas van después de las que sí, en su orden habitual. Los nombres desconocidos o repetidos se ignoran."
+    },
+    "InfoPack.config.Tooltip.DetailKey": {
+      "en": "Hold this key over an item to see the sections set to Detail, and all the rows of long lists. The tooltip shows a hint naming the key when there is more to see. Either side of Shift, Ctrl or Alt works.",
+      "zh": "在物品上按住此键，可查看设为 Detail 的栏目以及长列表的全部内容。有更多内容时，提示底部会显示此键的名称。Shift、Ctrl、Alt 左右两侧都可以。",
+      "text": "Mantén pulsada esta tecla sobre un objeto para ver las secciones puestas en Detail y todas las filas de las listas largas. La descripción emergente muestra una pista con el nombre de la tecla cuando hay más que ver. Vale Shift, Ctrl o Alt de cualquier lado."
+    },
+    "InfoPack.config.Tooltip.WhereKey": {
+      "en": "Hold this key over an item to see the whole tooltip, as DetailKey does, and which storages at home hold it and how many each one has, under the home count. Either side of Shift, Ctrl or Alt works.",
+      "zh": "在物品上按住此键，会像 DetailKey 一样显示完整提示，并在家中数量下方列出家里哪些储物家具放着这件物品，以及各有多少。Shift、Ctrl、Alt 左右两侧都可以。",
+      "text": "Mantén pulsada esta tecla sobre un objeto para ver la descripción emergente completa, igual que con DetailKey, y además qué almacenamientos de la casa lo tienen y cuántas unidades hay en cada uno, debajo del recuento de la casa. Vale Shift, Ctrl o Alt de cualquier lado."
+    },
+    "InfoPack.config.Tooltip.KeepOnScreen": {
+      "en": "When on (the default), a tooltip that would run past an edge of the window, such as a tall one near the bottom, is moved back inside it.",
+      "zh": "开启时（默认），会超出窗口边缘的物品提示（例如靠近底部的长提示）会被移回窗口内。",
+      "text": "Si está activado (el valor predeterminado), una descripción emergente que se saldría por un borde de la ventana, como una alta cerca de la parte de abajo, se mueve para que quepa dentro."
+    },
+    "InfoPack.config.Tooltip.SpoilBadges": {
+      "en": "When on (the default), food in backpack and storage slots gets a small coloured corner when it is about to spoil: red when it spoils within a day, amber when it spoils within three days and half its shelf life is gone.",
+      "zh": "开启时（默认），背包和储物格子里快要腐败的食物会显示一个彩色小角标：一天内腐败为红色，三天内腐败且保质期已过半为橙色。",
+      "text": "Si está activado (el valor predeterminado), la comida en los espacios de la mochila y del almacenamiento lleva una pequeña esquina de color cuando está a punto de pudrirse: roja si se pudre en menos de un día, ámbar si se pudre en menos de tres días y ya ha pasado la mitad de su duración."
+    },
+    "InfoPack.Texts.Page.secEffects": {
+      "en": "Effects",
+      "zh": "效果",
+      "text": "Efectos"
+    },
+    "InfoPack.Texts.Page.secFresh": {
+      "en": "Freshness",
+      "zh": "保质期",
+      "text": "Frescura"
+    },
+    "InfoPack.Texts.Page.secHome": {
+      "en": "At home",
+      "zh": "家中",
+      "text": "En casa"
+    },
+    "InfoPack.Texts.Page.secUsedIn": {
+      "en": "Used in",
+      "zh": "用途",
+      "text": "Se usa en"
+    },
+    "InfoPack.Texts.Page.secGrow": {
+      "en": "How it grows",
+      "zh": "种植",
+      "text": "Cómo crece"
+    },
+    "InfoPack.Texts.Page.secValue": {
+      "en": "Value",
+      "zh": "价值",
+      "text": "Valor"
+    },
+    "InfoPack.Texts.Page.secMadeFrom": {
+      "en": "Made from",
+      "zh": "获取方式",
+      "text": "Se obtiene de"
+    },
+    "InfoPack.Texts.Page.secBreaks": {
+      "en": "Breaks down into",
+      "zh": "可分解为",
+      "text": "Se descompone en"
+    },
+    "InfoPack.Texts.Page.secFuel": {
+      "en": "Fuel",
+      "zh": "燃料",
+      "text": "Combustible"
+    },
+    "InfoPack.Texts.Page.secFoundIn": {
+      "en": "Found in",
+      "zh": "搜寻来源",
+      "text": "Se encuentra en"
+    },
+    "InfoPack.Texts.Page.secPlaced": {
+      "en": "When placed",
+      "zh": "摆放后",
+      "text": "Una vez colocado"
+    },
+    "InfoPack.Texts.Page.secAbout": {
+      "en": "About",
+      "zh": "描述",
+      "text": "Descripción"
+    },
+    "InfoPack.Texts.Page.statSatiety": {
+      "en": "Satiety",
+      "zh": "饱腹",
+      "text": "Saciedad"
+    },
+    "InfoPack.Texts.Page.statMood": {
+      "en": "Mood",
+      "zh": "心态",
+      "text": "Ánimo"
+    },
+    "InfoPack.Texts.Page.statEnergy": {
+      "en": "Energy",
+      "zh": "精力",
+      "text": "Energía"
+    },
+    "InfoPack.Texts.Page.statHealth": {
+      "en": "Health",
+      "zh": "健康",
+      "text": "Salud"
+    },
+    "InfoPack.Texts.Page.statLife": {
+      "en": "Life",
+      "zh": "生命",
+      "text": "Vida"
+    },
+    "InfoPack.Texts.Page.freshLeft": {
+      "en": "{0} left",
+      "zh": "剩余 {0}",
+      "text": "Quedan: {0}"
+    },
+    "InfoPack.Texts.Page.freshBase": {
+      "en": "Keeps {0} when fresh",
+      "zh": "新鲜时保质期 {0}",
+      "text": "Dura {0} si está fresco"
+    },
+    "InfoPack.Texts.Page.freshRots": {
+      "en": "Rots into {0}",
+      "zh": "腐烂成 {0}",
+      "text": "Al pudrirse: {0}"
+    },
+    "InfoPack.Texts.Page.spoiled": {
+      "en": "Spoiled",
+      "zh": "已腐败",
+      "text": "Podrido"
+    },
+    "InfoPack.Texts.Page.whereNone": {
+      "en": "None stored at home",
+      "zh": "家中没有存放",
+      "text": "No hay en casa"
+    },
+    "InfoPack.Texts.Page.makeNow": {
+      "en": "can make {0} now",
+      "zh": "现可制作 {0}",
+      "text": "puedes hacer {0} ahora"
+    },
+    "InfoPack.Texts.Page.useBench": {
+      "en": "Workbench",
+      "zh": "工作台",
+      "text": "Banco de trabajo"
+    },
+    "InfoPack.Texts.Page.useCook": {
+      "en": "Cooking",
+      "zh": "烹饪",
+      "text": "Cocina"
+    },
+    "InfoPack.Texts.Page.useCookTime": {
+      "en": "Cooking, {0}",
+      "zh": "烹饪，{0}",
+      "text": "Cocina, {0}"
+    },
+    "InfoPack.Texts.Page.useBrew": {
+      "en": "Brewed alone, quality {0}",
+      "zh": "单独酿造，品质 {0}",
+      "text": "Fermentado solo, calidad {0}"
+    },
+    "InfoPack.Texts.Page.useBrewMix": {
+      "en": "In a barrel: {0} satiety and {1} mood each, {2} for one bottle",
+      "zh": "酒桶中：每个 {0} 饱腹、{1} 心态，{2} 个酿一瓶",
+      "text": "En un barril: {0} de saciedad y {1} de ánimo por unidad, {2} para una botella"
+    },
+    "InfoPack.Texts.Page.useBrewMood": {
+      "en": "In a barrel: {0} mood each, no satiety",
+      "zh": "酒桶中：每个 {0} 心态，不加饱腹",
+      "text": "En un barril: {0} de ánimo por unidad, sin saciedad"
+    },
+    "InfoPack.Texts.Page.more": {
+      "en": "+{0} more",
+      "zh": "另有 {0} 项",
+      "text": "+{0} más"
+    },
+    "InfoPack.Texts.Page.growTime": {
+      "en": "Grows in",
+      "zh": "生长时间",
+      "text": "Crece en"
+    },
+    "InfoPack.Texts.Page.growHarvest": {
+      "en": "Harvest within",
+      "zh": "收获窗口",
+      "text": "Plazo de cosecha"
+    },
+    "InfoPack.Texts.Page.growLight": {
+      "en": "Light needed",
+      "zh": "光照需求",
+      "text": "Luz necesaria"
+    },
+    "InfoPack.Texts.Page.lightLow": {
+      "en": "A little",
+      "zh": "低",
+      "text": "Poca"
+    },
+    "InfoPack.Texts.Page.lightMid": {
+      "en": "Some",
+      "zh": "中",
+      "text": "Media"
+    },
+    "InfoPack.Texts.Page.lightHigh": {
+      "en": "A lot",
+      "zh": "高",
+      "text": "Mucha"
+    },
+    "InfoPack.Texts.Page.growCold": {
+      "en": "Cold resistant",
+      "zh": "抗寒",
+      "text": "Resiste el frío"
+    },
+    "InfoPack.Texts.Page.growYield": {
+      "en": "Yields",
+      "zh": "产出",
+      "text": "Produce"
+    },
+    "InfoPack.Texts.Page.growSeed": {
+      "en": "Seed chance",
+      "zh": "得到种子的概率",
+      "text": "Probabilidad de semilla"
+    },
+    "InfoPack.Texts.Page.valueTrade": {
+      "en": "Trade value",
+      "zh": "交易价值",
+      "text": "Valor de intercambio"
+    },
+    "InfoPack.Texts.Page.valueWeight": {
+      "en": "Weight",
+      "zh": "重量",
+      "text": "Peso"
+    },
+    "InfoPack.Texts.Page.valuePerKg": {
+      "en": "Trade value per kg",
+      "zh": "每千克交易价值",
+      "text": "Valor de intercambio por kg"
+    },
+    "InfoPack.Texts.Page.satietyPerKg": {
+      "en": "Satiety per kg",
+      "zh": "每千克饱腹",
+      "text": "Saciedad por kg"
+    },
+    "InfoPack.Texts.Page.makePlant": {
+      "en": "Harvest of {0}",
+      "zh": "收获自 {0}",
+      "text": "Cosecha: {0}"
+    },
+    "InfoPack.Texts.Page.makeShred": {
+      "en": "Shredding {0}",
+      "zh": "粉碎 {0}",
+      "text": "Triturar: {0}"
+    },
+    "InfoPack.Texts.Page.fuelBurn": {
+      "en": "Burn value",
+      "zh": "燃烧值",
+      "text": "Valor de combustión"
+    },
+    "InfoPack.Texts.Page.fuelCook": {
+      "en": "Cooks for",
+      "zh": "可烹饪",
+      "text": "Cocina durante"
+    },
+    "InfoPack.Texts.Page.fuelHeat": {
+      "en": "Heats for",
+      "zh": "可取暖",
+      "text": "Calienta durante"
+    },
+    "InfoPack.Texts.Page.fuelPower": {
+      "en": "Runs a generator for",
+      "zh": "可供发电机运转",
+      "text": "Alimenta un generador durante"
+    },
+    "InfoPack.Texts.Page.span": {
+      "en": "{0} - {1}",
+      "zh": "{0} 至 {1}",
+      "text": "{0} - {1}"
+    },
+    "InfoPack.Texts.Page.hintMore": {
+      "en": "{0}: more",
+      "zh": "{0}：更多",
+      "text": "{0}: más"
+    },
+    "InfoPack.Texts.Page.hintWhere": {
+      "en": "{0}: where",
+      "zh": "{0}：存放位置",
+      "text": "{0}: dónde"
+    },
+    "InfoPack.Texts.Page.wantWish": {
+      "en": "You're craving this",
+      "zh": "正想吃这个",
+      "text": "Se te antoja esto"
+    },
+    "InfoPack.Texts.Page.wantAid": {
+      "en": "Relief request needs {0} more",
+      "zh": "救助委托还需 {0} 个",
+      "text": "Una petición de ayuda necesita {0} más"
+    },
+    "InfoPack.Texts.Page.untried": {
+      "en": "Never tried",
+      "zh": "从没尝过",
+      "text": "Sin probar"
+    },
+    "InfoPack.Texts.Page.useRobot": {
+      "en": "Robot module, level {0}",
+      "zh": "机器人模块，{0} 级",
+      "text": "Módulo de robot, nivel {0}"
+    },
+    "InfoPack.Texts.Page.useBait": {
+      "en": "Trap bait: {0}",
+      "zh": "陷阱诱饵：{0}",
+      "text": "Cebo para trampas: {0}"
+    },
+    "InfoPack.Texts.Page.rate": {
+      "en": "-{0} per hour, empty in about {1}",
+      "zh": "每小时 -{0}，约 {1} 后耗尽",
+      "text": "-{0} por hora, se vacía en {1} más o menos"
+    },
+    "InfoPack.Texts.Page.forecast": {
+      "en": "Food at home lasts you about {0}",
+      "zh": "家中食物约够你吃 {0}",
+      "text": "La comida de casa te alcanza para {0} más o menos"
+    },
+    "InfoPack.Texts.Page.dayShort": {
+      "en": "{0}d",
+      "zh": "{0}天",
+      "text": "{0} d"
+    },
+    "InfoPack.Texts.Page.hourShort": {
+      "en": "{0}h",
+      "zh": "{0}小时",
+      "text": "{0} h"
+    },
+    "InfoPack.Texts.Page.minuteShort": {
+      "en": "{0}m",
+      "zh": "{0}分钟",
+      "text": "{0} min"
+    },
+    "InfoPack.Texts.Page.dayHour": {
+      "en": "{0}d {1}h",
+      "zh": "{0}天{1}小时",
+      "text": "{0} d {1} h"
+    },
+    "InfoPack.Texts.Page.hourMinute": {
+      "en": "{0}h {1}m",
+      "zh": "{0}小时{1}分钟",
+      "text": "{0} h {1} min"
+    },
+    "InfoPack.Texts.Page.kg": {
+      "en": "{0} kg",
+      "zh": "{0} 千克",
+      "text": "{0} kg"
+    },
+    "InfoPack.Texts.Page.g": {
+      "en": "{0} g",
+      "zh": "{0} 克",
+      "text": "{0} g"
+    },
+    "InfoPack.Texts.Page.listComma": {
+      "en": ", ",
+      "zh": "、",
+      "text": ", "
+    }
+  }
+}
