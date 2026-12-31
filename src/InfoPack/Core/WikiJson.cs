@@ -53,6 +53,8 @@ public static class WikiJson
         if (entry.Growth is not null) fields.Add(Field("grow", Grow(entry.Growth)));
         if (entry.FoundIn.Count > 0) fields.Add(Field("found", JsonArray(entry.FoundIn.Select(Found))));
 
+        if (entry.Placed.Count > 0) fields.Add(Field("placed", JsonArray(entry.Placed.Select(line => JsonArray(new[] { JsText.Literal(line.Label), JsText.Literal(line.Value) })))));
+
         return JsonObject(fields);
     }
 

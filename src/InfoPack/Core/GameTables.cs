@@ -152,6 +152,9 @@ public sealed record LootFurniture(int Id, IReadOnlyList<int> Groups, string Ico
 /// <summary>One piece of furniture the game sets down at a place (a Config_MapPoint id).</summary>
 public readonly record struct Placement(int FurnitureId, int PlaceId);
 
+/// <summary>One line about a placed furniture, in the player's language: "Do Yoga" and "Morale +12, Stamina -10".</summary>
+public sealed record PlacedLine(string Label, string Value);
+
 /// <summary>The port for text that lives in the game's localisation rather than its tables.</summary>
 public interface IGameText
 {
@@ -160,6 +163,9 @@ public interface IGameText
 
     /// <summary>The item's name in the player's language, or null when the game has none.</summary>
     string? ItemName(int itemId);
+
+    /// <summary>What the furniture this item places does, a line each. Empty when it places none.</summary>
+    IReadOnlyList<PlacedLine> Placed(int itemId);
 
     /// <summary>The furniture kind's name in the player's language, or null when the game has none.</summary>
     string? FurnitureName(int furnitureId);

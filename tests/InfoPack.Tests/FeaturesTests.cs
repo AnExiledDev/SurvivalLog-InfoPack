@@ -20,7 +20,7 @@ public class FeaturesTests
         Tip = NoSections,
     };
 
-    private static readonly string[] SectionKeys = { "effects", "fresh", "notes", "home", "usedin", "grow", "value", "madefrom", "breaks", "fuel", "foundin", "about" };
+    private static readonly string[] SectionKeys = { "effects", "fresh", "placed", "notes", "home", "usedin", "grow", "value", "madefrom", "breaks", "fuel", "foundin", "about" };
 
     [Fact]
     public void The_page_reads_each_toggle_under_its_own_flag()

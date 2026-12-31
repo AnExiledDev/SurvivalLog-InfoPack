@@ -8,6 +8,7 @@ public enum TipSection
 {
     Effects,
     Fresh,
+    Placed,
     Notes,
     Home,
     UsedIn,
@@ -38,6 +39,7 @@ public static class TipSections
     {
         TipSection.Effects => "effects",
         TipSection.Fresh => "fresh",
+        TipSection.Placed => "placed",
         TipSection.Notes => "notes",
         TipSection.Home => "home",
         TipSection.UsedIn => "usedin",
@@ -55,7 +57,7 @@ public static class TipSections
     public static SectionMode DefaultMode(TipSection section) => section switch
     {
         TipSection.Effects or TipSection.Fresh or TipSection.Home => SectionMode.Always,
-        TipSection.Notes or TipSection.UsedIn or TipSection.Grow or TipSection.Value or TipSection.MadeFrom or TipSection.Breaks or TipSection.Fuel or TipSection.FoundIn or TipSection.About => SectionMode.Detail,
+        TipSection.Placed or TipSection.Notes or TipSection.UsedIn or TipSection.Grow or TipSection.Value or TipSection.MadeFrom or TipSection.Breaks or TipSection.Fuel or TipSection.FoundIn or TipSection.About => SectionMode.Detail,
         _ => throw new ArgumentOutOfRangeException(nameof(section), section, null),
     };
 

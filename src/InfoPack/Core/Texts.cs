@@ -48,6 +48,7 @@ public static class Texts
         ("secBreaks", new("Breaks down into", "可分解为")),
         ("secFuel", new("Fuel", "燃料")),
         ("secFoundIn", new("Found in", "搜寻来源")),
+        ("secPlaced", new("When placed", "摆放后")),
         ("secAbout", new("About", "描述")),
 
         ("statSatiety", new("Satiety", "饱腹")),

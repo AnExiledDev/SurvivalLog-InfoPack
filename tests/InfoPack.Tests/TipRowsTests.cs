@@ -34,6 +34,21 @@ public class TipRowsTests
     }
 
     [Fact]
+    public void What_a_furniture_does_waits_for_the_detail_key()
+    {
+        var page = Planks("{}");
+        page.Run("ip.setFeatures({ counts: false, tip: { order: ['placed'], modes: { placed: 'detail' }, detailKey: 'Shift', whereKey: 'Ctrl' } })");
+        page.Run("ip.setFacts({ items: { 1: ['Rug', 'rug.png'] }, furn: {}, wiki: { 1: { placed: [['Size', 'Small'], ['Do Yoga', 'Morale +12']] } } })");
+        page.Run("poll(); wait(50)");
+
+        Assert.Equal("", page.Text("texts('slip-pair')"));
+
+        page.Run("ip.setKeys({ detail: true, where: false }); poll(); wait(50)");
+
+        Assert.Equal(("When placed", "SizeSmall|Do YogaMorale +12"), (page.Text("texts('slip-h')"), page.Text("texts('slip-pair')")));
+    }
+
+    [Fact]
     public void Without_home_counts_each_material_says_only_how_many_it_takes()
     {
         var page = Planks("{ 2: 5, 3: 1 }", hasCounts: false);

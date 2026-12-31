@@ -11,11 +11,11 @@ using InfoPack.Core;
 namespace InfoPack;
 
 [BepInPlugin(Guid, "Info Pack", Version)]
-[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.34.0")]
+[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.53.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.infopack";
-    private const string Version = "0.9.0";
+    private const string Version = "0.10.0";
 
     public override void Load()
     {

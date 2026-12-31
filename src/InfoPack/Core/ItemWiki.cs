@@ -78,9 +78,12 @@ public sealed record WikiEntry(
     IReadOnlyList<LootSource> FoundIn,
     BurnTimes? Burn = null)
 {
+    /// <summary>What the furniture this item places does, a line each.</summary>
+    public IReadOnlyList<PlacedLine> Placed { get; init; } = Array.Empty<PlacedLine>();
+
     public bool IsEmpty =>
         Effects is null && ShelfLifeDays == 0 && RotProduct == 0 && Weight == 0 && TradeValue == 0 && Uses.Count == 0 &&
-        Sources.Count == 0 && Shred.Count == 0 && CutProduct == 0 && BurnValue == 0 && Growth is null && FoundIn.Count == 0;
+        Sources.Count == 0 && Shred.Count == 0 && CutProduct == 0 && BurnValue == 0 && Growth is null && FoundIn.Count == 0 && Placed.Count == 0;
 
     /// <summary>Every other item the entry names, so the page can show their names and icons.</summary>
     public IEnumerable<int> ReferencedItems()
@@ -146,7 +149,7 @@ public static class ItemWiki
 
         foreach (var item in items.Values)
         {
-            var entry = Entry(item, tables, uses, compareUses, sources, foundIn);
+            var entry = Entry(item, tables, text, uses, compareUses, sources, foundIn);
 
             if (!entry.IsEmpty) wiki[item.Id] = entry;
         }
@@ -173,6 +176,7 @@ public static class ItemWiki
     private static WikiEntry Entry(
         ItemRow item,
         GameTables tables,
+        IGameText text,
         IReadOnlyDictionary<int, List<ItemUse>> uses,
         Comparison<ItemUse> compareUses,
         IReadOnlyDictionary<int, List<ItemSource>> sources,
@@ -194,7 +198,10 @@ public static class ItemWiki
             burnValue,
             Grow(item, tables.Plants),
             Find(foundIn, item.Id),
-            FuelBurn.Of(burnValue, tables.Fuel));
+            FuelBurn.Of(burnValue, tables.Fuel))
+        {
+            Placed = item.PlacesFurniture ? text.Placed(item.Id) : Array.Empty<PlacedLine>(),
+        };
     }
 
     /// <summary>

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using ExiledToolkit.Game;
 using GameCore.HotUpdate;
@@ -47,6 +49,18 @@ internal sealed class GameTextReader : IGameText
         if (config == null || table == null || !table.TryGetValue(itemId, out var item) || item == null) return null;
 
         return Clean(GameNames.Translate(config, item.ItemName)) ?? Clean(item.ItemName_Local);
+    }
+
+    public IReadOnlyList<PlacedLine> Placed(int itemId)
+    {
+        var config = Config();
+
+        if (config == null || FurnitureFacts.FurnitureOf(config, itemId) is not (> 0 and var furnitureId)) return Array.Empty<PlacedLine>();
+
+        return FurnitureFacts.Lines(config, furnitureId)
+            .Select(line => new PlacedLine(Clean(line.Label) ?? "", Clean(line.Value) ?? ""))
+            .Where(line => line.Label.Length > 0)
+            .ToList();
     }
 
     public string? FurnitureName(int furnitureId)

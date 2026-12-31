@@ -11,10 +11,18 @@ namespace InfoPack.Core;
 public static class TipOrder
 {
     /// <summary>The setting's default text, naming every section the way the per-section settings are named.</summary>
-    public const string DefaultText = "Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About";
+    public const string DefaultText = "Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About";
+
+    /// <summary>
+    /// The default before 0.10.0, still in the settings file of anyone who never changed it. It reads as today's default,
+    /// or Placed would end up last for them.
+    /// </summary>
+    private const string OldDefaultText = "Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About";
 
     public static IReadOnlyList<TipSection> Parse(string? text)
     {
+        if (text?.Trim() == OldDefaultText) return TipSections.DefaultOrder;
+
         var named = new List<TipSection>();
 
         foreach (var key in (text ?? "").Split(','))

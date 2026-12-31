@@ -61,6 +61,7 @@ internal sealed class FakeText : IGameText
     private readonly Dictionary<int, string> _itemNames = new();
     private readonly Dictionary<int, string> _furnitureNames = new();
     private readonly Dictionary<int, string> _placeNames = new();
+    private readonly Dictionary<int, PlacedLine[]> _placed = new();
     private readonly Dictionary<string, string> _localTexts = new();
 
     public FakeText Describes(int itemId, string description)
@@ -73,6 +74,13 @@ internal sealed class FakeText : IGameText
     public FakeText Names(int itemId, string name)
     {
         _itemNames[itemId] = name;
+
+        return this;
+    }
+
+    public FakeText Places(int itemId, params PlacedLine[] lines)
+    {
+        _placed[itemId] = lines;
 
         return this;
     }
@@ -101,6 +109,8 @@ internal sealed class FakeText : IGameText
     public string? Description(int itemId) => _descriptions.TryGetValue(itemId, out var description) ? description : null;
 
     public string? ItemName(int itemId) => _itemNames.TryGetValue(itemId, out var name) ? name : null;
+
+    public IReadOnlyList<PlacedLine> Placed(int itemId) => _placed.TryGetValue(itemId, out var lines) ? lines : System.Array.Empty<PlacedLine>();
 
     public string? FurnitureName(int furnitureId) => _furnitureNames.TryGetValue(furnitureId, out var name) ? name : null;
 

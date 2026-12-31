@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 
 namespace InfoPack.Core;
 
 /// <summary>
 /// The game text the facts use, copied once so the facts can be built away from the game's thread: the description
-/// and name of every item, the name of every furniture kind that holds loot and of every place furniture is set down
+/// and name of every item, what each placed furniture does, the name of every furniture kind that holds loot and of every place furniture is set down
 /// at, the text of every bait kind, and whether the game shows Chinese. Filled a step at a time, one lookup each, so
 /// a <see cref="ExiledToolkit.Kit.SlicedJob"/> can spread the lookups over frames; a fill cut short carries on where it stopped. Text the
 /// copy does not hold reads as missing, as the game's would.
@@ -13,6 +14,7 @@ public sealed class TextSnapshot : IGameText
 {
     private readonly Dictionary<int, string?> _descriptions = new();
     private readonly Dictionary<int, string?> _itemNames = new();
+    private readonly Dictionary<int, IReadOnlyList<PlacedLine>> _placed = new();
     private readonly Dictionary<int, string?> _furnitureNames = new();
     private readonly Dictionary<int, string?> _placeNames = new();
     private readonly Dictionary<string, string?> _localTexts = new();
@@ -30,6 +32,8 @@ public sealed class TextSnapshot : IGameText
 
             _itemNames[item.Id] = source.ItemName(item.Id);
             _descriptions[item.Id] = source.Description(item.Id);
+
+            if (item.PlacesFurniture) _placed[item.Id] = source.Placed(item.Id);
 
             yield return true;
         }
@@ -68,6 +72,8 @@ public sealed class TextSnapshot : IGameText
     public string? Description(int itemId) => _descriptions.TryGetValue(itemId, out var text) ? text : null;
 
     public string? ItemName(int itemId) => _itemNames.TryGetValue(itemId, out var text) ? text : null;
+
+    public IReadOnlyList<PlacedLine> Placed(int itemId) => _placed.TryGetValue(itemId, out var lines) ? lines : Array.Empty<PlacedLine>();
 
     public string? FurnitureName(int furnitureId) => _furnitureNames.TryGetValue(furnitureId, out var text) ? text : null;
 

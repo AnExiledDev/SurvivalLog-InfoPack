@@ -8,7 +8,7 @@ Survival Log knows a lot it never shows you. Info Pack adds that information to 
 
 [size=5]Main features[/size]
 [list]
-[*][b]Tooltip wiki[/b]: item tooltips in the backpack, storage, trade and cooking windows get one Info Pack block below the game's lines, split into sections. Effects (green for gains, red for losses) and Freshness (time left, shelf life, what it rots into) show at once. Hold Shift or Ctrl for the rest: At home, Used in (with how many you can make now, and each dish's cook time and what eating it does, best dishes first), How it grows for seeds, Value, Made from, Breaks down into, Fuel (with how long it burns in a cooking pot, heater or generator), Found in and About. Sections with nothing to say are left out.[/*]
+[*][b]Tooltip wiki[/b]: item tooltips in the backpack, storage, trade and cooking windows get one Info Pack block below the game's lines, split into sections. Effects (green for gains, red for losses) and Freshness (time left, shelf life, what it rots into) show at once. Hold Shift or Ctrl for the rest: At home, Used in (with how many you can make now, and each dish's cook time and what eating it does, best dishes first), How it grows for seeds, When placed for furniture (its size, what you can do with it, its power and storage), Value, Made from, Breaks down into, Fuel (with how long it burns in a cooking pot, heater or generator), Found in and About. Sections with nothing to say are left out.[/*]
 [*][b]Where it's stored[/b]: hold Ctrl over an item to see which storages at home hold it and how many each has.[/*]
 [*][b]Cravings and relief requests[/b]: the food you are craving says "You're craving this", and an item a relief request still needs says how many more, with a gold star on its backpack slot. Food and drink you have never had say "Never tried". Robot modules show their level, and bait shows what kind it is.[/*]
 [*][b]Stat bars[/b]: hover a stat bar on the HUD to see how much it drops per game hour and about how long until it is empty. The satiety bar also shows about how many days the food at home lasts you.[/*]
@@ -45,9 +45,9 @@ Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanes
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.34.0 or newer. Info Pack does not load without it. It passes messages between Info Pack and its tooltips, applies settings changed on the Mod Manager's Mods screen without a restart, and makes Info Pack's tooltips over another mod's window match that window's UI size.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 or newer. Info Pack does not load without it. It passes messages between Info Pack and its tooltips, applies settings changed on the Mod Manager's Mods screen without a restart, and makes Info Pack's tooltips over another mod's window match that window's UI size.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
 [/list]
 
@@ -73,6 +73,7 @@ To reach me directly, message [b]exiled.dev[/b] on Discord. You can find me in t
 
 [size=5]Changelog[/size]
 [list]
+[*]0.10.0: Hold Shift over a piece of furniture to see what it does once you place it: its size, what you can do with it, its power and its storage. Needs Exiled's Toolkit 0.53.0 or newer. Made for Survival Log 1.3.26018.[/*]
 [*]0.9.0: New look for every tooltip, in the same colors as the new Cooking Hub and Crafting Hub. Names and numbers line up, a recipe's materials show how many you have out of how many it takes, and the furniture an item is found in shows its picture. The tooltip's lines are now translated into Korean, Japanese, Russian and French. Made for Survival Log 1.3.25706.[/*]
 [*]0.8.27: Fixed: moving the mouse over items could make the bag stutter, most of all with long tooltips. Info Pack now does much less work while a tooltip follows the mouse, while a bag is open and while a screen is closed. Counting what you have at home is lighter too. Made for Survival Log 1.2.25264.[/*]
 [*]0.8.26: Fixed: with AetherStorage installed, Info Pack's lines could be missing from item tooltips on the bag and trade screens. AetherStorage renames those screens' files, which it shouldn't do. Needs Exiled's Toolkit 0.50.2 or later. Made for Survival Log 1.2.25264.[/*]
@@ -124,7 +125,7 @@ Survival Log 知道很多信息，却从不显示给你。Info Pack 把这些信
 
 [size=5]主要功能[/size]
 [list]
-[*][b]提示图鉴[/b]：背包、储物、交易和烹饪界面的物品提示，会在游戏原有内容下方加上一块 Info Pack 信息，分为几栏。「效果」（增加为绿色，减少为红色）和「保质期」（剩余时间、新鲜时的保质期、会腐烂成什么）直接显示。按住 Shift 或 Ctrl 可查看其余各栏：「家中」、「用途」（以及现在能做几份、每道菜的烹饪时间和食用效果，效果最好的菜排在前面）、种子的「种植」、「价值」、「获取方式」、「可分解为」、「燃料」（以及在灶具、取暖器和发电机中能烧多久）、「搜寻来源」和「描述」。没有内容的栏目不会显示。[/*]
+[*][b]提示图鉴[/b]：背包、储物、交易和烹饪界面的物品提示，会在游戏原有内容下方加上一块 Info Pack 信息，分为几栏。「效果」（增加为绿色，减少为红色）和「保质期」（剩余时间、新鲜时的保质期、会腐烂成什么）直接显示。按住 Shift 或 Ctrl 可查看其余各栏：「家中」、「用途」（以及现在能做几份、每道菜的烹饪时间和食用效果，效果最好的菜排在前面）、种子的「种植」、家具的「摆放后」（尺寸、可以进行的活动、用电和储物）、「价值」、「获取方式」、「可分解为」、「燃料」（以及在灶具、取暖器和发电机中能烧多久）、「搜寻来源」和「描述」。没有内容的栏目不会显示。[/*]
 [*][b]放在哪里[/b]：在物品上按住 Ctrl，可以看到家里哪些储物家具放着它，以及各有多少。[/*]
 [*][b]想吃的食物和救助委托[/b]：你正想吃的食物会显示「正想吃这个」；救助委托还需要的物品会显示还差几个，背包格子上还有一颗金色星星。从没吃过的食物和饮品会显示「从没尝过」。机器人模块显示等级，诱饵显示种类。[/*]
 [*][b]状态条[/b]：悬停界面上的状态条，可以看到它每个游戏小时下降多少，以及大约多久后耗尽。饱腹条还会显示家中食物大约够你吃几天。[/*]
@@ -160,9 +161,9 @@ Info Pack 不会往存档里写入任何内容，也不会修改游戏文件。�
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.3.26018。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.34.0 或更新版本。没有它本模组不会加载。它在 Info Pack 和它的提示框之间传递消息，让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，还让 Info Pack 在其他模组窗口上显示的提示框跟随该窗口的界面大小。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.53.0 或更新版本。没有它本模组不会加载。它在 Info Pack 和它的提示框之间传递消息，让在 Mod Manager 的「模组」界面修改的设置无需重启即可生效，还让 Info Pack 在其他模组窗口上显示的提示框跟随该窗口的界面大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]
 [/list]
 

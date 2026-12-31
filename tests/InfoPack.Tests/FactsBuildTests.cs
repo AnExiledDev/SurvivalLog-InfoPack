@@ -100,6 +100,8 @@ public class FactsBuildTests
 
         public string? ItemName(int itemId) => throw new InvalidOperationException("read the game text");
 
+        public IReadOnlyList<PlacedLine> Placed(int itemId) => throw new InvalidOperationException("read the game text");
+
         public string? FurnitureName(int furnitureId) => throw new InvalidOperationException("read the game text");
 
         public string? PlaceName(int placeId) => throw new InvalidOperationException("read the game text");

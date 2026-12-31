@@ -51,6 +51,8 @@ public class TextSnapshotTests
 
         public string? ItemName(int itemId) => Count(_text.ItemName(itemId));
 
+        public IReadOnlyList<PlacedLine> Placed(int itemId) => _text.Placed(itemId);
+
         public string? FurnitureName(int furnitureId) => Count(_text.FurnitureName(furnitureId));
 
         public string? PlaceName(int placeId) => Count(_text.PlaceName(placeId));
@@ -77,6 +79,18 @@ public class TextSnapshotTests
 
         Assert.True(copy.IsFilled);
         Assert.Equal(PageFacts.Build(tables, Text(), AllOn), PageFacts.Build(tables, copy, AllOn));
+    }
+
+    [Fact]
+    public void What_a_furniture_does_is_copied_and_reaches_the_page()
+    {
+        const int rug = 77;
+        var tables = World() with { Items = new[] { Junk(rug) with { PlacesFurniture = true } } };
+        var copy = new TextSnapshot();
+
+        foreach (var step in copy.Fill(tables, Text().Places(rug, new PlacedLine("Size", "Small"), new PlacedLine("Do Yoga", "Morale +12")))) { }
+
+        Assert.Contains("\"placed\":[[\"Size\",\"Small\"],[\"Do Yoga\",\"Morale +12\"]]", PageFacts.Build(tables, copy, AllOn));
     }
 
     [Fact]

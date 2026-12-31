@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+
+- Hold Shift over a piece of furniture to see what it does once you place it: its size, what you can do with it and what that gives you, its power, and its storage. Turn it off with `Placed` in the settings.
+- Made for Survival Log 1.3.26018.
+- Needs Exiled's Toolkit 0.53.0 or newer.
+
 ## 0.9.0
 
 - Made for Survival Log 1.3.25706.

@@ -24,6 +24,7 @@ public class TextsTests
         { "secBreaks", "Breaks down into" },
         { "secFuel", "Fuel" },
         { "secFoundIn", "Found in" },
+        { "secPlaced", "When placed" },
         { "secAbout", "About" },
         { "statSatiety", "Satiety" },
         { "statMood", "Mood" },

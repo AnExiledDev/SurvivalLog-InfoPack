@@ -110,6 +110,11 @@
       "zh": "物品提示何时显示「保质期」一栏：距离腐败的剩余时间、新鲜时的保质期，以及会腐烂成什么。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Always。",
       "text": "아이템 툴팁에 '신선도' 항목을 언제 표시할지 정합니다. 상하기까지 남은 시간, 신선할 때의 보관 기간, 썩으면 무엇이 되는지입니다. Always: 항상 표시. Detail: DetailKey나 WhereKey를 누르고 있을 때만 표시. Off: 표시 안 함. 기본값: Always."
     },
+    "InfoPack.config.Tooltip.Placed": {
+      "en": "Sets when item tooltips show the When placed section for furniture: its size, what you can do with it, and its power and storage. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
+      "zh": "物品提示何时显示家具的「摆放后」一栏：尺寸、可以进行的活动，以及用电和储物情况。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
+      "text": "가구 툴팁에 '설치하면' 항목을 언제 표시할지 정합니다. 크기, 할 수 있는 일, 전력과 수납입니다. Always: 항상 표시. Detail: DetailKey나 WhereKey를 누르고 있을 때만 표시. Off: 표시 안 함. 기본값: Detail."
+    },
     "InfoPack.config.Tooltip.Notes": {
       "en": "Sets when item tooltips show Info Pack's short notes, like 'Only useful as scrap' and a brewed drink's quality. Always: every time. Detail: only while DetailKey or WhereKey is held. Off: never. Detail by default.",
       "zh": "物品提示何时显示Info Pack 的简短提示，例如「只适合回收」和酒的酿造品质。Always：一直显示。Detail：仅在按住 DetailKey 或 WhereKey 时显示。Off：不显示。默认为 Detail。",
@@ -161,9 +166,9 @@
       "text": "아이템 툴팁에 '설명' 항목을 언제 표시할지 정합니다. 아이템의 설명입니다. Always: 항상 표시. Detail: DetailKey나 WhereKey를 누르고 있을 때만 표시. Off: 표시 안 함. 기본값: Detail."
     },
     "InfoPack.config.Tooltip.Order": {
-      "en": "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.",
-      "zh": "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
-      "text": "아이템 툴팁에서 Info Pack 부분의 항목 순서입니다. 항목 이름을 쉼표로 구분해 적습니다. 이름은 이 설정들에서 쓰는 이름과 같습니다: Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. 적지 않은 항목은 적은 항목 뒤에 원래 순서대로 나옵니다. 알 수 없거나 중복된 이름은 무시됩니다."
+      "en": "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.",
+      "zh": "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Placed、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
+      "text": "아이템 툴팁에서 Info Pack 부분의 항목 순서입니다. 항목 이름을 쉼표로 구분해 적습니다. 이름은 이 설정들에서 쓰는 이름과 같습니다: Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. 적지 않은 항목은 적은 항목 뒤에 원래 순서대로 나옵니다. 알 수 없거나 중복된 이름은 무시됩니다."
     },
     "InfoPack.config.Tooltip.DetailKey": {
       "en": "Hold this key over an item to see the sections set to Detail, and all the rows of long lists. The tooltip shows a hint naming the key when there is more to see. Either side of Shift, Ctrl or Alt works.",
@@ -234,6 +239,11 @@
       "en": "Found in",
       "zh": "搜寻来源",
       "text": "발견 장소"
+    },
+    "InfoPack.Texts.Page.secPlaced": {
+      "en": "When placed",
+      "zh": "摆放后",
+      "text": "설치하면"
     },
     "InfoPack.Texts.Page.secAbout": {
       "en": "About",

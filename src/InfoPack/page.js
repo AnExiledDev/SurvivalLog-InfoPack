@@ -170,12 +170,12 @@
 
   // The tooltip sections, their header phrase (notes has none) and the plugin's defaults, used until it says otherwise.
   var SECTION_TITLES = {
-    effects: 'secEffects', fresh: 'secFresh', notes: '', home: 'secHome', usedin: 'secUsedIn', grow: 'secGrow',
+    effects: 'secEffects', fresh: 'secFresh', placed: 'secPlaced', notes: '', home: 'secHome', usedin: 'secUsedIn', grow: 'secGrow',
     value: 'secValue', madefrom: 'secMadeFrom', breaks: 'secBreaks', fuel: 'secFuel', foundin: 'secFoundIn', about: 'secAbout'
   };
-  var DEFAULT_ORDER = ['effects', 'fresh', 'notes', 'home', 'usedin', 'grow', 'value', 'madefrom', 'breaks', 'fuel', 'foundin', 'about'];
+  var DEFAULT_ORDER = ['effects', 'fresh', 'placed', 'notes', 'home', 'usedin', 'grow', 'value', 'madefrom', 'breaks', 'fuel', 'foundin', 'about'];
   var DEFAULT_MODES = {
-    effects: 'always', fresh: 'always', notes: 'detail', home: 'detail', usedin: 'detail', grow: 'detail',
+    effects: 'always', fresh: 'always', placed: 'detail', notes: 'detail', home: 'detail', usedin: 'detail', grow: 'detail',
     value: 'detail', madefrom: 'detail', breaks: 'detail', fuel: 'detail', foundin: 'detail', about: 'detail'
   };
   // Lists that can run long: three rows and "+N more" until the detail key is held.
@@ -400,7 +400,7 @@
     brewScore: 'Quality {0}. {1} needs {2}, {3} needs {4}',
     secEffects: 'Effects', secFresh: 'Freshness', secHome: 'At home', secUsedIn: 'Used in', secGrow: 'How it grows',
     secValue: 'Value', secMadeFrom: 'Made from', secBreaks: 'Breaks down into', secFuel: 'Fuel', secFoundIn: 'Found in',
-    secAbout: 'About',
+    secPlaced: 'When placed', secAbout: 'About',
     statSatiety: 'Satiety', statMood: 'Mood', statEnergy: 'Energy', statHealth: 'Health', statLife: 'Life',
     freshLeft: '{0} left', freshBase: 'Keeps {0} when fresh', freshRots: 'Rots into {0}', spoiled: 'Spoiled',
     whereNone: 'None stored at home',
@@ -651,6 +651,7 @@
     switch (key) {
       case 'effects': return effectRows(context);
       case 'fresh': return freshRows(context);
+      case 'placed': return (context.wiki.placed || []).map(function (line) { return pair(line[0], line[1]); });
       case 'notes': return noteRows(context);
       case 'home': return homeRows(context);
       case 'usedin': return usedInRows(context);

@@ -23,8 +23,8 @@ internal sealed class TooltipConfig
     {
         _modes = TipSections.DefaultOrder.ToDictionary(section => section, section => BindMode(config, section));
         _order = config.Bind(Section, "Order", TipOrder.DefaultText, new ConfigDescription(
-            "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.\n" +
-            "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
+            "The order of the sections in the Info Pack part of item tooltips, as section names separated by commas. Names are the ones these settings use: Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About. Sections you leave out go after the ones you name, in their usual order. Unknown or repeated names are ignored.\n" +
+            "物品提示中 Info Pack 部分各栏的顺序，用英文逗号分隔栏目名称。名称与这些设置的名称相同：Effects、Fresh、Placed、Notes、Home、UsedIn、Grow、Value、MadeFrom、Breaks、Fuel、FoundIn、About。没写到的栏目按原有顺序排在后面。不认识或重复的名称会被忽略。",
             null, Advanced));
         DetailKey = config.Bind(Section, "DetailKey", KeyCode.LeftShift,
             "Hold this key over an item to see the sections set to Detail, and all the rows of long lists. The tooltip shows a hint naming the key when there is more to see. Either side of Shift, Ctrl or Alt works.\n" +
@@ -77,6 +77,8 @@ internal sealed class TooltipConfig
             "「效果」一栏：物品对饱腹、心态、精力、健康和生命的影响"),
         TipSection.Fresh => new("the Freshness section: time left before the item spoils, how long it keeps when fresh and what it rots into",
             "「保质期」一栏：距离腐败的剩余时间、新鲜时的保质期，以及会腐烂成什么"),
+        TipSection.Placed => new("the When placed section for furniture: its size, what you can do with it, and its power and storage",
+            "家具的「摆放后」一栏：尺寸、可以进行的活动，以及用电和储物情况"),
         TipSection.Notes => new("Info Pack's short notes, like 'Only useful as scrap' and a brewed drink's quality",
             "Info Pack 的简短提示，例如「只适合回收」和酒的酿造品质"),
         TipSection.Home => new("the At home section: how many you have at home, with the per-storage list while WhereKey is held. Needs BaseCounts on",

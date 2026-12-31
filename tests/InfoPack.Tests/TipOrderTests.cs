@@ -7,7 +7,7 @@ namespace InfoPack.Tests;
 
 public class TipOrderTests
 {
-    private static readonly TipSection[] Default = { Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About };
+    private static readonly TipSection[] Default = { Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About };
 
     [Fact]
     public void The_default_order_is_the_one_the_tooltip_is_designed_around()
@@ -21,7 +21,13 @@ public class TipOrderTests
     {
         var order = TipOrder.Parse("About, Value");
 
-        Assert.Equal(new[] { About, Value, Effects, Fresh, Notes, Home, UsedIn, Grow, MadeFrom, Breaks, Fuel, FoundIn }, order);
+        Assert.Equal(new[] { About, Value, Effects, Fresh, Placed, Notes, Home, UsedIn, Grow, MadeFrom, Breaks, Fuel, FoundIn }, order);
+    }
+
+    [Fact]
+    public void A_settings_file_with_the_order_from_before_Placed_gets_todays_order()
+    {
+        Assert.Equal(Default, TipOrder.Parse("Effects, Fresh, Notes, Home, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About"));
     }
 
     [Fact]
@@ -73,7 +79,7 @@ public class TipOrderTests
         var detail = Default.Where(section => TipSections.DefaultMode(section) == SectionMode.Detail);
 
         Assert.Equal(new[] { Effects, Fresh, Home }, always);
-        Assert.Equal(new[] { Notes, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About }, detail);
+        Assert.Equal(new[] { Placed, Notes, UsedIn, Grow, Value, MadeFrom, Breaks, Fuel, FoundIn, About }, detail);
     }
 
     [Theory]
